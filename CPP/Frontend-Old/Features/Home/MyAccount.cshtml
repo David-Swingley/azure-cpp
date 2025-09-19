@@ -1,0 +1,38 @@
+@{
+    ViewData["Title"] = "My Account Page";
+}
+
+<div id="company-header" class="company-header center-block open-sans company-header-my-account">
+
+</div>
+
+<div class="nav-bar open-sans">
+
+</div>
+
+<div class="customer-id-header open-sans">
+    <span class="edit-details">My Account</span>
+</div>
+
+<div class="grid-plus-options-container">
+    <div class="grid-container">
+        <div id="accounts-grid" class="tables"></div>
+    </div>
+</div>
+
+<div class="copyright open-sans modified-copyright">
+    <div class="copyright-message">&copy; OutSolve Labor Law Center @DateTime.UtcNow.Year. All Rights Reserved.</div>
+    <div class="phone-assistance">For assistance, please call us at 1-800-745-9970</div>
+</div>
+
+@section scripts {
+
+    <script src="~/js/features/table.js" asp-append-version="true" async></script>
+    <script src="~/js/features/myaccount.js" asp-append-version="true" async></script>
+    <script>
+        app.queue.push(
+            function () {
+                const myaccount = new MyAccount(@Html.Raw(Json.Serialize(Model)));
+            });
+    </script>
+}

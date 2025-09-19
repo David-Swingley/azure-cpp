@@ -1,0 +1,118 @@
+﻿@model CPP.Data.Business.PDFShipments.PDFShipment
+
+@{
+    ViewData["Entity"] = "PDF Update Email Template";
+    ViewData["Descriptor"] = Model.Name;
+    ViewData["ID"] = Model.Name;
+}
+
+@section styles{
+    <link href="~/lib/quill/quill.snow.css" rel="stylesheet" />
+
+    <style>
+        .form-panel {
+            border: none;
+            padding: 0;
+        }
+
+        .message {
+            font-size: 14px;
+            font-weight: bold;
+            padding-right: 1em;
+            color: #666;
+        }
+
+            .message.error {
+                color: #f44a4a;
+            }
+
+        #editor {
+            max-height: calc(100% - 255px);
+            background: #fff;
+        }
+    </style>
+}
+
+
+
+<partial name="PageHeader" />
+
+<div class="panel">
+    <div class="form-panel">
+
+        <pix-id asp-for="PDFShipmentId" class="master" />
+        <div class="row">
+            <div class="col x2">
+                <div class="form-element">
+                    <label>Shipment Name:</label>
+                    <div class="pix-display">@Model.Name</div>
+                </div>
+            </div>
+            <div class="col x2" style="justify-content: center;align-items: flex-end;">
+                @{if (Model.EmailSent) {
+                        <div class="message error">This email has already been sent</div>
+                    }
+                    else {
+                        <div class="message">This email has NOT been sent</div>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="form-button-bar" style="justify-content: space-between;">
+    <div style="width: 33%; display: flex; justify-content: start;">
+        <button class="form-button" id="preview-button">Preview</button>
+    </div>
+    <div style="width: 33%; display: flex; justify-content: center;">
+    </div>
+    <div style="width: 33%; display: flex; justify-content: flex-end;">
+        <button class="form-button orange" id="send-button">Send Email</button>
+    </div>
+</div>
+
+<div id="toolbar-container">
+    <span class="ql-formats">
+        <select class="ql-size">
+            <option value="10px">Small</option>
+            <option selected>Normal</option>
+            <option value="18px">Large</option>
+            <option value="32px">X-Large</option>
+        </select>
+    </span>
+    <span class="ql-formats">
+        <button class="ql-bold"></button>
+        <button class="ql-italic"></button>
+        <button class="ql-underline"></button>
+    </span>
+    <span class="ql-formats">
+        <button class="ql-link"></button>
+    </span>
+    <span class="ql-formats">
+        <button class="ql-list" value="ordered"></button>
+        <button class="ql-list" value="bullet"></button>
+        <button class="ql-indent" value="-1"></button>
+        <button class="ql-indent" value="+1"></button>
+    </span>
+</div>
+<div id="editor">
+    @Html.Raw(Model.EmailTemplate)
+</div>
+
+<form action="/pdf-shipments/preview" method="post" target="_blank" name="previewForm" style="display: none;">
+    <input type="hidden" name="previewHTML" id="previewHTML" />
+</form>
+
+@section scripts {
+    <script src="~/lib/quill/quill.htmlEditButton.min.js" asp-append-version="true" async></script>
+    <script src="~/lib/quill/quill.min.js" asp-append-version="true" async></script>
+    <script src="~/js/features/pdfShipments.js" asp-append-version="true" async></script>
+
+    <script>
+    app.queue.push(
+        function () {
+            new PDFShipmentEmail(@Html.Raw(Json.Serialize(Model)));
+        });
+    </script>
+}

@@ -1,0 +1,21 @@
+.grid-headings {
+    margin-top: 20px;
+}
+.grid-plus-options-container {
+    height: calc(100% - 400px);
+}
+.address-grid-container {
+    height: 100%;
+    min-height: 500px;
+}
+
+.grid-container div,
+.grid-container span {
+    border: none !important;
+}
+
+
+.modified-copyright {
+    margin-bottom: 0;
+    margin-top: 10px;
+}

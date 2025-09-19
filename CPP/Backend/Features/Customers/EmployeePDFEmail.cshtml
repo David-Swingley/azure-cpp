@@ -1,0 +1,56 @@
+﻿@model CPP.Data.Business.Customers.Customer
+
+@{
+    ViewData["Entity"] = "Customer";
+    ViewData["ID"] = Model.Name;
+    ViewData["Descriptor"] = "View customer pricing";
+}
+
+@section styles{
+    <style>
+
+    </style>
+}
+
+<partial name="PageHeader" />
+
+<div class="panel">
+    <div class="display-panel">
+        <div class="row">
+            <div class="col x4" style="display: flex; flex-direction: row;">
+                <div class="form-element" style="width: 100px; min-width:100px;">
+                    <label>Customer Id:</label>
+                    <div class="pix-display">@Model.CustomerId</div>
+                </div> 
+                <div class="form-element" style="width: 100%;">
+                    <label>Name:</label>
+                    <div class="pix-display">@Model.Name</div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col x2">
+                <div class="form-element">
+                    <label>Custom Email:</label>
+                    <pix-text-area asp-for="EmployeePDFEmail" />
+                </div>
+            </div>
+            <div class="col x2">
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section scripts {
+    <script src="~/js/features/customers.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new EmployeePDFEmail(
+                    @Html.Raw(Json.Serialize(Model))
+                );
+            });
+    </script>
+}

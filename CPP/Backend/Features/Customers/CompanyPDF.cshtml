@@ -1,0 +1,211 @@
+﻿@model CPP.Data.Business.Customers.Customer
+
+@{
+    ViewData["Entity"] = "Customer";
+    ViewData["ID"] = Model.Name;
+    ViewData["Descriptor"] = "Edit company telecommute pdf setup";
+
+    var states = await Cache.LoadAsync(CacheKeys.States);
+    var provinces = await Cache.LoadAsync(CacheKeys.Provinces);
+    var frenchProvinces = await Cache.LoadAsync(CacheKeys.FrenchProvinces);
+    var statesAndProvinces = await Cache.LoadAsync(CacheKeys.StatesAndProvinces);
+    var telecommuteRenewalYears = await Cache.LoadAsync(CacheKeys.TelecommuteRenewalYears);
+}
+
+@section styles{
+    <style>
+
+    </style>
+}
+
+<partial name="PageHeader" />
+
+<div class="panel">
+    <div class="display-panel">
+        <div class="row">
+            <div class="col x4" style="display: flex; flex-direction: row;">
+                <div class="form-element" style="width: 100px; min-width:100px;">
+                    <label>Customer Id:</label>
+                    <div class="pix-display">@Model.CustomerId</div>
+                </div> 
+                <div class="form-element" style="width: 100%;">
+                    <label>Customer Name:</label>
+                    <div class="pix-display">@Model.Name</div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col x2">
+                <div class="form-element">
+                    <label>Name: <abbr title="required">*</abbr></label>
+                    <pix-input asp-for="EComplianceLocationName" required></pix-input>
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-element">
+                    <label>Attention:</label>
+                    <pix-input asp-for="EComplianceLocationAttention"></pix-input>
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-element">
+                    <label>Phone:</label>
+                    <pix-input asp-for="EComplianceLocationPhone"></pix-input>
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-element">
+                    <label>Address Billing Group:</label>
+                    <pix-select asp-for="EComplianceLocationAddressGroupId" asp-items="@Model.AddressGroups.Select(x => new SelectListItem { Text = x.Name, Value = x.AddressGroupId.ToString() })">
+                        <option value="">Please select an address group</option>
+                    </pix-select>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <div class="form-element">
+                    <label>Address1: <abbr title="required">*</abbr></label>
+                    <pix-input asp-for="EComplianceLocationAddress1" required></pix-input>
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-element">
+                    <label>Address2:</label>
+                    <pix-input asp-for="EComplianceLocationAddress2"></pix-input>
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-element">
+                    <label>City: <abbr title="required">*</abbr></label>
+                    <pix-input asp-for="EComplianceLocationCity" required></pix-input>
+                </div>
+            </div>
+            <div class="col" style="flex-flow: row;">
+                <div class="form-element" style="width: 170px;">
+                    <label>State: <abbr title="required">*</abbr></label>
+                    <pix-select asp-for="EComplianceLocationState" asp-items="@statesAndProvinces.Select(x => new SelectListItem { Text = x.Text, Value = x.Value })" allow-search="true" required>
+                        <option value="">Please select a state</option>
+                    </pix-select>
+                </div>
+                <div class="form-element" style="width: 60px;">
+                    <label>Zip: <abbr title="required">*</abbr></label>
+                    <pix-input asp-for="EComplianceLocationZip" required></pix-input>
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-element">
+                    <label>Purchase Order:</label>
+                    <pix-input asp-for="EComplianceLocationPurchaseOrder"></pix-input>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <div class="form-element">
+                    <label>Company PDF Renewal Date: <abbr title="required">*</abbr></label>
+                    <pix-input asp-for="TelecommuteRenewalDate" required></pix-input>
+                </div>
+            </div>
+            <div class="col" style="flex-flow: row;">
+                <div class="form-element" style="width: 170px;">
+                    <label>Number of Years: <abbr title="required">*</abbr></label>
+                    <pix-select asp-for="TelecommuteRenewalYears" asp-items="@telecommuteRenewalYears.Select(x => new SelectListItem { Text = x.Text, Value = x.Value })" required>
+                        <option value="">Please select a year</option>
+                    </pix-select>
+                </div>
+            </div>
+            <div class="col x3"></div>
+        </div>
+        <div class="row">
+            <div class="col x2">
+                <div class="form-element">
+                    <label>English Telecommute Poster State(s):</label>
+
+                    <select required multiple="multiple" name="itemsSelectEnglish" id="itemsSelectEnglish">
+                        <option value="ALLUSEN">All US English (TCPKG1)</option>
+                        @foreach (var item in states) {
+                            <option value="@item.Value">@item.Text</option>
+                        }
+                        <option value="GU">Guam</option>
+                    </select>
+
+                </div>
+            </div>
+            <div class="col x2">
+                <div class="form-element">
+                    <label>Spanish Telecommute Poster State(s):</label>
+
+                    <select required multiple="multiple" name="itemsSelectSpanish" id="itemsSelectSpanish">
+                        <option value="ALLUS">All US Spanish (TCPKG1SP)</option>
+                        @foreach (var item in states) {
+                            <option value="@item.Value">@item.Text</option>
+                        }
+                    </select>
+
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col x1">
+                <button class="tab-button" id="add-all-states-button" style="margin-right: 0; width: 10rem;">Add All States</button>
+            </div>
+            <div class="col x1"></div>
+            <div class="col x1">
+                <button class="tab-button" id="add-all-spanish-states-button" style="margin-right: 0; width: 10rem;">Add All Spanish States</button>
+            </div>            
+            <div class="col x1"></div>
+        </div>
+        <div class="row" style="margin-top: 3rem;">
+            <div class="col x2">
+                <div class="form-element">
+                    <label>English Telecommute Poster Provinces(s):</label>
+
+                    <select required multiple="multiple" name="provinceSelectEnglish" id="provinceSelectEnglish">
+                        <option value="ALLCAEN">All Canada English (TCPKG1CAN)</option>
+                        @foreach (var item in provinces) {
+                            <option value="@item.Value">@item.Text</option>
+                        }
+                    </select>
+
+                </div>
+            </div>
+            <div class="col x2">
+                <div class="form-element">
+                    <label>French Telecommute Poster Provinces(s):</label>
+
+                    <select required multiple="multiple" name="provinceSelectFrench" id="provinceSelectFrench">
+                        @foreach (var item in frenchProvinces) {
+                            <option value="@item.Value">@item.Text</option>
+                        }
+                    </select>
+
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col x1">
+                <button class="tab-button" id="add-all-provinces-button" style="margin-right: 0; width: 10rem;">Add All Provinces</button>
+            </div>
+            <div class="col x1"></div>
+            <div class="col x1">
+                <button class="tab-button" id="add-all-french-provinces-button" style="margin-right: 0; width: 10rem;">Add All French Provinces</button>
+            </div>
+            <div class="col x1"></div>
+        </div>
+    </div>
+</div>
+
+
+@section scripts {
+    <script src="~/js/features/customers.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new CustomerCompanyPDF(
+                    @Html.Raw(Json.Serialize(Model))
+                );
+            });
+    </script>
+}

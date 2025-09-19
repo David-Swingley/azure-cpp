@@ -1,0 +1,84 @@
+﻿@{
+    ViewData["Entity"] = "Upload Multi Customer Update";
+    ViewData["Descriptor"] = "Update multiple customer locations from an existing export csv file";
+}
+
+@section styles {
+    <style>
+        .grid-placeholder {
+            height: calc(100% - 250px);
+        }
+
+        .message.error{
+	        color: #f00;
+	        font-size: 12px;
+	        font-weight: 500;
+        }
+
+        .good-record {
+          background-color: #c9eabb !important;
+        }
+
+        .bad-record {
+          background-color: #ffc5c5 !important;
+        }
+    </style>
+}
+
+<partial name="PageHeader" />
+
+<div class="panel">
+    <div class="form-panel">
+        <form>
+            <div class="row">
+                <div class="col x2">
+                    <div class="form-element">
+                        <label>CSV File: <abbr title="required">*</abbr></label>
+                        <input type="file" id="file" />
+                    </div>
+                </div>
+                <div class="col x2"></div>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<div class="form-button-bar" style="justify-content: space-between; margin-top: 10px;">
+    <div style="width: 33%; display: flex; justify-content: start;">
+        <button class="form-button" id="validate-button" disabled>Validate File</button>
+    </div>
+    <div style="width: 33%; display: flex; justify-content: center;">
+    </div>
+    <div style="width: 33%; display: flex; justify-content: flex-end;">
+        <button class="form-button orange" id="upload-button" disabled>Upload Multi Location</button>
+    </div>
+</div>
+
+<div class="panel" id="resultsPanel" style="display: none;flex-direction:column;">
+    <div class="form-panel">
+        <form>
+            <div class="row">
+                <div class="col x4">
+                    <div id="statusMessage"></div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="grid-placeholder" style="display: none;">
+    <div class="grid ag-theme-balham"></div>
+</div>
+
+
+@section scripts {
+    <script src="~/js/features/uploads.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new MultiCustomerUpload(@Html.Raw(Json.Serialize(Model)));
+            });
+    </script>
+}

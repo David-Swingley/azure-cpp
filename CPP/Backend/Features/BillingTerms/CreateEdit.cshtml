@@ -1,0 +1,65 @@
+@model CPP.Data.Business.BillingTerms.BillingTerm
+
+@{
+    ViewData["Entity"] = "Billing Term";
+    ViewData["ID"] = Model.Name;
+}
+
+
+@section styles{
+    <style>
+        .multi-wrapper .column {
+            height: 300px;
+        }
+    </style>
+}
+
+<partial name="PageHeader" />
+
+<div class="panel">
+    <div class="form-panel">
+        <form>
+            <pix-id asp-for="BillingTermId" class="master" />
+            <div class="row">
+                <div class="col x2">
+                    <div class="form-element">
+                        <label>Key:</label>
+                        <pix-input asp-for="Key" />
+                    </div>
+                </div>
+                <div class="col x4"></div>
+            </div>
+            <div class="row">
+                <div class="col x2">
+                    <div class="form-element">
+                        <label>Name:</label>
+                        <pix-input asp-for="Name" />
+                    </div>
+                </div>
+                <div class="col x4"></div>
+            </div>
+            <div class="row">
+                <div class="col">
+                    <div class="form-element">
+                        <label>Order:</label>
+                        <pix-input asp-for="Order" type="number" min="0" />
+                    </div>
+                </div>
+                <div class="col x5"></div>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+
+@section scripts {
+    <script src="~/js/features/billingTerms.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new BillingTermEdit(@Html.Raw(Json.Serialize(Model)));
+            });
+    </script>
+}

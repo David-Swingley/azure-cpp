@@ -1,0 +1,253 @@
+/** Homepage banner **/
+
+#homepage-banner {
+    background-image: url("../images/office.png ");
+    height: 150px;
+}
+
+/** quick links menu **/
+
+.quick-links {
+    margin: 20px auto;
+    width: 95%;
+}
+
+.upcoming-shipments-container .quarter-selector-container .selected-quarter {
+    background-color: white;
+    border: 2px solid#707070;
+}
+
+.quick-links .quick-links-header {
+    align-items: center;
+    background-color: #F48220;
+    color: white;
+    display: flex;
+    font-family: 'Open Sans semibold', sans-serif;
+    font-size: 15.5px;
+    height: 50px;
+    justify-content: center;
+    width: 100%;
+}
+
+.quick-links div {
+    align-items: center;
+    background-color: #06B5DD;
+    color: white;
+    display: flex;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 13px;
+    justify-content: center;
+    height: 40px;
+}
+
+.quick-links div a{
+    color: white;
+    width: 100%;
+}
+
+/** table of upcoming shipments **/
+
+.upcoming-shipments-container {
+    margin: 0 auto;
+    width: 95%;
+}
+
+.upcoming-shipments-header {
+    color: #535353;
+    font-size: 20px;
+    margin-top: 30px;
+    text-align: center;
+}
+
+.upcoming-shipments-container .quarter-selector-container {
+    display: flex;
+    /*width: 900px;*/
+}
+
+.upcoming-shipments-container .quarter-selector-container div {
+    align-items: center;
+    background-color: #F7F7F7;
+    border: 1px solid #D1D1D1;
+    border-top-left-radius: 7px;
+    border-top-right-radius: 7px;
+    display: flex;
+    height: 40px;
+    justify-content: center;
+    margin-right: 5px;
+    width: 300px;
+}
+
+.upcoming-shipments-grid {
+    height: 260px;
+    width: 100%;
+    padding-left: 30px;
+}
+
+.upcoming-shipments-container .grid-container {
+    height: 300px;
+} 
+
+.upcoming-shipments-container button {
+    background-color: #2E57AC;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-size: 13px;
+    height: 40px;
+    width: 210px;
+    margin-top: 17px;
+}
+
+.renewal-dates-header {
+    align-items: center;
+    display: flex;
+}
+
+.renewal-dates-header .renew-locations-button {
+    align-items: center;
+    background-color: #06B5DD;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    font-size: 13px;
+    height: 36px;
+    justify-content: center;
+    margin-left: auto;
+    text-align: center;
+    width: 170px;
+}
+
+.approaching-renewal-dates .grid-container {
+    height: 350px;
+} 
+
+.approaching-renewal-dates #approaching-renewal-dates-grid {
+    height: 300px;
+    width: 1500px;
+}
+
+.approaching-renewal-dates button {
+    background-color: #F48220;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-size: 13px;
+    height: 40px;
+    width: 240px;
+    margin-top: 17px;
+}
+
+.approaching-renewal-dates {
+    margin: 0 auto;
+    width: 95%;
+}
+
+.approaching-renewal-dates-header {
+    color: #F48220;
+    font-size: 20px;
+    margin-top: 30px;
+    text-align: center;
+}
+
+@media only screen and (min-width: 810px) {
+    /** quick links menu **/
+
+    .quick-links {
+        display: flex;
+        overflow: hidden;
+    }
+
+    .quick-links .quick-links-header {
+        font-size: 12px;
+        height: auto;
+        padding: 10px;
+        position: relative;
+        width: 90%;
+    }
+
+    .quick-links .quick-links-header span::after{
+        border-top: 2em solid transparent;
+        border-bottom: 2em solid transparent;
+        border-left: 2em solid #F48220;
+        content: "";
+        height: 0;
+        position: absolute;
+        left: 100%;
+        margin-top: -2em;
+        right: -1em;
+        top: 50%;
+        width: 0; 
+        z-index: 2;
+    }
+
+    .quick-links .quick-links-header span::before{
+        border-top: 2.6em solid transparent;
+        border-bottom: 2.6em solid transparent;
+        border-left: 2.6em solid white;
+        content: "";
+        height: 0;
+        position: absolute;
+        left: 100%;
+        margin-top: -31px;
+        right: -1em;
+        top: 50%;
+        width: 0; 
+        z-index: 2;
+    }
+
+    .quick-links .view-locations-link {
+        padding-left: 20px;
+    }
+    
+    .quick-links div {
+        font-size: 11px;
+        height: auto;
+        padding: 3px;
+        text-align: center;
+        width: 100%;
+    }
+
+    /** Upcoming Shipments **/
+    .upcoming-shipments-header, .approaching-renewal-dates-header {
+        text-align: left;
+    }
+
+}
+
+@media only screen and (min-width: 886px){
+
+    .quick-links .view-locations-link {
+        padding-left: 40px;
+    }
+
+}
+
+@media only screen and (min-width: 943px){
+
+    .quick-links div {
+        font-size: 12px;
+    }
+
+    .quick-links .quick-links-header span::before{
+        border-top: 2.4em solid transparent;
+        border-bottom: 2.4em solid transparent;
+        border-left: 2.4em solid white;
+    }
+
+    .quick-links .quick-links-header {
+        font-size: 13px;
+    }
+    
+}
+
+
+@media only screen and (min-width: 1500px){
+
+    .quick-links div {
+        font-size: 13px;
+    }
+    
+}
+
+

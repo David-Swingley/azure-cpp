@@ -1,0 +1,94 @@
+.product-fill-in-container {
+    width: 95%;
+}
+
+.fill-in-instance .section-container > div {
+    margin: 10px 0;
+    text-align: center;
+}
+
+.fill-in-instance .section-container > div > span {
+    font-size: 18px;
+}
+
+.fill-in-instance .section-container > div > div {
+    margin-top: 5px;
+}
+
+@media only screen and (min-width: 810px) {
+
+    .product-fill-in-container #AL-instance {
+        margin-top: 0;
+    }
+
+    .fill-in-instance {
+        margin-top: 45px;
+    }
+
+    .fill-in-instance .section-container {
+        display: flex;
+        margin-bottom: 10px;
+    }
+
+    .fill-in-instance .return-to-top-link { 
+        position: initial;
+    }
+
+    .fill-in-instance .section-container .section-name-container {
+        width: 20%;
+    }
+    
+    .fill-in-instance .section-container .description-container {
+        margin: 0 auto;
+        width: 45%;
+    }
+    
+    .fill-in-instance .section-container .download-container {
+        width: 20%;
+    }
+
+    .fill-in-instance .section-container > div {
+        margin: 0;
+    }
+
+    .fill-in-instance .section-container > div > div {
+        position: relative;
+    }
+
+    .not-first-section-container > div > span {
+        display: none;
+    }
+
+    .product-fill-in-container img[src*="pdficon_large"] {
+        left: 0;
+        margin: 0 auto;
+        position: absolute;
+        right: 0;
+    }
+    
+    .fill-in-state {
+        margin: 0 auto 10px auto;
+    }
+    
+}
+
+
+@media only screen and (min-width: 1350px) {
+
+    .fill-in-instance .section-container > div > span {
+        font-size: 19px;
+    }
+
+    .fill-in-state .state-name {
+        font-size: 24px;
+    }
+
+    .fill-in-instance .section-container > div > div {
+        font-size: 14.5px;
+    }
+
+     .product-fill-in-container {
+        width: 1282.5px;
+    }
+    
+}

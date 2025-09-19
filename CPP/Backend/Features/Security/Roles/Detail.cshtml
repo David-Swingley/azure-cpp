@@ -1,0 +1,43 @@
+﻿@model CPP.Data.Business.Roles.Role
+
+@{
+    ViewData["Entity"] = "Role";
+    ViewData["ID"] = Model.Name ;
+    ViewData["Descriptor"] = Model.Description;
+}
+
+<partial name="PageHeader" />
+
+<div class="panel">
+    <div class="form-panel">
+        <div class="row">
+            <div class="col">
+                <div class="form-element">
+                    <label>Dashboard:</label>
+                    <div class="pix-display">@Model.Dashboard.Name</div>
+                </div>
+            </div>
+            <div class="col x3"></div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <div class="form-element">
+                    <label>Menu:</label>
+                    <div class="pix-display">@Model.Menu.Name</div>
+                </div>
+            </div>
+            <div class="col x3"></div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/js/features/security/roles.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new RoleDetail(@Html.Raw(Json.Serialize(Model)));
+            });
+    </script>
+}

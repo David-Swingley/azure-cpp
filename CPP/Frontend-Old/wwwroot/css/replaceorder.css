@@ -1,0 +1,15 @@
+.replace-location-container input,
+.replace-location-container select {
+    background-color: #DDDDDD;
+}
+
+#replace-order-submit {
+    background-color: #F48220;
+    border: none;
+    color: white;
+    cursor: pointer;
+    display: block;
+    font-size: 15px;
+    margin: 30px auto;
+    width: 110px;
+}

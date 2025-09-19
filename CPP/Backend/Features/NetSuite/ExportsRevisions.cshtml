@@ -1,0 +1,67 @@
+﻿@using CPP.Data.Business.NetSuite
+@using CPP.Data.NetSuite
+
+@model NetSuiteFileRequest
+
+@{
+    ViewData["Entity"] = "NetSuite Exports - Revisions";
+    ViewData["Descriptor"] = "View and manage NetSuite exports";
+}
+
+@{
+    if (Model.System == SourceSystem.Multi) {
+        Layout = "_LayoutMultiOrder";
+    }
+}
+
+@section styles {
+    <style>
+    .grid-placeholder {
+        height: calc(100% - 190px);
+    }
+    </style>
+}
+
+
+<partial name="PageHeader" />
+
+<div class="form-button-bar" style="justify-content: space-between;">
+    <div style="width: 33%; display: flex; justify-content: start;">
+            <button class="form-button orange" id="create-files-button">Create Export</button>
+    </div>
+    <div style="width: 33%; display: flex; justify-content: center;">
+        
+    </div>
+    <div style="width: 33%; display: flex; justify-content: flex-end;">
+    </div>
+</div>
+
+<div class="tab-button-bar">
+    <div class="col1">
+        <div class="form-element" style="margin-bottom: 0; margin-right: 0;">
+            <input type="text" id="quick-filter-input" placeholder="Quick Filter..." style="padding: 3px 5px; width: 300px;" />
+        </div>
+    </div>
+    <div class="col2">
+    </div>
+    <div class="col3">
+    </div>
+</div>
+
+<div class="grid-placeholder">
+    <div class="grid ag-theme-balham"></div>
+</div>
+
+<form method="post" target="_blank" name="exportform" style="display: none;">
+</form>
+
+@section scripts {
+    <script src="~/js/features/netsuite.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new ExportFiles(@Html.Raw(Json.Serialize(Model)));
+            });
+    </script>
+}

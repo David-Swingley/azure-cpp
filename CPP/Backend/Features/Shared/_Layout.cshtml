@@ -1,0 +1,400 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="SHORTCUT ICON" href="images/favicon.ico">
+    @*<title>@ViewData["Title"] - OutSolve LaborLawCenter</title>*@
+    <title>CPP Admin</title>
+
+    @*<environment include="Development">*@
+    <link href="~/lib/animate/animate.css" rel="stylesheet" />
+    <link href="~/lib/perfect-scrollbar/css/perfect-scrollbar.css" rel="stylesheet" />
+    <link href="~/lib/slimselect/slimselect.css" rel="stylesheet" />
+    <link href="~/lib/noty/noty.css" rel="stylesheet" />
+    <link href="~/lib/flatpickr/flatpickr.css" rel="stylesheet" />
+    <link href="~/lib/multi/src/multi.css" rel="stylesheet" />
+    <link href="~/lib/sweetalert2/minimal.css" rel="stylesheet" />
+
+    <link href="~/lib/ag-grid/themes/ag-grid.css" rel="stylesheet" />
+    <link href="~/lib/ag-grid/themes/ag-theme-balham.css" rel="stylesheet" />
+
+    <link href="~/css/site.css" rel="stylesheet" asp-append-version="true" />
+    <link href="~/css/main-menu.css" rel="stylesheet" asp-append-version="true"  />
+    <link href="~/css/components.css" rel="stylesheet" asp-append-version="true" />
+    <link href="~/css/library-corrections.css" rel="stylesheet" asp-append-version="true" />
+    <link href="~/css/customizations.css" rel="stylesheet" asp-append-version="true" />
+    @*<link rel="stylesheet" href="~/lib/frappe-charts/frappe-charts.min.css" />
+    *@
+    @*</environment>
+        <environment exclude="Development">
+            <link rel="stylesheet" href="~/css/site.min.css" asp-append-version="true" />
+        </environment>*@
+
+    <style>
+        #preloader {
+            display: block;
+            position: fixed;
+            z-index: 99999;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            min-width: 100%;
+            background: #EDEDED url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTciIGhlaWdodD0iNTciIHZpZXdCb3g9IjAgMCA1NyA1NyIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBzdHJva2U9IiNmZmYiPg0KICAgIDxnIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCI+DQogICAgICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEgMSkiIHN0cm9rZS13aWR0aD0iMiI+DQogICAgICAgICAgICA8Y2lyY2xlIGN4PSI1IiBjeT0iNTAiIHI9IjUiPg0KICAgICAgICAgICAgICAgIDxhbmltYXRlIGF0dHJpYnV0ZU5hbWU9ImN5IiBiZWdpbj0iMHMiIGR1cj0iMi4ycyIgdmFsdWVzPSI1MDs1OzUwOzUwIiBjYWxjTW9kZT0ibGluZWFyIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPg0KICAgICAgICAgICAgICAgIDxhbmltYXRlIGF0dHJpYnV0ZU5hbWU9ImN4IiBiZWdpbj0iMHMiIGR1cj0iMi4ycyIgdmFsdWVzPSI1OzI3OzQ5OzUiIGNhbGNNb2RlPSJsaW5lYXIiIHJlcGVhdENvdW50PSJpbmRlZmluaXRlIi8+DQogICAgICAgICAgICA8L2NpcmNsZT4NCiAgICAgICAgICAgIDxjaXJjbGUgY3g9IjI3IiBjeT0iNSIgcj0iNSI+DQogICAgICAgICAgICAgICAgPGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iY3kiIGJlZ2luPSIwcyIgZHVyPSIyLjJzIiBmcm9tPSI1IiB0bz0iNSIgdmFsdWVzPSI1OzUwOzUwOzUiIGNhbGNNb2RlPSJsaW5lYXIiIHJlcGVhdENvdW50PSJpbmRlZmluaXRlIi8+DQogICAgICAgICAgICAgICAgPGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iY3giIGJlZ2luPSIwcyIgZHVyPSIyLjJzIiBmcm9tPSIyNyIgdG89IjI3IiB2YWx1ZXM9IjI3OzQ5OzU7MjciIGNhbGNNb2RlPSJsaW5lYXIiIHJlcGVhdENvdW50PSJpbmRlZmluaXRlIi8+DQogICAgICAgICAgICA8L2NpcmNsZT4NCiAgICAgICAgICAgIDxjaXJjbGUgY3g9IjQ5IiBjeT0iNTAiIHI9IjUiPg0KICAgICAgICAgICAgICAgIDxhbmltYXRlIGF0dHJpYnV0ZU5hbWU9ImN5IiBiZWdpbj0iMHMiIGR1cj0iMi4ycyIgdmFsdWVzPSI1MDs1MDs1OzUwIiBjYWxjTW9kZT0ibGluZWFyIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPg0KICAgICAgICAgICAgICAgIDxhbmltYXRlIGF0dHJpYnV0ZU5hbWU9ImN4IiBmcm9tPSI0OSIgdG89IjQ5IiBiZWdpbj0iMHMiIGR1cj0iMi4ycyIgdmFsdWVzPSI0OTs1OzI3OzQ5IiBjYWxjTW9kZT0ibGluZWFyIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPg0KICAgICAgICAgICAgPC9jaXJjbGU+DQogICAgICAgIDwvZz4NCiAgICA8L2c+DQo8L3N2Zz4=') center no-repeat;
+            background-size: 2.5em;
+            opacity: 1;
+        }
+    </style>
+
+    @RenderSection("styles", required: false)
+</head>
+<body>
+    <div id="preloader"></div>
+    <header class="hide-transitions">
+        <div class="flex" style="width: 100%;">
+            <div class="logo"><a href="/"><img src="~/images/llclogo.png" /></a></div>
+            <div class="push-pin pushed">
+                <a href="javascript:">
+                    <svg class="menu-icon">
+                        <use xlink:href="/images/icons.svg#angle-double-left"></use>
+                    </svg>
+                </a>
+            </div>
+            <div class="search-bar-area">
+                <span class="search-bar-button">
+                    <svg class="menu-icon">
+                        <use xlink:href="/images/icons.svg#search"></use>
+                    </svg>
+                </span>
+                <input type="text" id="search-bar-input" name="search-bar-input" class="search-bar-input" placeholder="Search for customers or locations..." />
+            </div>
+        </div>
+        <div class="header-controls">
+            <div class="pix-dropdown header-button alerts">
+                <svg class="icon">
+                    <use xlink:href="/images/icons.svg#bell"></use>
+                </svg>
+                <div class="dropdown-content">
+                    @*<div>Placeholder</div>*@
+                </div>
+            </div>
+            <div class="pix-dropdown header-button profile">
+                <div class="user-pic">
+                    <svg class="icon">
+                        <use xlink:href="/images/icons.svg#user"></use>
+                    </svg>
+                </div>
+                <div class="dropdown-content">
+                    <ul class="user-dropdown-menu">
+                        @*<li><a href="/profile">My Profile</a></li>
+                        <li><a href="/settings">Settings</a></li>
+                        <li class="spacer"></li>*@
+                        <li><a href="/logoff">Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pix-clock"><div class="date"></div><div class="time"></div></div>
+            <div class="right-push-pin pushed" style="display: none;">
+                <a href="javascript:">
+                    <svg class="menu-icon">
+                        <use xlink:href="/images/icons.svg#angle-double-left"></use>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="hide-transitions">
+        <nav class="docked">
+            <div class="sidebar visible">
+                <div class="title">
+                    <span>CPP</span> Management
+                </div>
+                <div class="dashboard-button">
+                    <a href="/" class="@Html.IsSelected(controllers: "Default", actions: "Index")">
+                        My Dashboard
+                        <svg>
+                            <use xlink:href="/images/icons.svg#home"></use>
+                        </svg>
+                    </a>
+                </div>
+                <div class="main-menu">
+                    <ul>
+                        <li>
+                            <h3>
+                                <a href="#" id="mmi1">
+                                    Plan Maintenance
+                                    <svg class="main-menu-icon">
+                                        <use xlink:href="/images/icons.svg#plus"></use>
+                                    </svg>
+                                    <svg class="main-menu-icon">
+                                        <use xlink:href="/images/icons.svg#minus"></use>
+                                    </svg>
+                                </a>
+                            </h3>
+                            <ul>
+                                <li><a href="/customers/" id="mmi11" class="@Html.IsSelected(controllers: "Customers", actions: "Index,Create,Detail,Edit,Pricing,CompanyPDF,EmployeePDF")">Customers</a></li>
+                                @*<li><a href="/locations/" id="mmi13" class="@Html.IsSelected(controllers: "Locations", actions: "Index,Create,Edit")">Locations</a></li>*@
+                                <li><a href="/locations/bulk-edit/" id="mmi14" class="@Html.IsSelected(controllers: "Locations", actions: "BulkEdit")">Bulk Edits</a></li>
+                                @*<li><a href="/locations/renewals/" id="mmi15" class="@Html.IsSelected(controllers: "Locations", actions: "Renewal")">Renewals</a></li>*@
+                            </ul>
+                        </li>
+                        <li>
+                            <h3>
+                                <a href="#" id="mmi8">
+                                    NetSuite
+                                    <svg class="main-menu-icon">
+                                        <use xlink:href="/images/icons.svg#plus"></use>
+                                    </svg>
+                                    <svg class="main-menu-icon">
+                                        <use xlink:href="/images/icons.svg#minus"></use>
+                                    </svg>
+                                </a>
+                            </h3>
+                            <ul>
+                                <li><a href="/netsuite/exports/" id="mmi81" class="@Html.IsSelected(controllers: "NetSuite", actions: "Exports")">Export</a></li>
+                                <li><a href="/netsuite/exports/revisions/" id="mmi82" class="@Html.IsSelected(controllers: "NetSuite", actions: "ExportsRevisions")">Export Revisions</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <h3>
+                                <a href="#" id="mmi2">
+                                    Fulfillment
+                                    <svg class="main-menu-icon">
+                                        <use xlink:href="/images/icons.svg#plus"></use>
+                                    </svg>
+                                    <svg class="main-menu-icon">
+                                        <use xlink:href="/images/icons.svg#minus"></use>
+                                    </svg>
+                                </a>
+                            </h3>
+                            <ul>
+                                <li><a href="/fulfillment/orders" id="mmi21" class="@Html.IsSelected(controllers: "Fulfillment", actions: "Orders")">Fulfill Orders</a></li>
+                                <li><a href="/fulfillment/billOnly-orders" id="mmi22" class="@Html.IsSelected(controllers: "Fulfillment", actions: "BillOnlyOrders")">Fulfill Bill Only</a></li>
+                                <li><a href="/fulfillment/replacements" id="mmi23" class="@Html.IsSelected(controllers: "Fulfillment", actions: "Replacements")">Fulfill Replacements</a></li>
+                                <li><a href="/fulfillment/update-orders" id="mmi24" class="@Html.IsSelected(controllers: "Fulfillment", actions: "UpdateOrders")">Fulfill Quantity Updates</a></li>
+                                <li><a href="/fulfillment/reshipments" id="mmi25" class="@Html.IsSelected(controllers: "Fulfillment", actions: "Reshipments")">Fulfill Reshipments</a></li>
+                                <li><a href="/fulfillment/eCompliance-orders" id="mmi26" class="@Html.IsSelected(controllers: "Fulfillment", actions: "EComplianceOrders")">Fulfill eCompliance</a></li>
+                                <li><a href="/fulfillment/renewals" id="mmi27" class="@Html.IsSelected(controllers: "Fulfillment", actions: "Renewals")">Fulfill Renewals</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <h3>
+                                <a href="#" id="mmi7">
+                                    Sales Tools
+                                    <svg class="main-menu-icon">
+                                        <use xlink:href="/images/icons.svg#plus"></use>
+                                    </svg>
+                                    <svg class="main-menu-icon">
+                                        <use xlink:href="/images/icons.svg#minus"></use>
+                                    </svg>
+                                </a>
+                            </h3>
+                            <ul>
+                                <li><a href="/sales/renewal-report" id="mmi71" class="@Html.IsSelected(controllers: "Sales", actions: "RenewalReport")">Renewal Report</a></li>
+                                <li><a href="/sales/item-counts" id="mmi72" class="@Html.IsSelected(controllers: "Sales", actions: "ItemCounts")">Item Counts</a></li>
+                                <li><a href="/sales/price-change-report" id="mmi73" class="@Html.IsSelected(controllers: "Sales", actions: "PriceChangeReport")">Price Change Report</a></li>
+                                <li><a href="/sales/auto-items-spreadsheet" id="mmi74" class="@Html.IsSelected("Sales", actions: "AutoItemsSpreadsheet")">City/County Auto Items Spreadsheet</a></li>
+                            </ul>
+                        </li>
+@*                        <li>
+                            <h3>
+                                <a href="#" id="mmi6">
+                                    Billing
+                                    <svg class="main-menu-icon">
+                                        <use xlink:href="/images/icons.svg#plus"></use>
+                                    </svg>
+                                    <svg class="main-menu-icon">
+                                        <use xlink:href="/images/icons.svg#minus"></use>
+                                    </svg>
+                                </a>
+                            </h3>
+                            <ul>
+                                <li><a href="/billing/ca-tax-calc" id="mmi62" class="@Html.IsSelected(controllers: "Billing", actions: "CATax")">CA Tax Calculation</a></li>
+                            </ul>
+                        </li>*@
+                        <li>
+                            <h3>
+                                <a href="#" id="mmi3">
+                                    Manage Shipments
+                                    <svg class="main-menu-icon">
+                                        <use xlink:href="/images/icons.svg#plus"></use>
+                                    </svg>
+                                    <svg class="main-menu-icon">
+                                        <use xlink:href="/images/icons.svg#minus"></use>
+                                    </svg>
+                                </a>
+                            </h3>
+                            <ul>
+                                <li><a href="/shipments/" id="mmi31" class="@Html.IsSelected(controllers: "Shipments", actions: "Index,Create,Edit")">Shipments</a></li>
+                                <li><a href="/pdf-shipments/" id="mmi37" class="@Html.IsSelected(controllers: "PDFShipments", actions: "Index,Create,Edit")">PDF Updates</a></li>
+                                <li><a href="/shipments/queue" id="mmi32" class="@Html.IsSelected(controllers: "Shipments", actions: "Queue")">Shipment Queue</a></li>
+                                <li><a href="/shipped-orders/" id="mmi33" class="@Html.IsSelected(controllers: "ShippedOrders", actions: "Index")">Search Shipped Orders</a></li>
+                                <li><a href="/shipments/print-counts/" id="mmi34" class="@Html.IsSelected(controllers: "Shipments", actions: "PrintCounts")">Print Counts</a></li>
+                                <li><a href="/shipments/email-lists/" id="mmi35" class="@Html.IsSelected(controllers: "Shipments", actions: "EmailLists")">Email Lists</a></li>
+                                <li><a href="/shipments/returns/" id="mmi36" class="@Html.IsSelected(controllers: "Shipments", actions: "Returns")">Returns</a></li>
+                                <li><a href="/shipped-orders/import-tracking" id="mmi37" class="@Html.IsSelected(controllers: "ShippedOrders", actions: "ImportTracking")">Import Tracking</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <h3>
+                                <a href="#" id="mmi5">
+                                    CSV Uploads
+                                    <svg class="main-menu-icon">
+                                        <use xlink:href="/images/icons.svg#plus"></use>
+                                    </svg>
+                                    <svg class="main-menu-icon">
+                                        <use xlink:href="/images/icons.svg#minus"></use>
+                                    </svg>
+                                </a>
+                            </h3>
+                            <ul>
+                                <li><a href="/uploads/locations" id="mmi51" class="@Html.IsSelected(controllers: "Uploads", actions: "Locations")">Locations</a></li>
+                                <li><a href="/uploads/multi-customer" id="mmi55" class="@Html.IsSelected(controllers: "Uploads", actions: "MultiCustomers")">Multi Customer Update</a></li>
+                                <li><a href="/uploads/customers" id="mmi58" class="@Html.IsSelected(controllers: "Uploads", actions: "Customers")">Customers Upload</a></li>
+                                <li><a href="/uploads/auto-items" id="mmi52" class="@Html.IsSelected(controllers: "Uploads", actions: "AutoItems")">Auto Items</a></li>
+                                @* <li><a href="/uploads/employee-pdfs" id="mmi55" class="@Html.IsSelected(controllers: "Uploads", actions: "EnployeePDFs")">Employee PDFs</a></li> *@
+                                <li><a href="/uploads/returns" id="mmi53" class="@Html.IsSelected(controllers: "Uploads", actions: "Returns")">Returns</a></li>
+                                <li><a href="/uploads/address-compare" id="mmi54" class="@Html.IsSelected(controllers: "Uploads", actions: "AddressCompare")">Address Compare</a></li>
+                                <li><a href="/uploads/pricing" id="mmi55" class="@Html.IsSelected(controllers: "Uploads", actions: "Pricing")">Pricing</a></li>
+                                <li><a href="/uploads/quickbooks" id="mmi56" class="@Html.IsSelected(controllers: "Uploads", actions: "QuickBooks")">QuickBooks</a></li>
+                                <li><a href="/uploads/quickbooks-notes" id="mmi57" class="@Html.IsSelected(controllers: "Uploads", actions: "QuickBooksNotes")">QuickBooks Notes</a></li>
+                                <li><a href="/uploads/address-groups/emails" id="mmi58" class="@Html.IsSelected(controllers: "Uploads", actions: "AddressGroupEmails")">Address Group Emails</a></li>
+                                <li><a href="/uploads/locations/emails" id="mmi59" class="@Html.IsSelected(controllers: "Uploads", actions: "LocationEmails")">Location Emails</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <h3>
+                                <a href="#" id="mmi4">
+                                    Admin
+                                    <svg class="main-menu-icon">
+                                        <use xlink:href="/images/icons.svg#plus"></use>
+                                    </svg>
+                                    <svg class="main-menu-icon">
+                                        <use xlink:href="/images/icons.svg#minus"></use>
+                                    </svg>
+                                </a>
+                            </h3>
+                            <ul>
+                                <li><a href="/items/" id="mmi41" class="@Html.IsSelected(controllers: "Items", actions: "Index,Create,Edit")">Items</a></li>
+                                <li><a href="/item-groups/" id="mmi42" class="@Html.IsSelected(controllers: "ItemGroups", actions: "Index,Create,Edit")">Item Groups</a></li>
+                                <li><a href="/auto-items/" id="mmi43" class="@Html.IsSelected(controllers: "AutoItems", actions: "Index,Create,Edit")">Auto Items</a></li>
+                                <li><a href="/scheduled-tasks/" id="mmi44" class="@Html.IsSelected(controllers: "ScheduledTasks", actions: "Index,Create,Edit")">Scheduled Tasks</a></li>
+                                <li><a href="/billing-terms/" id="mmi45" class="@Html.IsSelected(controllers: "BillingTerms", actions: "Index,Create,Edit")">Billing Terms</a></li>
+                                <li><a href="/email-logs/" id="mmi46" class="@Html.IsSelected(controllers: "EmailLogs", actions: "Index")">Email Logs</a></li>
+                                <li><a href="/customers/edit-origin" id="mmi47" class="@Html.IsSelected(controllers: "Customers", actions: "EditOrigin")">Customer Origin</a></li>
+
+                                @*<li>
+                    <a href="#" id="mmi410">
+                        Security
+                        <svg class="caret-menu-icon">
+                            <use xlink:href="/images/icons.svg#caret-down"></use>
+                        </svg>
+                    </a>
+                    <ul>
+                        <li><a href="/security/users" id="mmi411" class="@Html.IsSelected(controllers: "Users", actions: "Index,Create,Edit,Detail")">Users</a></li>
+                        <li><a href="/security/roles" id="mmi412" class="@Html.IsSelected(controllers: "Roles", actions: "Index,Create,Edit,Detail")">Roles</a></li>
+                    </ul>
+                </li>*@
+                            </ul>
+                        </li>
+                    </ul>
+                    <div style="height:20px"></div>
+                </div>
+            </div>
+            <div class="nav-slider">
+                <svg class="slider-icon">
+                    <use xlink:href="/images/icons.svg#angle-right"></use>
+                </svg>
+                <svg class="slider-icon" style="font-size: 2em;">
+                    <use xlink:href="/images/icons.svg#angle-right"></use>
+                </svg>
+                <svg class="slider-icon">
+                    <use xlink:href="/images/icons.svg#angle-right"></use>
+                </svg>
+            </div>
+        </nav>
+
+        <div class="content-panel">
+            <div class="content">
+                @RenderBody()
+            </div>
+        </div>
+
+        <div id="right-pane">
+            <div class="right-sidebar">
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-file-info">
+            <span class="file-info-source" style="margin-left: 1em;">User logged in...</span>
+        </div>
+        <div class="footer-controls">
+            <a href="#"><span class="icon-diff"></span>1 file</a>
+        </div>
+    </footer>
+
+    <div class='processing-global' style='display: none;'>
+        <div class='loader'>
+            <svg class='spinner' viewBox='0 0 66 66' xmlns='http://www.w3.org/2000/svg'>
+                <circle class='path' fill='none' stroke-width='6' stroke-linecap='round' cx='33' cy='33' r='30'></circle>
+            </svg>
+        </div>
+        <div class='status-message'><p class='processingMessage'></p></div>
+    </div>
+
+    @*<environment include="Development">
+    *@
+    <script src="~/lib/axios/axios.min.js" asp-append-version="true" async></script>
+    <script src="~/lib/perfect-scrollbar/dist/perfect-scrollbar.min.js" asp-append-version="true" async></script>
+    <script src="~/lib/slimselect/slimselect.js" asp-append-version="true" async></script>
+    <script src="~/lib/noty/noty.js" asp-append-version="true" async></script>
+    <script src="~/lib/flatpickr/flatpickr.js" asp-append-version="true" async></script>
+    <script src="~/lib/multi/src/multi.js" asp-append-version="true" async></script>
+    <script src="~/lib/sweetalert2/sweetalert2.min.js" asp-append-version="true" async></script>
+    <script src="~/lib/ag-grid/ag-grid-enterprise.noStyle.js" asp-append-version="true" async></script>
+    <script src="~/lib/tracking-number-validation/index.js" asp-append-version="true" async></script>
+
+    <script src="~/js/app.js" asp-append-version="true" async></script>
+    <script src="~/js/common.js" asp-append-version="true" async></script>
+    <script src="~/js/messages.js" asp-append-version="true" async></script>
+    <script src="~/js/editors.js" asp-append-version="true" async></script>
+    <script src="~/js/notifications.js" asp-append-version="true" async></script>
+    <script src="~/js/utilities.js" asp-append-version="true" async></script>
+
+    @*Load Components*@
+    <script src="~/js/pix-components/events.js" asp-append-version="true" async></script>
+    <script src="~/js/pix-components/grid.js" asp-append-version="true" async></script>
+    <script src="~/js/pix-components/searchInput.js" asp-append-version="true" async></script>
+    <script src="~/js/pix-components/fileInput.js" asp-append-version="true" async></script>
+    <script src="~/js/pix-components/autocomplete.js" asp-append-version="true" async></script>
+    <script src="~/js/pix-components/dropdown.js" asp-append-version="true" async></script>
+    <script src="~/js/pix-components/tabs.js" asp-append-version="true" async></script>
+
+    @*Load Custom Components*@
+    <script src="~/js/custom-components/fulfillmentGrid.js" asp-append-version="true" async></script>
+    <script src="~/js/custom-components/itemGrid.js" asp-append-version="true" async></script>
+    <script src="~/js/custom-components/pricingGrid.js" asp-append-version="true" async></script>
+    <script src="~/js/custom-components/pricingHistoryGrid.js" asp-append-version="true" async></script>
+
+    @*Load Modals*@
+    <script src="~/js/modals/modals.js" asp-append-version="true" async></script>
+
+    <script>
+        app = {};
+        app.queue = [];
+        app.data = @Html.Raw(Json.Serialize(this.ViewContext.RouteData.Values["data"]));
+        window.addEventListener("load", function (e) { window.removeEventListener("load", arguments.callee, !1); new App(); });
+    </script>
+
+    @*</environment>
+        <environment exclude="Development">
+            <script src="~/js/app.min.js" type="module" asp-append-version="true"></script>
+        </environment>*@
+
+    @RenderSection("scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,84 @@
+﻿@{
+    Layout = "_LayoutMultiOrder";
+
+    ViewData["Entity"] = "Customers";
+    ViewData["Descriptor"] = "Create, view and manage customers";
+}
+
+@section styles{
+    <style>
+        .grid-placeholder {
+            height: calc(100% - 130px);
+        }
+
+        .form-element .form-control {
+            display: block;
+            padding: 6px 12px;
+            color: #666;
+            background-color: #fff;
+            border: 1px solid #d7d7d7;
+            transition: border-color ease-in-out .15s,box-shadow ease-in-out .15s;
+        }
+    </style>
+}
+
+
+<partial name="PageHeader" />
+
+<div style="display:flex">
+    <div class="search-placeholder" style="margin-right: 3em;"></div>
+
+    <div class="radio-toggle">
+        <input type="radio" name="activeToggle" id="activeActive" value="1" checked="checked" />
+        <label for="activeActive">Active</label>
+        <input type="radio" name="activeToggle" id="activeInactive" value="0" />
+        <label for="activeInactive">Inactive</label>
+        <input type="radio" name="activeToggle" id="activeAll" value="-1" />
+        <label for="activeAll">All</label>
+    </div>
+</div>
+
+<div style="display:flex;">
+    <div class="form-element">
+        <label># of Locations:</label>
+        <select id="locationsNumber" name="locationsNumber" class="form-control">
+            <option value="" selected></option>
+            <option value="1-49">1-49</option>
+            <option value="50-99">50-99</option>
+            <option value="100-249">100-249</option>
+            <option value="250-499">250-499</option>
+            <option value="500-999">500-999</option>
+            <option value="1000-1999">1000-1999</option>
+            <option value="2000-2147483647">2000+</option>
+        </select>
+    </div>
+</div>
+
+<div class="form-button-bar" style="justify-content: space-between;">
+    <div style="width: 33%; display: flex; justify-content: start;">
+        <button class="form-button green" id="export-button" disabled style="width: 200px;">Export</button>
+    </div>
+</div>
+
+<div class="grid-placeholder">
+    <div class="grid ag-theme-balham"></div>
+</div>
+
+<form method="post" target="_blank" name="exportform" style="display: none;">
+    <input type="hidden" name="customerIds" id="customerIds" />
+</form>
+
+
+@section scripts {
+    <script src="~/js/features/customers.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new CustomerSearch(
+                    @Html.Raw(Json.Serialize(Model)),
+                    "multi"
+                );
+            });
+    </script>
+}

@@ -1,0 +1,53 @@
+﻿@model CPP.Data.Business.PDFShipments.PDFShipment
+
+@{
+    ViewData["Entity"] = "PDF Update";
+    ViewData["ID"] = Model.Name;
+    ViewData["Descriptor"] = Model.Description;
+}
+
+<partial name="PageHeader" />
+
+<div class="panel">
+    <div class="form-panel">
+        <div class="row">
+            <div class="col x2">
+                <div class="form-element">
+                    <label>Name:</label>
+                    <div class="pix-display">@Model.Name</div>
+                </div>
+            </div>
+            <div class="col x2"></div>
+        </div>
+        <div class="row">
+            <div class="col x2">
+                <div class="form-element">
+                    <label>Description:</label>
+                    <div class="pix-display">@Model.Description</div>
+                </div>
+            </div>
+            <div class="col x2"></div>
+        </div>
+        <div class="row spacer"></div>
+        <div class="row">
+            <div class="col x2">
+                <div class="form-element">
+                    <label>Affected State:</label>
+                    <div class="pix-display">@Model.State</div>
+                </div>
+            </div>
+            <div class="col x2"></div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/js/features/pdfShipments.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new PDFShipmentDetail(@Html.Raw(Json.Serialize(Model)));
+            });
+    </script>
+}

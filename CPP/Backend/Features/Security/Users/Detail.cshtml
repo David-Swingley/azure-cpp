@@ -1,0 +1,43 @@
+﻿@model CPP.Data.Business.Users.User
+
+@{
+    ViewData["Entity"] = "User";
+    ViewData["ID"] = Model.FirstName + " " + Model.LastName;
+    ViewData["Descriptor"] = "Username: " + Model.UserName;
+}
+
+<partial name="PageHeader" />
+
+<div class="panel">
+    <div class="form-panel">
+        <div class="row">
+            <div class="col">
+                <div class="form-element">
+                    <label>Email:</label>
+                    <div class="pix-display">@Model.Email</div>
+                </div>
+            </div>
+            <div class="col x3"></div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <div class="form-element">
+                    <label>Role:</label>
+                    <div class="pix-display">@Model.Role.Name</div>
+                </div>
+            </div>
+            <div class="col x3"></div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/js/features/security/users.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new UserDetail(@Html.Raw(Json.Serialize(Model)));
+            });
+    </script>
+}

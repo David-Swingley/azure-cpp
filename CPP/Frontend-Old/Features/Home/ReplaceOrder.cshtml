@@ -1,0 +1,158 @@
+<div id="company-header" class="company-header center-block open-sans company-header-my-account">
+    
+</div>
+
+<div class="nav-bar open-sans">
+
+</div>
+
+<div class="location-input-container replace-location-container open-sans">
+    <span class="location-input-edit">Replace Location</span>
+    <form id="location-input-form">
+        <div class="">
+            <div>
+                <label for="company-to-ship">Ship To Company Name:</label>
+                <input id="company-to-ship" type="text">
+            </div>
+
+            <div class="two-inputs-container">
+                <div>
+                    <label for="attention-person">Attention Person:</label>
+                    <input id="attention-person" type="text" readonly>
+                </div>
+
+                <div>
+                    <label for="phone">Phone:</label>
+                    <input id="phone" type="tel" readonly>
+                </div>
+            </div>
+            
+            <div>
+                <label for="address-1">Address 1:</label>
+                <input id="address-1" type="text" readonly>
+            </div>
+
+            <div>
+                <label for="address-2">Address 2:</label>
+                <input id="address-2" type="text" readonly>
+            </div>
+
+            <div class="two-inputs-container">
+
+                <div>
+                    <label for="city">City</label>
+                    <input id="city" type="text" readonly>
+                </div>
+
+                <div>
+                    <label for="state">State:</label>
+                    <select id="state" name="state">
+                        <option value="-">&mdash;</option>
+                        <option value="AL">AL</option>
+                        <option value="AK">AK</option>
+                        <option value="AZ">AZ</option>
+                        <option value="AR">AR</option>
+                        <option value="CA">CA</option>
+                        <option value="CO">CO</option>
+                        <option value="CT">CT</option>
+                        <option value="DE">DE</option>
+                        <option value="DC">DC</option>
+                        <option value="FL">FL</option>
+                        <option value="GA">GA</option>
+                        <option value="HI">HI</option>
+                        <option value="ID">ID</option>
+                        <option value="IL">IL</option>
+                        <option value="IN">IN</option>
+                        <option value="IA">IA</option>
+                        <option value="KS">KS</option>
+                        <option value="KY">KY</option>
+                        <option value="LA">LA</option>
+                        <option value="ME">ME</option>
+                        <option value="MD">MD</option>
+                        <option value="MA">MA</option>
+                        <option value="MI">MI</option>
+                        <option value="MN">MN</option>
+                        <option value="MS">MS</option>
+                        <option value="MO">MO</option>
+                        <option value="MT">MT</option>
+                        <option value="NE">NE</option>
+                        <option value="NV">NV</option>
+                        <option value="NH">NH</option>
+                        <option value="NJ">NJ</option>
+                        <option value="NM">NM</option>
+                        <option value="NY">NY</option>
+                        <option value="NC">NC</option>
+                        <option value="ND">ND</option>
+                        <option value="OH">OH</option>
+                        <option value="OK">OK</option>
+                        <option value="OR">OR</option>
+                        <option value="PA">PA</option>
+                        <option value="RI">RI</option>
+                        <option value="SC">SC</option>
+                        <option value="SD">SD</option>
+                        <option value="TN">TN</option>
+                        <option value="TX">TX</option>
+                        <option value="UT">UT</option>
+                        <option value="VT">VT</option>
+                        <option value="VA">VA</option>
+                        <option value="WA">WA</option>
+                        <option value="WV">WV</option>
+                        <option value="WI">WI</option>
+                        <option value="WY">WY</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="two-inputs-container">
+                <div>
+                    <label for="zipcode">Zip:</label>
+                    <input id="zipcode" type="number" readonly>
+                </div>
+            </div>
+            
+        </div>
+
+        <div class="dividing-line"></div>
+
+        <div class="add-new-location-time-quantity-info">
+            <div>
+                <label for="invoice-number">Invoice:</label>
+                <input id="invoice-number" type="text" readonly>
+            </div>
+            <div style="display:none;">
+                <label for="desired-ship-date">Desired Ship Date</label>
+                <select id="desired-ship-date" name="desired-ship-date">
+                    <option value="-">&mdash;</option>
+                </select>
+            </div>
+            <label for="special-shipping-instructions">Special Shipping Instructions</label>
+            <textarea id="special-shipping-instructions"></textarea>
+        </div>
+
+    </form>
+
+    <div style="font-size: 13px;">Note: double click quantity to edit it and press enter to confirm. The new quantity must be lower.</div>
+    <div id="items-container" style="margin-top: 30px;height: 130px;">
+        <div id="items-grid" style="min-height: 100px; height:100%; width: 880px;"></div>
+    </div>
+    <input id="replace-order-submit" type="submit">
+</div>
+
+<div class="copyright open-sans modified-copyright">
+    <div class="copyright-message">&copy; OutSolve Labor Law Center @DateTime.UtcNow.Year. All Rights Reserved..</div>
+    <div class="phone-assistance">For assistance, please call us at 1-800-745-9970</div>
+</div>
+
+@section scripts {
+    <script src="~/js/features/table.js" asp-append-version="true"></script>
+    <script src="~/js/features/locationinput.js" asp-append-version="true"></script>
+    <script src="~/js/features/replacelocation.js" asp-append-version="true"></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                const addnewlocation = new AddNewLocation(@Html.Raw(Json.Serialize(Model)));
+            });
+    </script>
+}

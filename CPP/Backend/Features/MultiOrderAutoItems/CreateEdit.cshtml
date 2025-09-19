@@ -1,0 +1,89 @@
+﻿@{
+    Layout = "_LayoutMultiOrder";
+}
+
+@model CPP.Data.Business.Items.AutoItem
+
+@{
+    ViewData["Entity"] = "Auto Item";
+    ViewData["ID"] = Model.Name;
+
+    var multiOrderItems = await Cache.LoadAsync(CacheKeys.MultiOrderItems);
+    var states = await Cache.LoadAsync(CacheKeys.StatesAndProvinces);
+}
+
+<partial name="PageHeader" />
+
+<div class="panel">
+    <div class="form-panel">
+        <form>
+            <pix-id asp-for="AutoItemId" class="master" />
+            <div class="row">
+                <div class="col x2">
+                    <div class="form-element">
+                        <label>Name:</label>
+                        <pix-input asp-for="Name" />
+                    </div>
+                </div>
+                <div class="col x2"></div>
+            </div>
+            <div class="row">
+                <div class="col x2">
+                    <div class="form-element">
+                        <label>Description:</label>
+                        <pix-input asp-for="Description" />
+                    </div>
+                </div>
+                <div class="col x2"></div>
+            </div>
+            <div class="row">
+                <div class="col x2" style="flex-flow: row;">
+                    <div class="form-element" style="width: 170px;">
+                        <label>State: <abbr title="required">*</abbr></label>
+                        <pix-select allow-search="true" asp-for="State" asp-items="@states.Select(x => new SelectListItem{Text = x.Text, Value = x.Value})">
+                            <option value="">Please select a state</option>
+                        </pix-select>
+                    </div>
+                </div>
+                <div class="col x2"></div>
+            </div>
+            <div class="row">
+                <div class="col x3">
+                    <div class="form-element">
+                        <label>Zip Codes (comma seperated):</label>
+                        <pix-input asp-for="ZipCodeString" />
+                    </div>
+                </div>
+                <div class="col"></div>
+            </div>
+            <div class="row">
+                <div class="col x2">
+                    <div class="form-element">
+                        <label>Items:</label>
+
+                        <select required multiple="multiple" name="itemsSelect" id="itemsSelect">
+                            @foreach (var item in multiOrderItems) {
+                                <option value="@item.Value">@item.Text</option>
+                            }
+                        </select>
+
+                    </div>
+                </div>
+                <div class="col x2"></div>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+
+@section scripts {
+    <script src="~/js/features/multiOrderAutoItems.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new MultiOrderAutoItemEdit(@Html.Raw(Json.Serialize(Model)));
+            });
+    </script>
+}

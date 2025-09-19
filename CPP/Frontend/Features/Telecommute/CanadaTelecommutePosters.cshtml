@@ -1,0 +1,192 @@
+﻿@model CPP.Frontend.Options.CanadaTelecommutePostersOptions
+
+@section styles{
+    <style>
+        .poster-container {
+            margin-bottom: 10px;
+        }
+
+        .poster{
+            padding: 20px;
+        }
+
+        .state-heading {
+            color: #06AFDA;
+            font-size: 22px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .poster > .title {
+            font-size: 16px;
+            text-align: center;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .requirements  {
+            display: flex;
+            flex-direction: row;
+        }
+
+         .requirements > div {
+            flex: 0 0 50%;
+        }
+
+        .requirements .heading {
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .revision > .title {
+            font-weight: normal;
+        }
+
+        .download-pdf {
+            margin-top: 10px;
+        }
+
+        .quick-links {
+            margin-bottom: 40px;
+        }
+
+        .quick-links > select {
+            width: 200px;
+        }
+
+        .all-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin: 10px 0;
+            margin-bottom: 20px;
+            padding: 10px;
+            background: #eee;
+            border: 1px solid #ccc;
+            align-items: center;
+            display: none;
+        }
+
+            .all-links a {
+                margin-top: 0;
+                color: #06afda;
+                font-size: 16px;
+                display: none;
+            }
+    </style>
+}
+
+
+<div class="page-title" id="top">Canadian Province & Terittory Specific Telecommute Posters</div>
+
+@if (Model.States.Count > 0) {
+    <div class="quick-links">
+        <div class="title">Quick Jump:</div>
+        <select name="quickLinkSelect" id="quickLinkSelect" required>
+            <option value="">Please select a province:</option>
+            @foreach (var state in Model.States) {
+                <option value='@state.Abbr'>@state.Name</option>
+            }
+        </select>
+    </div>
+}
+
+<div class="all-links">
+    <a class="download-pdf" href="https://www.laborlawcenter.com/media/wysiwyg/pdf/PLL_Canada.zip" target="_blank" id="allcaen">
+        Download All Canada English Posters
+    </a>
+    <a class="download-pdf" href=" https://www.laborlawcenter.com/media/wysiwyg/pdf/PLL_Canada.zip" target="_blank" id="allcafr">
+        Download All Canada French Posters
+    </a>
+</div>
+
+@foreach (var state in Model.States) {
+
+    <div class="tc-container @state.Abbr" style="display:none;">
+        <div class="state-heading name @state.Abbr">@state.Name Posters</div>
+
+        @foreach (var notice in state.Notices) {
+            <div class="poster-container" >
+
+                <div class="poster-info">
+                    <div class="poster">
+                        <div class="title">@notice.Name</div>
+                        <div class="poster-image">
+                            <img src="/images/telecommute/@(notice.PosterImage)" alt="@notice.Name" />
+                        </div>
+                    </div>
+                    <div class="requirements">
+                        <div>
+                            <div class="heading">
+                                @state.Name (@state.Abbr) Province Posting Requirements:
+                            </div>
+                            <ul class="state-requirements">
+                                @foreach (var req in notice.StateItems) {
+                                    <li>@req</li>
+                                }
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="revision">
+                        <div class="title">Download</div>
+                        <a class="download-pdf" href="/pdfs/@(notice.DownloadLink)" target="_blank">
+                            <img src="/images/pdf-icon.png">
+                        </a>
+                    </div>
+                </div>
+
+
+            </div>
+        }
+        <a class="return-to-top" href="#top">Back To Top</a>
+    </div>
+}
+
+
+
+@section scripts {
+
+    <script type="text/javascript">
+        var quickSelect = document.querySelector("#quickLinkSelect");
+
+        quickSelect.addEventListener("change", function (evt) {
+            var state = document.querySelector(".name." + quickSelect.value);
+
+            state.scrollIntoView({ behavior: 'smooth' });
+            quickSelect.value = "";
+        });
+
+
+        var items = app.data.user.telecommuteProvinces.split(",");
+
+        items = items.filter(e => e !== '');
+
+        for (var i = quickSelect.length-1; i > 0; i--) {
+            var idx = items.indexOf(quickSelect[i].value);
+
+            if(idx < 0){
+                quickSelect[i].remove();
+            }
+        }
+
+        for(var i = 0; i < items.length; i++){
+            var div = document.querySelector(".tc-container." +  items[i]);
+            if(div != null)
+                div.style.display = "block";
+        }
+
+
+        if (items.includes("ALLCAEN") || items.includes("ALLCAFR")) {
+            document.querySelector(".all-links").style.display = "flex";
+
+            if (items.includes("ALLCAEN")) {
+                document.getElementById("allcaen").style.display = "block";
+            }
+
+            if (items.includes("ALLCAFR")) {
+                document.getElementById("allcafr").style.display = "block";
+            }
+        }
+    </script>
+}
+

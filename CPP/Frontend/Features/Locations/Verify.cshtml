@@ -1,0 +1,66 @@
+﻿
+@section styles{
+    <style>
+
+    </style>
+}
+
+
+    <div class="page-title">Verify Addresses for Upcoming Shipments</div>
+
+    <div class="page-messages">
+        <div class="message">
+            <div class="icon">
+                <svg>
+                    <use xlink:href="/images/icons.svg#info-circle"></use>
+                </svg>
+            </div>
+            <p>This page lists your locations that may need address verification before we can ship replacement posters due to a mandatory update. If there are no locations listed below, your addresses have already been verified or there are no upcoming shipments at this time.  To verify an address, select one or more locations and then click 'Verify OK to Ship'</p>
+        </div>
+        <div class="message warning verify-message">
+            <div class="icon">
+                <svg>
+                    <use xlink:href="/images/icons.svg#exclamation-circle"></use>
+                </svg>
+            </div>
+            <p>You currently have mandatory updates that need to be shipped so you can receive the most up to date poster. Please review the locations below, make any necessary edits, and then verify the address is OK so we can proceed with shipping.</p>
+        </div>
+    </div>
+
+    <div class="table-bar">
+        <div class="left" style="display:flex;">
+            <div class="form-element" style="width: auto;margin-right: 20px;">
+                <input type="text" id="quick-search-input" placeholder="Type to search any column..." style="padding: 3px 5px; width: 400px;" />
+            </div>
+            <select name="sortSelect" id="sortSelect" required>
+                <option value="">Sort By:</option>
+                <option value='SA'>State - Asc</option>
+                <option value='SD'>State - Desc</option>
+            </select>
+        </div>
+        <div class="right">
+            <div>
+                <button class="table-bar-button orange" id="verify-button" style="width: 160px;" disabled>Verify OK to Ship</button>
+            </div>
+            <div>
+                <button class="table-bar-button blue last" id="export-button">Export</button>
+            </div>
+        </div>
+    </div>
+    <div class="grid-placeholder">
+        <div class="grid ag-theme-balham"></div>
+    </div>
+
+
+
+@section scripts {
+    <script src="~/js/locations.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new Verify(@Html.Raw(Json.Serialize(Model)));
+            });
+    </script>
+}
+

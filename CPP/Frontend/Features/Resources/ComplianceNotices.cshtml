@@ -1,0 +1,112 @@
+﻿@model CPP.Frontend.Options.CompliancePostersOptions
+
+@section styles{
+    <style>
+        .poster-container {
+            margin-bottom: 10px;
+        }
+
+        .poster{
+            padding: 20px;
+        }
+
+        .state-heading {
+            color: #06AFDA;
+            font-size: 22px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .poster > .title {
+            font-size: 16px;
+            text-align: center;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .requirements > .heading {
+            font-weight: normal;
+        }
+
+        .requirements > .desc {
+            color: #666;
+        }
+        .revision > .title {
+            font-weight: normal;
+        }
+
+        .download-pdf {
+            margin-top: 10px;
+        }
+
+        .quick-links {
+            margin-bottom: 40px;
+        }
+    </style>
+}
+
+
+<div class="page-title" id="top">State Specific Compliance Notices</div>
+
+@if (Model.States.Count > 0) {
+    <div class="quick-links">
+        <div class="title">Quick Jump:</div>
+        <select name="quickLinkSelect" id="quickLinkSelect" required>
+            <option value="">Please select a state:</option>
+            @foreach (var state in Model.States) {
+                <option value='@state.Abbr'>@state.Name</option>
+            }
+        </select>
+    </div>
+}
+
+@foreach (var state in Model.States) {
+
+    <div class="state-heading name @state.Abbr">@state.Name Notices</div>
+
+    @foreach (var notice in state.Notices) {
+        <div class="poster-container">
+
+            <div class="poster-info">
+                <div class="poster">
+                    <div class="title">@notice.Name</div>
+                </div>
+                <div class="requirements">
+                    <div class="heading">
+                        Description
+                    </div>
+                    <div class="desc">
+                        @notice.Description
+                    </div>
+                </div>
+                <div class="revision">
+                    <div class="title">Download</div>
+                    <a class="download-pdf" href="/pdfs/@(notice.DownloadLink)" target="_blank">
+                        <img src="/images/pdf-icon.png">
+                    </a>
+                </div>
+            </div>
+
+
+        </div>
+    }
+    <a class="return-to-top" href="#top">Back To Top</a>
+
+}
+
+
+
+@section scripts {
+
+    <script type="text/javascript">
+        var quickSelect = document.querySelector("#quickLinkSelect");
+
+        quickSelect.addEventListener("change", function (evt) {
+            var state = document.querySelector(".name." + quickSelect.value);
+
+            state.scrollIntoView({ behavior: 'smooth' });
+            quickSelect.value = "";
+        });
+    </script>
+}
+

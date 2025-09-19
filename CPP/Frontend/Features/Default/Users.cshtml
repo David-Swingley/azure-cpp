@@ -1,0 +1,132 @@
+﻿@using CPP.Data.Business.CustomerLogins
+
+@section styles { 
+    <style>
+        .item-table > .table > .heading > .column.item {
+            min-width: 175px;
+        }
+
+        .item-table > .table > .rows > .row > .cell.item {
+            min-width: 175px;
+        }
+        
+        .form-title{
+            font-weight: bold;
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+    </style>
+}
+
+<div class="page-title">Manage Users</div>
+
+
+
+<div class="panel" style="background: none;">
+    <div class="form-panel" style="margin-bottom: 20px;">
+        <div class="item-table">
+            <div class="header">
+                <div class="title">Users</div>
+                <div class="buttons-div"><button class="add-new-button"><span>Add New User</span></button></div>
+            </div>
+            <div class="table">
+                <div class="heading">
+                    <div class="column item">Name</div>
+                    <div class="column desc">Email</div>
+                    <div class="column qty">Role</div>
+                    <div class="column qty">Send Emails?</div>
+                    <div class="column actions last">Actions</div>
+                </div>
+                <div class="rows">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="page-messages" style="border-top: 2px solid #999;">
+    <div class="message error validation-message" style="display: none;">
+        <div class="icon">
+            <svg>
+                <use xlink:href="/images/icons.svg#exclamation-triangle"></use>
+            </svg>
+        </div>
+        <p></p>
+    </div>
+</div>
+
+<div class="panel">
+    <div class="form-panel form-controls" style="flex-basis: 40%;display: none;">
+        <div class="form-title">Add New User</div>
+        <div class="row">
+            <div class="col x2">
+                <div class="form-element" style="width:200px;">
+                    <label>Name: <abbr title="required">*</abbr></label>
+                    <input class="pix-input" type="text" id="name" name="name" value="" data-display-name="Name" required placeholder="User's name" maxlength="50" minlength="1" autocomplete="off">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col x2">
+                <div class="form-element" style="width:400px;">
+                    <label>Email: <abbr title="required">*</abbr></label>
+                    <input class="pix-input" type="text" id="email" name="email" value="" data-display-name="Email" placeholder="User's email address" maxlength="100" minlength="1" autocomplete="off">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col x2">
+                <div class="form-element" style="width:200px;">
+                    <label>Password: <abbr title="required">*</abbr></label>
+                    <input class="pix-input" type="password" id="password" name="password" value="" data-display-name="Password" placeholder="User's password" maxlength="20" minlength="0" autocomplete="new-password">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col x2">
+                <div class="form-element" style="width:100px;">
+                    <label>Role: <abbr title="required"> *</abbr></label>
+                    <select class="pix-select" id="role" name="role" data-display-name="Role" required>
+                        <option value="">--</option>
+                        <option value="@CustomerLoginTypes.Admin">Admin</option>
+                        <option value="@CustomerLoginTypes.User">User</option>
+                        <option value="@CustomerLoginTypes.UserReadOnly">User | Read-only</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <div class="form-element" style="width:200px;">
+                    <label>Send Email Notifications?: <abbr title="required">*</abbr></label>
+                    <div class="pix-toggle"><input type="checkbox" id="sendNotifications" name="sendNotifications" data-display-name="Send Notifications" checked><label class="container" for="sendNotifications"><span class="labels"></span><span class="switch"></span></label></div>
+                </div>
+            </div>
+            <div class="col x3"></div>
+        </div>
+    </div>
+</div>
+
+<div class="page-bar" style="display: none; ">
+    <div class="left"></div>
+    <div class="center">
+        <button class="cpp-button orange" id="save-button">Save User</button>
+    </div>
+    <div class="right">
+        <span class='loading-message'><span class='loadingAnimation'></span>Saving User...</span>
+    </div>
+</div>
+
+
+@section scripts {
+    <script src="~/js/dashboard.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new Users(@Html.Raw(Json.Serialize(Model)));
+            });
+    </script>
+}

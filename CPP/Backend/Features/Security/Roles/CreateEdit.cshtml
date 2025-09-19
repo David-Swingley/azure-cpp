@@ -1,0 +1,71 @@
+﻿@model CPP.Data.Business.Roles.Role
+
+@{
+    ViewData["Entity"] = "Role";
+    ViewData["ID"] = Model.Name;
+
+    var dashboards = await Cache.LoadAsync(CacheKeys.Dashboards);
+    var menus = await Cache.LoadAsync(CacheKeys.Menus);
+}
+
+<partial name="PageHeader" />
+
+<div class="panel">
+    <div class="form-panel">
+        <form>
+            <pix-id asp-for="RoleId" class="master" />
+            <div class="row">
+                <div class="col">
+                    <div class="form-element">
+                        <label>Name: <abbr title="required">*</abbr></label>
+                        <pix-input asp-for="Name" />
+                    </div>
+                </div>
+                <div class="col x3"></div>
+            </div>
+            <div class="row">
+                <div class="col x2">
+                    <div class="form-element">
+                        <label>Description:</label>
+                        <pix-input asp-for="Description" />
+                    </div>
+                </div>
+                <div class="col x2"></div>
+            </div>
+            <div class="row spacer"></div>
+            <div class="row">
+                <div class="col">
+                    <div class="form-element">
+                        <label>Dashboard: <abbr title="required">*</abbr></label>
+                        <pix-select asp-for="DashboardId" asp-items="@dashboards.Select(x => new SelectListItem{Text = x.Text, Value = x.Value})">
+                            <option value="">Please select a dashboard</option>
+                        </pix-select>
+                    </div>
+                </div>
+                <div class="col x3"></div>
+            </div>
+            <div class="row">
+                <div class="col">
+                    <div class="form-element">
+                        <label>Menu: <abbr title="required">*</abbr></label>
+                        <pix-select asp-for="MenuId" asp-items="@menus.Select(x => new SelectListItem{Text = x.Text, Value = x.Value})">
+                            <option value="">Please select a menu</option>
+                        </pix-select>
+                    </div>
+                </div>
+                <div class="col x3"></div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/js/features/security/roles.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new RoleEdit(@Html.Raw(Json.Serialize(Model)));
+            });
+    </script>
+}

@@ -1,0 +1,72 @@
+﻿@using CPP.Data.Business.Tracking
+
+@section styles{
+    <style>
+    </style>
+}
+
+
+<div class="page-title">View Shipment History</div>
+
+<div class="page-messages">
+    <div class="message">
+        <div class="icon">
+            <svg>
+                <use xlink:href="/images/icons.svg#info-circle"></use>
+            </svg>
+        </div>
+    <p>This page displays your recent shipment history.  You can click on any address below to view recent shipments sent to that location.  If you would like to see a list of shipments across all of your locations, click the 'View By Recent Shipments' button.  <span class="red">Please reach out to your designated Account Executive for all reshipment requests.</span></p>
+    </div>
+</div>
+
+<div class="table-bar">
+    <div class="left" style="display: flex;">
+        <select name="filterByStatus" id="filterByStatus" class="gridFilterSelector" required>
+            <option value="">Tracking Status:</option>
+            @foreach (var status in Enum.GetValues<TrackingStatus>())
+            {
+                var statusStr = status.ToStringCustom();
+                <option value='@statusStr'>@statusStr</option>
+            }
+        </select>
+        <select name="filterByDescription" id="filterByDescription" class="gridFilterSelector" required>
+            <option value="">Shipment Description:</option>
+        </select>
+    </div>
+</div>
+<div class="table-bar">
+    <div class="left"  style="display: flex;">
+        <div class="form-element" style="width: auto;margin-right: 20px;">
+            <input type="text" id="quick-search-input" placeholder="Type to search any column..." style="padding: 3px 5px; width: 400px;" />
+        </div>
+        <select name="sortSelect" id="sortSelect" required>
+            <option value="">Sort By:</option>
+            <option value='SA'>State - Asc</option>
+            <option value='SD'>State - Desc</option>
+        </select>
+    </div>
+    <div class="right">
+        <div>
+            <button class="table-bar-button orange" id="shipment-view-button" style="width: 240px;">View By Recent Shipments</button>
+        </div>
+        <div>
+            <button class="table-bar-button blue last" id="export-button">Export</button>
+        </div>
+    </div>
+</div>
+<div class="grid-placeholder">
+    <div class="grid ag-theme-balham"></div>
+</div>
+
+
+@section scripts {
+    <script src="~/js/locations.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new ShipmentHistory(@Html.Raw(Json.Serialize(Model)));
+            });
+    </script>
+}
+

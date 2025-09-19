@@ -1,0 +1,95 @@
+﻿@model CPP.Data.Business.Users.User
+
+@{
+    ViewData["Entity"] = "User";
+    ViewData["ID"] = Model.FirstName + " " + Model.LastName;
+
+    var roles = await Cache.LoadAsync(CacheKeys.Roles);
+}
+
+<partial name="PageHeader" />
+
+<div class="panel">
+    <div class="form-panel">
+        <form>
+            <pix-id asp-for="UserId" class="master" />
+            <div class="row">
+                <div class="col">
+                    <div class="form-element">
+                        <label>Username: <abbr title="required">*</abbr></label>
+                        <pix-input asp-for="UserName" />
+                    </div>
+                </div>
+                <div class="col x3"></div>
+            </div>
+            <div class="row spacer"></div>
+            <div class="row">
+                <div class="col">
+                    <div class="form-element">
+                        <label>New Password: <abbr title="required">*</abbr></label>
+                        <pix-input asp-for="NewPassword" />
+                    </div>
+                </div>
+                <div class="col x3"></div>
+            </div>
+            <div class="row spacer"></div>
+            <div class="row">
+                <div class="col">
+                    <div class="form-element">
+                        <label>First Name: <abbr title="required">*</abbr></label>
+                        <pix-input asp-for="FirstName" />
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="form-element">
+                        <label>Last Name: <abbr title="required">*</abbr></label>
+                        <pix-input asp-for="LastName" />
+                    </div>
+                </div>
+                <div class="col x2"></div>
+            </div>
+            <div class="row">
+                <div class="col x2">
+                    <div class="form-element">
+                        <label>Email Address: <abbr title="required">*</abbr></label>
+                        <pix-input asp-for="Email" type="email" />
+                    </div>
+                </div>
+                <div class="col x2"></div>
+            </div>
+            <div class="row">
+                <div class="col">
+                    <div class="form-element">
+                        <label>Role: <abbr title="required">*</abbr></label>
+                        <pix-select asp-for="RoleId" asp-items="@roles.Select(x => new SelectListItem{Text = x.Text, Value = x.Value})">
+                            <option value="">Please select a role</option>
+                        </pix-select>
+                    </div>
+                </div>
+                <div class="col x3"></div>
+            </div>
+            <div class="row">
+                <div class="col">
+                    <div class="form-element">
+                        <label>Active: <abbr title="required">*</abbr></label>
+                        <pix-toggle asp-for="Active" />
+                    </div>
+                </div>
+                <div class="col x3"></div>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+
+@section scripts {
+    <script src="~/js/features/security/users.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new UserEdit(@Html.Raw(Json.Serialize(Model)));
+            });
+    </script>
+}

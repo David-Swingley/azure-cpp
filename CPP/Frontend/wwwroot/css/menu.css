@@ -1,0 +1,127 @@
+﻿
+.main-menu {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    background: #333;
+    padding: 0 40px;
+}
+
+.main-menu {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    background: #000;
+    padding: 0 40px;
+}
+
+.main-menu-item {
+    color: #fff;
+    padding: 9px 20px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.main-menu-item a {
+    color: #fff;
+}
+
+    .main-menu-item.selected {
+        background: #06afda;
+    }
+
+    .main-menu-item.hover {
+        background: #599bac;
+    }
+
+        .main-menu-item.selected.hover {
+            background: #06afda;
+        }
+
+
+
+.sub-menu-container {
+    position: relative;
+    padding: 0;
+    height: 39px;
+    background: #06afda;
+}
+
+.sub-menu {
+    position: absolute;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    background: #06afda;
+    height: 100%;
+    width: 100%;
+    visibility: hidden;
+}
+
+.sub-menu.selected{
+    visibility: visible;
+}
+
+    .sub-menu.hover {
+        visibility: visible;
+        z-index: 100;
+        background: #599bac;
+    }
+
+    .sub-menu.selected.hover {
+        visibility: visible;
+        z-index: 100;
+        background: #06afda;
+    }
+
+.sub-menu-item {
+    padding: 9px 20px;
+    cursor: pointer;
+    height: 39px;
+}
+
+.sub-menu-item.hidden {
+    display: none;
+}
+
+
+.sub-menu-item:first-child {
+    margin-left: 40px;
+}
+
+    .sub-menu-item.selected {
+        /*background-color: #037896;*/
+        background-color: #fff;
+        font-weight: bold;
+    }
+
+    .sub-menu-item a {
+        color: #fff;
+        border-bottom: 2px solid transparent;
+        transition: border-bottom .2s ease-in;
+    }
+
+    .sub-menu-item:hover a {
+        border-color: #fff;
+    }
+
+    .sub-menu-item.selected a {
+        color: #666;
+        border-bottom: none;
+    }
+
+@media only screen and (max-width: 1480px) {
+
+    .sub-menu-item {
+        font-size: 12px;
+        padding: 9px 10px;
+    }
+}
+
+@media only screen and (max-width: 1140px) {
+
+    .sub-menu-item {
+        font-size: 10px;
+        padding: 11px 10px;
+    }
+}

@@ -1,0 +1,31 @@
+﻿@model bool
+
+@{
+    Layout = "_External";
+}
+
+@section styles {
+    <style>
+        .confirmation-container {
+            flex: 1;
+        }
+    </style>
+}
+
+<div class="confirmation-container">
+    @if (Model)
+    {
+        <h1>Thank you for confirming this shipment.</h1>
+        <h2>Your account administrator has been made aware of this confirmation.</h2>
+    }
+    else
+    {
+        <h1>An error has occurred.</h1>
+        <h2>Please contact OutSolve Labor Law Center Customer Service at 800-745-9970 to confirm your shipment.</h2>
+    }
+
+</div>
+
+@section scripts {
+    <script src="~/js/external.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,65 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="SHORTCUT ICON" href="images/favicon.ico">
+    <title>Compliance Protection Plan</title>
+
+    <link href="~/css/site.css" rel="stylesheet" asp-append-version="true" />
+
+    <style>
+        .content {
+            min-height: 100%;
+        }
+
+        footer {
+            margin: 10px -40px 0 -40px;
+        }
+
+    </style>
+
+    @RenderSection("styles", required: false)
+</head>
+<body>
+    <header>
+        <a href="/">
+            <div class="logo">
+                <img src="../images/llc-logo.png" alt="LLC Logo">
+            </div>
+        </a>
+        <div class="links">
+            <a href="privacy-policy">Privacy Policy</a> |
+            <a href="contact-us">Contact Us</a>
+        </div>
+    </header>
+
+    <main>
+        <div class="content-panel">
+            <div class="content">
+                @RenderBody()
+
+                <footer>
+                    <div class="copyright">&copy; OutSolve Labor Law Center @DateTime.UtcNow.Year. All Rights Reserved.</div>
+                    <div class="assistance">For assistance, please call us at <a href="tel&#58;1%2D80%30-&#55;45%2D9%39&#55;&#48;">1-80&#48;-&#55;45-&#57;&#57;7&#48;</a></div>
+                </footer>
+            </div>
+        </div>
+    </main>
+
+    <script src="~/lib/axios/axios.min.js" asp-append-version="true" async></script>
+
+    <script>
+        window.app = {};
+        window.app.data = @Html.Raw(Json.Serialize(this.ViewContext.RouteData.Values["data"]));
+    </script>
+
+    @RenderSection("scripts", required: false)
+
+    <environment exclude="Development">
+        <!-- Start of HubSpot Embed Code -->
+        <script type="text/javascript" id="hs-script-loader" async defer src="//js.hs-scripts.com/6564898.js?businessUnitId=2407108"></script>
+        <!-- End of HubSpot Embed Code -->
+    </environment>
+</body>
+</html>

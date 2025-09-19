@@ -1,0 +1,92 @@
+﻿@using CPP.Data.Business.Tasks
+@using Microsoft.Extensions.Hosting
+
+@model ScheduledTask
+
+@{
+    ViewData["Entity"] = "ScheduledTask";
+    ViewData["Descriptor"] = "Edit scheduled task details";
+    ViewData["ID"] = Model.Name;
+
+    var statuses = new List<SelectListItem>()
+    {
+        { new("Idle", "0") },
+        { new("Running", "1") { Disabled = true } },
+        { new("Error", "2") { Disabled = true } }
+    };
+}
+
+<partial name="PageHeader" />
+
+<div class="panel">
+    <div class="form-panel">
+        <form>
+            <pix-id asp-for="ScheduledTaskId" class="master" />
+            <div class="row">
+                <div class="col x2">
+                    <div class="form-element">
+                        <label>Name: <abbr title="required">*</abbr></label>
+                        <pix-input asp-for="Name" />
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="form-element">
+                        <label>Active:</label>
+                        <pix-toggle asp-for="Active" />
+                    </div>
+                </div>
+                <div class="col">
+                    @if (Env.IsDevelopment())
+                    {
+                        <div class="form-element">
+                            <label>In Dev:</label>
+                            <pix-toggle asp-for="InDev" />
+                        </div>
+                    }
+                </div>
+            </div>
+            <div class="row">
+                <div class="col x2">
+                    <div class="form-element">
+                        <label>Description:</label>
+                        <pix-input asp-for="Description" />
+                    </div>
+                </div>
+                <div class="col x2">
+                    <div class="form-element" style="width: 100px;">
+                        <label>Status: <abbr title="required">*</abbr></label>
+                        <pix-select asp-for="Status" asp-items="statuses">
+                            <option value="">Please select a status</option>
+                        </pix-select>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col">
+                    <div class="form-element">
+                        <label>API Method: <abbr title="required">*</abbr></label>
+                        <pix-input asp-for="APIMethod" />
+                    </div>
+                </div>
+                <div class="col x3">
+                    <div class="form-element" style="width: 100px;">
+                        <label>Interval (mins): <abbr title="required">*</abbr></label>
+                        <pix-input asp-for="Interval" />
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section scripts
+{
+    <script src="~/js/features/scheduledTasks.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new ScheduledTaskEdit(@Html.Raw(Json.Serialize(Model)));
+            });
+    </script>
+}

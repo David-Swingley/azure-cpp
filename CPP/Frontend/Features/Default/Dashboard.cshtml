@@ -1,0 +1,301 @@
+﻿
+@section styles{
+    <style>
+        .banner {
+            height: 100px;
+            background-image: none;
+            background-color: #004b60;
+            margin: 0 -40px;
+        }
+
+
+        .page-messages {
+            padding: 10px 90px;
+        }
+
+        .quick-links-menu {
+            height: 100px;
+            background: #fff;
+            border-bottom: 1px solid #ccc;
+            margin: 0 -40px;
+            display: flex;
+            padding: 0 20px;
+            align-items: center;
+            justify-content: space-around;
+        }
+
+        .quick-link {
+            border: 2px solid #c7e3e8;
+            border-radius: 3px;
+            height: 80px;
+            width: 130px;
+            font-size: 11px;
+            display: flex;
+            flex-direction: column;
+            background: #c7e3e8;
+            transition: all 0.3s ease-in;
+        }
+
+            .quick-link:hover {
+                background: #ccc;
+                border-color: #ccc;
+            }
+
+                .quick-link:hover > .icon > svg {
+                    fill: #666;
+                }
+
+            .quick-link > .icon {
+                flex-grow: 1;
+                flex: 0 0 50px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: #fff;
+            }
+
+                .quick-link > .icon > svg {
+                    height: 30px;
+                    fill: #06afda;
+                    transition: all 0.3s ease-in;
+                }
+
+            .quick-link > .text {
+                text-align: center;
+                line-height: 10px;
+                height: 26px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: #333;
+            }
+
+
+        .tab-container {
+            display: flex;
+            flex-direction: column;
+            margin-top: 10px;
+            flex-grow: 1;
+        }
+
+        .tab-header {
+            display: flex;
+            justify-content: space-between;
+            padding-bottom: 5px;
+        }
+
+                .tab-header > .title {
+                    display: flex;
+                    align-items: center;
+                    font-size: 16px;
+                    font-weight: bold;
+                    padding-left: 10px;
+                    color: #666;
+                }
+              
+
+            .tab-header > .tabs{
+                display: none;
+            }
+
+                .tab-header .tab-button {
+                    display: flex;
+                    padding: 10px 15px;
+                    border: 1px solid #999;
+                    margin-right: 10px;
+                    color: #333;
+                    border-bottom: none;
+                    background: #ddd;
+                }
+
+                    .tab-header .tab-button.selected {
+                        background: #f6f6f6;
+                        border-bottom: 1px solid #f6f6f6;
+                        z-index: 1;
+                    }
+            .tab-content{
+                background: #fff;
+                flex-grow: 1;
+                display: flex;
+            }
+
+
+        .special-message {
+            height: 50px;
+            background: #D81F25;
+            color: #fff;
+            margin: 0 -40px;
+            display: flex;
+            padding: 0 20px;
+            align-items: center;
+            font-size: 18px;
+            font-weight: bold;
+            justify-content: center;
+        }
+    </style>
+}
+
+<div class="banner">
+    <span class="banner-text-large"></span>
+    <span class="banner-text-small">Welcome to your exclusive Compliance Protection Plan™ dashboard</span>
+</div>
+
+<div class="quick-links-menu">
+    <a href="/locations">
+        <div class="quick-link">
+            <div class="icon">
+                <svg>
+                    <use xlink:href="/images/icons.svg#store-alt"></use>
+                </svg>
+            </div>
+            <div class="text">
+                View Locations
+            </div>
+        </div>
+    </a>
+
+    <a href="/locations/create" class="admin-only">
+        <div class="quick-link">
+            <div class="icon">
+                <svg>
+                    <use xlink:href="/images/icons.svg#plus-circle"></use>
+                </svg>
+            </div>
+            <div class="text">
+                Add New Location
+            </div>
+        </div>
+    </a>
+
+    <a href="/locations/shipment-history">
+        <div class="quick-link">
+            <div class="icon">
+                <svg>
+                    <use xlink:href="/images/icons.svg#shipping-fast"></use>
+                </svg>
+            </div>
+            <div class="text">
+                Shipment History
+            </div>
+        </div>
+    </a>
+
+    <a href="/locations/renewals" class="admin-only">
+        <div class="quick-link">
+            <div class="icon">
+                <svg>
+                    <use xlink:href="/images/icons.svg#calendar-alt"></use>
+                </svg>
+            </div>
+            <div class="text">
+                Upcoming Renewals
+            </div>
+        </div>
+    </a>
+
+    <a href="/locations/verify" class="admin-only">
+        <div class="quick-link">
+            <div class="icon">
+                <svg>
+                    <use xlink:href="/images/icons.svg#check"></use>
+                </svg>
+            </div>
+            <div class="text">
+                Verify Addresses
+            </div>
+        </div>
+    </a>
+
+
+
+    <a href="/locations/replacements">
+        <div class="quick-link">
+            <div class="icon">
+                <svg>
+                    <use xlink:href="/images/icons.svg#sync-alt"></use>
+                </svg>
+            </div>
+            <div class="text">
+                Order Replacement Posters
+            </div>
+        </div>
+    </a>
+
+    <a class="js-posters" href="/locations/is-my-poster-current">
+        <div class="quick-link">
+            <div class="icon">
+                <svg>
+                    <use xlink:href="/images/icons.svg#question"></use>
+                </svg>
+            </div>
+            <div class="text">
+                Is My Poster Current?
+            </div>
+        </div>
+    </a>
+</div>
+
+@*<div class="special-message">
+    Mandatory June 2023 EEOC and April 2023 FLSA Updates Will Ship Between Mid-July and the End of August
+</div>
+*@
+<div class="page-messages">
+    <div class="message error no-locations-message" style="display: none;" >
+        <div class="icon">
+            <svg>
+                <use xlink:href="/images/icons.svg#exclamation-triangle"></use>
+            </svg>
+        </div>
+        <p style="font-size: 14px; font-weight: bold;">Your Compliance Protection Plans have expired. <br /> Please contact our compliance team at <a href="mailto:complianceservice@laborlawcenter.com">complianceservice@laborlawcenter.com</a> for further assistance or renew your locations by clicking <a href="/locations/renewals">here</a></p>
+    </div>
+    <div class="message warning renewal-message" style="display: none;">
+        <div class="icon">
+            <svg>
+                <use xlink:href="/images/icons.svg#exclamation-triangle"></use>
+            </svg>
+        </div>
+        <p>You currently have locations that are expiring soon.  To avoid a lapse in service, please review these locations by clicking <a href="/locations/renewals">here</a></p>
+    </div>
+</div>
+
+
+<div class="tab-container" id="tabs">
+
+    <dive class="tab-header">
+        <div class="title">Upcoming Shipments</div>
+        <div class="tabs">
+            <a href="#" class="tab-button selected">
+                <div>2nd Quarter - 2020</div>
+            </a>
+            <a href="#" class="tab-button">
+                <div>1st Quarter - 2020</div>
+            </a>
+            <a href="#" class="tab-button">
+                <div>4th Quarter - 2019</div>
+            </a>
+            <a href="#" class="tab-button">
+                <div>3rd Quarter - 2019</div>
+            </a>
+        </div>
+
+    </dive>
+
+    <div class="tab-content">
+        <div class="grid-placeholder">
+            <div class="grid ag-theme-balham"></div>
+        </div>
+    </div>
+</div>
+
+
+
+@section scripts {
+    <script src="~/js/dashboard.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new Dashboard(@Html.Raw(Json.Serialize(Model)));
+            });
+    </script>
+}

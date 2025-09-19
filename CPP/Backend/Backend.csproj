@@ -1,0 +1,74 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AspNetCoreHostingModel>InProcess</AspNetCoreHostingModel>
+    <TypeScriptToolsVersion>Latest</TypeScriptToolsVersion>
+    <RootNamespace>CPP.Backend</RootNamespace>
+    <AssemblyName>CPP.Backend</AssemblyName>
+    <PreserveCompilationReferences>false</PreserveCompilationReferences>
+	  <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+	  <UserSecretsId>8d908e28-8dff-4c05-82b4-93adfba40dd3</UserSecretsId>
+  </PropertyGroup>
+  
+  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+    <DefineConstants>UseRazorRuntimeCompilation</DefineConstants>
+  </PropertyGroup>
+  
+  <ItemGroup>
+    <Compile Remove="obj\**" />
+    <Compile Remove="wwwroot\typescript\%2540types\**" />
+    <Content Remove="obj\**" />
+    <Content Remove="wwwroot\typescript\%2540types\**" />
+    <EmbeddedResource Remove="obj\**" />
+    <EmbeddedResource Remove="wwwroot\typescript\%2540types\**" />
+    <None Remove="obj\**" />
+    <None Remove="wwwroot\typescript\%2540types\**" />
+    <TypeScriptCompile Remove="node_modules\**" />
+    <TypeScriptCompile Remove="obj\**" />
+  </ItemGroup>
+  
+  <ItemGroup>
+    <Content Remove="Properties\launchSettings.json" />
+    <Content Remove="wwwroot\downloads\20221016154201.Locations.csv" />
+    <Content Remove="wwwroot\downloads\20221016154901.Orders.csv" />
+  </ItemGroup>
+  
+  <ItemGroup>
+    <_WebToolingArtifacts Remove="Properties\launchSettings.json" />
+  </ItemGroup>
+  
+  <ItemGroup>
+    <Folder Include="Features\Partials\" />
+    <Folder Include="wwwroot\js\features\security\" />
+  </ItemGroup>
+  
+  <ItemGroup>
+    <None Include="Properties\launchSettings.json">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>Never</CopyToPublishDirectory>
+    </None>
+  </ItemGroup>
+  
+  <ItemGroup>
+    <PackageReference Include="CsvHelper" Version="33.0.1" />
+    <PackageReference Include="Microsoft.ApplicationInsights.AspNetCore" Version="2.22.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="6.0.29" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation" Version="6.0.12" Condition="'$(Configuration)' == 'Debug'" />
+    <PackageReference Include="Microsoft.TypeScript.MSBuild" Version="4.9.4">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Data\Data.csproj" />
+  </ItemGroup>
+  
+  <ItemGroup>
+    <TypeScriptCompile Include="wwwroot\typescript\%40types\axios.d.ts" />
+    <TypeScriptCompile Include="wwwroot\typescript\%40types\index.d.ts" />
+    <TypeScriptCompile Include="wwwroot\typescript\%40types\prefect-scrollbar.d.ts" />
+  </ItemGroup>
+</Project>

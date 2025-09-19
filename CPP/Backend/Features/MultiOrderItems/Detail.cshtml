@@ -1,0 +1,47 @@
+﻿@model CPP.Data.Business.Items.Item
+
+@{
+    Layout = "_LayoutMultiOrder";
+}
+
+
+@{
+    ViewData["Entity"] = "Item";
+    ViewData["ID"] = Model.Name;
+}
+
+<partial name="PageHeader" />
+
+<div class="panel">
+    <div class="form-panel">
+        <div class="row">
+            <div class="col">
+                <div class="form-element">
+                    <label>Name:</label>
+                    <div class="pix-display">@Model.Name</div>
+                </div>
+            </div>
+            <div class="col x3"></div>
+        </div>
+        <div class="row">
+            <div class="col x3">
+                <div class="form-element">
+                    <label>Description:</label>
+                    <div class="pix-display">@Model.Description</div>
+                </div>
+            </div>
+            <div class="col"></div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/js/features/multiOrderItems.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new MultiOrderItemDetail(@Html.Raw(Json.Serialize(Model)));
+            });
+    </script>
+}

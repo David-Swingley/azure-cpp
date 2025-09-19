@@ -1,0 +1,81 @@
+﻿@model CPP.Frontend.Models.KeyCheckResponse
+
+@{
+    Layout = "_Intranet";
+}
+
+
+
+@section styles{
+    <style>
+
+
+        .item-table > .table > .heading > .column.qtyReplace {
+            min-width: 200px;
+            width: 200px;
+        }
+
+        .item-table > .table > .rows > .row > .cell.qtyReplace {
+            min-width: 200px;
+            width: 200px;
+        }
+    </style>
+
+}
+
+<div class="page-title">@Model.CustomerName <br /> <br />Welcome to the replacement poster request system. <br />  Please start by entering your location name/address below and clicking 'Find Location'.</div>
+
+<div class="page-messages">
+    <div class="message error validation-message" style="display: none;">
+        <div class="icon">
+            <svg>
+                <use xlink:href="/images/icons.svg#exclamation-triangle"></use>
+            </svg>
+        </div>
+        <p></p>
+    </div>
+</div>
+
+<div class="panel">
+    <div class="form-panel">
+        <div class="row">
+            <div class="col">
+                <div class="form-element">
+                    <label>@Model.CustomerName Location Name or Address: <abbr title="required">*</abbr></label>
+                    <input class="pix-input" type="text" id="search-text" name="search-text" value="" data-display-name="Name" required placeholder="Search..." maxlength="150" minlength="1">
+                </div>
+            </div>
+            <div class="col">
+                <button class="cpp-button gray" id="search-button" style="height: 34px;align-self: center;">Find Location</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div style="margin-top: 20px;">
+    <div class="item-table" style="display: none;">
+        <div class="header">
+            <div class="title">Search Results</div>
+        </div>
+        <div class="table">
+            <div class="heading">
+                <div class="column desc">Location</div>
+                <div class="column qtyReplace">Action</div>
+            </div>
+            <div class="rows"></div>
+        </div>
+    </div>
+</div>
+
+
+@section scripts {
+    <script src="~/js/intranet.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new IntranetSearch(@Html.Raw(Json.Serialize(Model.CustomerId)));
+            });
+    </script>
+
+}

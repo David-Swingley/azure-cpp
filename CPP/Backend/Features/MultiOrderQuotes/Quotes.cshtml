@@ -1,0 +1,49 @@
+﻿@{
+    Layout = "_LayoutMultiOrder";
+}
+
+@{
+    ViewData["Entity"] = "Quotes";
+    ViewData["Descriptor"] = "Create, view and manage quotes";
+}
+
+@section styles{
+    <style>
+        .grid-placeholder {
+            height: calc(100% - 130px);
+        }
+    </style>
+}
+
+
+<partial name="PageHeader" />
+
+<div style="display:flex">
+    <div class="search-placeholder" style="margin-right: 3em;"></div>
+
+    @*<div class="radio-toggle">
+        <input type="radio" name="activeToggle" id="activeNew" value="1" checked="checked" />
+        <label for="activeNew">New</label>
+        <input type="radio" name="activeToggle" id="activeReadyToProcess" value="2" />
+        <label for="activeReadyToProcess">Ready To Process</label>
+        <input type="radio" name="activeToggle" id="activeShipped" value="3" />
+        <label for="activeShipped">Shipped</label>
+        <input type="radio" name="activeToggle" id="activeAll" value="-1" />
+        <label for="activeAll">All</label>
+    </div>*@
+</div>
+<div class="grid-placeholder">
+    <div class="grid ag-theme-balham"></div>
+</div>
+
+
+@section scripts {
+    <script src="~/js/features/multiOrderOrders.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new MultiOrderQuoteSearch(@Html.Raw(Json.Serialize(Model)));
+            });
+    </script>
+}

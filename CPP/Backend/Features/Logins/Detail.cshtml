@@ -1,0 +1,72 @@
+﻿@using CPP.Data.Business.CustomerLogins
+
+@model CustomerLogin
+
+@{
+    ViewData["Entity"] = "Login";
+    ViewData["ID"] = Model.Email;
+    ViewData["Descriptor"] = "View login details";
+}
+
+<partial name="PageHeader" />
+
+<div class="panel">
+    <div class="form-panel">
+        <div class="row">
+            <div class="col">
+                <div class="form-element">
+                    <label>Name:</label>
+                    <div class="pix-display">@Model.Name</div>
+                </div>
+            </div>
+            <div class="col x3"></div>
+        </div>
+        <div class="row">
+            <div class="col x2">
+                <div class="form-element">
+                    <label>Email:</label>
+                    <div class="pix-display">@Model.Email</div>
+                </div>
+            </div>
+            <div class="col x2"></div>
+        </div>
+        <div class="row">
+            <div class="col" style="display: flex; flex-direction: row;">
+                <div class="form-element" style="width: 140px; min-width:100px;">
+                    <label>Login Type:</label>
+                    <div class="pix-display">
+                        @if (Model.LoginType == CustomerLoginTypes.Admin) {
+                            <span>Admin</span>
+                        }
+                        else {
+                            <span>Report</span>
+                        }
+                    </div>
+                </div>
+                <div class="form-element" style="width: 140px;">
+                    <label>Send Notifications:</label>
+                    <div class="pix-display">
+                        @if (Model.SendNotifications) {
+                            <span>Yes</span>
+                        }
+                        else {
+                            <span>Do Not Send</span>
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="col x2"></div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/js/features/logins.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new LoginDetail(@Html.Raw(Json.Serialize(Model)));
+            });
+    </script>
+}

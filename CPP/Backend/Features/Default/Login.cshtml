@@ -1,0 +1,281 @@
+﻿@{
+    Layout = "";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="SHORTCUT ICON" href="images/favicon.ico">
+    <title>Compliance Protection Plan Admin</title>
+
+    <link rel="stylesheet" href="~/css/site.css" />
+    <style>
+
+
+        .login-container {
+            display: flex;
+            height: 100%;
+        }
+
+            .login-container > .login-image {
+                flex: 1 1 auto;
+                background-size: cover;
+                background-repeat: no-repeat;
+                background-position: center;
+                z-index: 99;
+            }
+
+            .login-container > .login-form-panel {
+                padding: 5em 5em 0;
+                position: relative;
+            }
+
+            .login-container > .login-form-panel p{
+                color: #999;
+                text-align: center;
+            }
+
+                .login-container > .login-form-panel p.copy {
+                    position: absolute;
+                    bottom: 1em;
+                    margin: auto;
+                    text-align: center;
+                    left: 0;
+                    right: 0;
+                }
+
+                .login-container > .login-form-panel .form-group {
+                    display: flex;
+                    flex-direction: column;
+                    border: 1px solid #eee;
+                    padding: 5px;
+                    background-color: #f7f7f7;
+                    margin-bottom: 10px;
+                }
+                .login-container > .login-form-panel a {
+                    color: #999;
+                }
+
+                .login-container > .login-form-panel .form-control {
+                    display: block;
+                    width: 100%;
+                    height: 34px;
+                    padding: 6px 12px;
+                    font-size: 12px;
+                    line-height: 1.42857143;
+                    color: #666;
+                    background-color: #fff;
+                    border: 1px solid #d7d7d7;
+                    transition: border-color ease-in-out .15s,box-shadow ease-in-out .15s;
+                }
+
+                    .login-container > .login-form-panel .form-control.error {
+                        border: 2px solid #ae2a2a;
+                    }
+
+                    .login-container > .login-form-panel .form-control:focus {
+                        border: 1px solid #aaa;
+                        box-shadow: 0 0 4px rgba(0, 0, 0, 0.1);
+                    }
+
+                .login-container > .login-form-panel .btn {
+                    display: block;
+                    width: 100%;
+                    padding: 6px 12px;
+                    margin-bottom: 1em;
+                    font-size: 14px;
+                    font-weight: 400;
+                    line-height: 1.42857143;
+                    text-align: center;
+                    white-space: nowrap;
+                    vertical-align: middle;
+                    touch-action: manipulation;
+                    cursor: pointer;
+                    user-select: none;
+                    border: 1px solid #2F4A85;
+                    color: #fff;
+                    background-color: #06AFDA;
+                    transition: all .2s ease-in-out;
+                }
+
+                    .login-container > .login-form-panel .btn:focus,
+                    .login-container > .login-form-panel .btn:hover {
+                        border: 1px solid #64CDE8;
+                        background-color: #64CDE8;
+                    }
+
+        .login-form .error-message p,
+        .change-password-form .error-message p {
+            color: #ae2a2a;
+        }
+
+        .login-form-container {
+            overflow: hidden;
+            position: relative;
+            width: 200px;
+        }
+
+        .login-form-container form {
+            position: relative;
+            width: 200px;
+            left: 0;
+            top: 0;
+        }
+
+            .login-form-container form.hidden {
+                display: none;
+            }
+
+
+        .login-form-container .action-form .status-message > p {
+                text-align: center;
+            }
+
+
+            .login-form-container .action-form .loader {
+                text-align: center;
+                margin-top: 2em;
+            }
+
+            .login-form-container .action-form .loader .spinner {
+                width: 50px;
+                height: 50px;
+                animation: rotator 1.4s linear infinite;
+            }
+
+
+                .login-form-container .action-form .loader .path {
+                    stroke-dasharray: 187;
+                    stroke-dashoffset: 0;
+                    -webkit-transform-origin: center;
+                    transform-origin: center;
+                    -webkit-animation: dash 1.4s ease-in-out infinite, colors 5.6s ease-in-out infinite;
+                    animation: dash 1.4s ease-in-out infinite, colors 5.6s ease-in-out infinite;
+                }
+
+
+
+        @@keyframes rotator {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(270deg);
+            }
+        }
+
+        @@keyframes colors {
+            0% {
+                stroke: #223E7D;
+            }
+
+            25% {
+                stroke: #d7d7d7;
+            }
+
+            50% {
+                stroke: #11B8E6;
+            }
+
+            75% {
+                stroke: #061128;
+            }
+
+            100% {
+                stroke: #06AFDA;
+            }
+        }
+
+        @@keyframes dash {
+            0% {
+                stroke-dashoffset: 187;
+            }
+
+            50% {
+                stroke-dashoffset: 46.75;
+                -webkit-transform: rotate(135deg);
+                transform: rotate(135deg);
+            }
+
+            100% {
+                stroke-dashoffset: 187;
+                -webkit-transform: rotate(450deg);
+                transform: rotate(450deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-image"></div>
+        <div class="login-form-panel">
+            <div style="text-align:center;"><img src="~/images/llclogo.png" style="width: 16em;"/></div>
+            <div class="login-form-container">
+                <form class="login-form animated faster">
+                    <p>Please log into your account</p>
+                    <div class="error-message"></div>
+                    <div class="form-group">
+                        <input type="text" name="username" class="form-control" placeholder="Username">
+                    </div>
+                    <div class="form-group">
+                        <input type="password" name="password" class="form-control" placeholder="Password">
+                    </div>
+                    <div class="form-group">
+                        <select name="system" class="form-control">
+                            <option value="CPP" selected>CPP</option>
+                            <option value="Multi">Multi-Order</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn login-button">Login</button>
+                    <a href="#" class="display-block text-muted forgot-password-link">Forgot Password?</a>
+                </form>
+                <form class="password-form hidden animated faster">
+                    <p>Please enter your username</p>
+                    <div class="form-group">
+                        <input type="text" name="username" class="form-control" placeholder="Username">
+                    </div>
+                    <button type="submit" class="btn recover-password-button">Recover Password</button>
+                    <div>&lt;-<a href="#" class="display-block text-muted back-home-link"> Back to Login</a></div>
+                </form>
+                <form class="change-password-form hidden animated faster">
+                    <p>Hello <span class="name"></span></p>
+                    <p>Your password is expired and needs to be changed</p>
+                    <div class="error-message"></div>
+                    <div class="form-group">
+                        <input type="password" name="new-password-1" class="form-control" placeholder="New Password">
+                    </div>
+                    <div class="form-group">
+                        <input type="password" name="new-password-2" class="form-control" placeholder="Confirm New Password">
+                    </div>
+                    <button type="submit" class="btn change-password-button">Update Password</button>
+                </form>
+                <form class="action-form hidden animated faster">
+                    <div class="loader">
+                        <svg class="spinner" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg">
+                            <circle class="path" fill="none" stroke-width="6" stroke-linecap="round" cx="33" cy="33" r="30"></circle>
+                        </svg>
+                    </div>
+                    <div class="status-message"></div>
+                </form>
+            </div>
+            <input type="hidden" name="url" value="@Model" />
+            <p class="copy">&copy; OutSolve Labor Law Center @DateTime.UtcNow.Year. All Rights Reserved.</p>
+        </div>
+    </div>
+
+    <script src="~/lib/axios/axios.min.js" asp-append-version="true"></script>
+    <script src="~/js/login.js" asp-append-version="true"></script>
+
+    <script>
+        window.app = {};
+        window.app.data = @Html.Raw(Json.Serialize(this.ViewContext.RouteData.Values["data"]));
+        const l = new Login();
+    </script>
+
+</body>
+</html>
+
+

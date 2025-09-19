@@ -1,0 +1,152 @@
+﻿@model CPP.Data.Business.Shipments.Shipment
+
+@{
+    ViewData["Entity"] = "Shipment";
+    ViewData["ID"] = Model.Name;
+    ViewData["Descriptor"] = Model.Description;
+
+    var itemGroups = await Cache.LoadAsync(CacheKeys.ItemGroups);
+    var items = await Cache.LoadAsync(CacheKeys.Items);
+}
+
+<partial name="PageHeader" />
+
+<div class="panel">
+    <div class="form-panel">
+        <div class="row">
+            <div class="col x2">
+                <div class="form-element">
+                    <label>Name:</label>
+                    <div class="pix-display">@Model.Name</div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-element">
+                    <label>Last Run Date:</label>
+                    <div class="pix-display">@Model.LastRunDate</div>
+                </div>
+            </div>
+            <div class="col"></div>
+        </div>
+        <div class="row">
+            <div class="col x2">
+                <div class="form-element">
+                    <label>Description:</label>
+                    <div class="pix-display">@Model.Description</div>
+                </div>
+            </div>
+            <div class="col x2"></div>
+        </div>
+        <div class="row spacer"></div>
+        <div class="row">
+            <div class="col">
+                <div class="form-element">
+                    <label>Show Shipment on Customer Homepage: <abbr title="required">*</abbr></label>
+                    <pix-toggle asp-for="ShowOnHomepage" asp-disabled="true" />
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-element">
+                    <label>Compliance Code:</label>
+                    <div class="pix-display">@Model.ComplianceCode</div>
+                </div>
+            </div>
+            <div class="col x2"></div>
+        </div>
+        <div class="row">
+            <div class="col x2">
+                <div class="form-element">
+                    <label>Affected Poster(s):</label>
+                    <div class="pix-display">@Model.QtrReason</div>
+                </div>
+            </div>
+            <div class="col x2"></div>
+        </div>
+        <div class="row">
+            <div class="col x3">
+                <div class="form-element">
+                    <label>Description of Updates</label>
+                    <div class="pix-display">@Model.QtrDescription</div>
+                </div>
+            </div>
+            <div class="col"></div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <div class="form-element">
+                    <label>Affected Areas</label>
+                    <div class="pix-display">@Model.QtrState</div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-element">
+                    <label>Shipment Month</label>
+                    <div class="pix-display">@Model.QtrMonth</div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-element">
+                    <label>Shipment Year</label>
+                    <div class="pix-display">@Model.QtrYear</div>
+                </div>
+            </div>
+            <div class="col"></div>
+            <div class="row spacer"></div>
+            <div class="row">
+                <div class="col">
+                    <div class="form-element">
+                        <label>Item Groups:</label>
+                        <div class="pix-display">
+                            @{
+                                if (Model.ItemGroupIDs != null) {
+                                    var groups = Model.ItemGroupIDs.Split('|');
+
+                                    foreach (var id in groups) {
+                                        var name = itemGroups.Where(x => x.Value == id).FirstOrDefault();
+                                        if (name != null) {
+                                            <div>@name.Text</div>
+                                        }
+                                    }
+                                }
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div class="col x3"></div>
+            </div>
+            <div class="row">
+                <div class="col">
+                    <div class="form-element">
+                        <label>Items:</label>
+                        <div class="pix-display">
+                            @{
+                                if (Model.ItemIDs != null) {
+                                    var itemIDs = Model.ItemIDs.Split('|');
+
+                                    foreach (var id in itemIDs) {
+                                        var name = items.Where(x => x.Value == id).FirstOrDefault();
+                                        if (name != null) {
+                                            <div>@name.Text</div>
+                                        }
+                                    }
+                                }
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div class="col x3"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/js/features/shipments.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new ShipmentDetail(@Html.Raw(Json.Serialize(Model)));
+            });
+    </script>
+}

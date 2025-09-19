@@ -1,0 +1,177 @@
+﻿@{
+    Layout = "_External";
+}
+
+
+@section styles{
+    <style>
+        .page-title {
+            text-align: center;
+            padding: 15px;
+        }
+
+        .contact-container {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            margin: 20px 50px 0 50px;
+        }
+
+            .contact-container a {
+                color: #666;
+                border-bottom: 1px solid transparent;
+                transition: all .3s ease-in;
+            }
+
+                .contact-container a:hover {
+                    color: #06afda;
+                    border-color: #06afda;
+                }
+
+        .two-column {
+            display: flex;
+        }
+
+            .two-column > .left {
+                flex: 0 0 60%;
+                border-right: 2px solid #ccc;
+                padding: 20px;
+            }
+
+                .two-column > .left p {
+                    text-align: center;
+                }
+
+            .two-column > .right {
+                display: flex;
+                flex-direction: column;
+                flex: 0 0 40%;
+                padding-left: 20px;
+            }
+
+        .button-container {
+            display: flex;
+            justify-content: center;
+        }
+
+        .address-container {
+            display: flex;
+            flex-direction: column;
+            margin-top: 50px;
+            margin-left: 50px;
+            font-size: 14px;
+        }
+
+            .address-container > .row {
+                display: flex;
+                margin-bottom: 10px;
+            }
+
+                .address-container > .row > div:first-child {
+                    flex-basis: 100px;
+                    font-weight: bold;
+                }
+
+        p {
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .status-message {
+            height: 24px;
+            text-align: center;
+        }
+
+            .status-message p {
+                margin-bottom: 0;
+            }
+
+                .status-message p.error {
+                    color: #ca5656;
+                }
+
+    </style>
+}
+
+
+<div class="page-title">Contact Us</div>
+
+<div class="contact-container">
+    <div class="two-column">
+        <div class="left">
+            <p>Should you encounter any issues with our Exclusive Compliance Protection Plan™ website or have any comments, please feel free to email us at <a href='mai&#108;to&#58;co&#37;6&#68;&#112;&#108;&#105;&#37;61&#110;&#99;ese%7&#50;vic&#101;&#64;l%61%62or%&#54;&#67;&#97;&#119;c%&#54;5&#37;&#54;&#69;t%&#54;5r&#37;&#50;Ec&#111;m'>complianceservice&#64;&#108;aborlaw&#99;enter&#46;co&#109;</a>, contact us via phone at <a href="tel&#58;1%2D80%30-&#55;45%2D9%39&#55;&#48;">1-80&#48;-&#55;45-&#57;&#57;7&#48;</a>, or chat live with a representative.</p>
+            <div class="address-container">
+                <div class="row">
+                    <div>Address:</div>
+                    <div>
+                        OutSolve LaborLawCenter<br />
+                        PO Box 103258<br />
+                        Pasadena, CA 91189-3258
+                    </div>
+                </div>
+                <div class="row">
+                    <div>Phone:</div>
+                    <div>
+                        <a href="tel&#58;1%2D80%30-&#55;45%2D9%39&#55;&#48;">1-80&#48;-&#55;45-&#57;&#57;7&#48;</a>
+                    </div>
+                </div>
+                <div class="row">
+                    <div>Fax:</div>
+                    <div>
+                        <a href='tel&#58;&#37;3&#49;%&#50;D&#55;14-%32%376-&#54;4%34&#53;'>&#49;-&#55;14&#45;27&#54;-6445</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="right">
+            <div class="form-panel">
+                <div class="row">
+                    <div class="col">
+                        <div class="form-element">
+                            <label>Your Name: <abbr title="required">*</abbr></label>
+                            <input class="pix-input" type="text" id="name" name="name" value="" data-display-name="Name" required placeholder="Your name" maxlength="50" minlength="1">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col x2">
+                        <div class="form-element">
+                            <label>Phone Number: </label>
+                            <input class="pix-input" type="text" id="phone" name="phone" value="" data-display-name="Phone" placeholder="Your phone number" maxlength="20" minlength="0">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col x2">
+                        <div class="form-element">
+                            <label>Email Address: <abbr title="required">*</abbr></label>
+                            <input class="pix-input" type="text" id="email" name="email" value="" data-display-name="Email Address" required placeholder="Your email address" maxlength="100" minlength="1">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col x2">
+                        <div class="form-element">
+                            <label>Message: <abbr title="required">*</abbr></label>
+                            <textarea class="pix-input" id="message" name="message" value="" data-display-name="Message" required placeholder="Your message" minlength="1" rows="6"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="status-message">
+            </div>
+            <div class="button-container">
+                <button class="cpp-button orange" id="submit-button">Send Message</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section scripts {
+    <script src="~/js/external.js" asp-append-version="true"></script>
+
+    <script>
+        const c = new Contact();
+    </script>
+}

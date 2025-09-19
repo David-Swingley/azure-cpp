@@ -1,0 +1,90 @@
+﻿@{
+    string action = ViewContext.RouteData.Values["Action"]?.ToString();
+    var id = ViewContext.RouteData.Values["id"];
+}
+
+<div class="page-header">
+    @{
+        if (action == "Create") {
+            <text>
+                <h3>
+                    Create a New @ViewData["Entity"]
+                </h3>
+                <h5>
+                    @*@ViewData["Descriptor"]*@
+                </h5>
+            </text>
+        }
+        else if (action == "Edit") {
+            <text>
+                <h3>
+                    <span class="entity-id">@ViewData["ID"]</span>
+                </h3>
+                <h5>
+                    @ViewData["Descriptor"]
+                </h5>
+            </text>
+        }
+        else if (action == "Detail" || action == "Pricing" || action == "CompanyPDF" || action == "EmployeePDF") {
+            <text>
+                <h3>
+                    <span class="entity-id">@ViewData["ID"]</span><span class="entity-extra" style="margin-left: 100px;color: #f48220;"></span>
+                </h3>
+                <h5>
+                    @ViewData["Descriptor"]
+                </h5>
+            </text>
+        }
+        else {
+            <text>
+                <h3>
+                    @ViewData["Entity"]
+                </h3>
+                <h5>
+                    @ViewData["Descriptor"]
+                </h5>
+            </text>
+        }
+    }
+</div>
+
+<div class="page-header-bar">
+    <div class="button-bar">
+        <div>
+            <button class="action-button" data-url="@Url.Action("Create")" id="create-button" disabled>Add New</button>
+            <button class="action-button" data-url="@Url.Action("Edit", new { id })" id="edit-button" disabled>Edit</button>
+            <button class="action-button" id="delete-button" disabled>Delete</button>
+            <button class="action-button" id="reactivate-button" hidden>Re-Activate</button>
+        </div>
+        <div>
+            @if (action == "Edit" && Convert.ToBoolean(ViewBag.ShowRenewButton))
+            {
+                <button class="action-button" id="renew-button">Renew</button>
+            }
+            <button class="action-button" id="save-button" disabled>Save</button>
+            <button class="action-button" id="cancel-button" disabled>Cancel</button>
+            @if (action == "Edit")
+            {
+                <text><button class="action-button" data-url="@Url.Action("Detail", new { id })" id="go-back-button" disabled>Go Back</button></text>
+            }
+            else
+            {
+                <text><button class="action-button" id="go-back-button" disabled>Go Back</button></text>
+            }
+
+        </div>
+    </div>
+    <div class="button-bar-secondary">
+        <div class="delete-confirm-panel">
+            <span>Are you sure?</span><button class="action-button" id="delete-confirm-button-yes">Yes</button><button class="action-button cancel" id="delete-confirm-button-no">No</button>
+        </div>
+    </div>
+</div>
+
+<div class="page-header-messages">
+    <div class="errors">
+        <div class="message"><span class="title">Username</span><span class="text">The username field cannot be blank</span></div>
+    </div>
+    <div class="warnings"></div>
+    <div class="info"></div>
+</div>

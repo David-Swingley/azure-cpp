@@ -1,0 +1,199 @@
+﻿@{
+    ViewData["Heading"] = "Home";
+    ViewData["Entity"] = "Dashboard";
+}
+
+<partial name="PageHeader" />
+
+<div class="dashboard-quick-buttons">
+
+    <div class="dashboard-quick-button-container">
+        <div class="title">
+            Customers
+        </div>
+        <div class="buttons">
+            <a href="/customers/create">
+                <svg class="icon">
+                    <use xlink:href="/images/icons.svg#user"></use>
+                </svg>
+                <i>
+                    <svg>
+                        <use xlink:href="/images/icons.svg#plus"></use>
+                    </svg>
+                </i>
+                <div class="title">
+                    New Customer
+                </div>
+            </a>
+            <a href="/customers/">
+                <svg class="icon">
+                    <use xlink:href="/images/icons.svg#users"></use>
+                </svg>
+                <i class="alt">
+                    <svg>
+                        <use xlink:href="/images/icons.svg#search"></use>
+                    </svg>
+                </i>
+                <div class="title">
+                    Search
+                </div>
+            </a>
+        </div>
+    </div>
+    @*<div class="dashboard-quick-button-container">
+            <div class="title">
+                Locations
+            </div>
+            <div class="buttons">
+                <a href="/locations/create">
+                    <svg class="icon">
+                        <use xlink:href="/images/icons.svg#store"></use>
+                    </svg>
+                    <i>
+                        <svg>
+                            <use xlink:href="/images/icons.svg#plus"></use>
+                        </svg>
+                    </i>
+                    <div class="title">
+                        New Location
+                    </div>
+                </a>
+                <a href="/locations/">
+                    <svg class="icon">
+                        <use xlink:href="/images/icons.svg#store-alt"></use>
+                    </svg>
+                    <i class="alt">
+                        <svg>
+                            <use xlink:href="/images/icons.svg#search"></use>
+                        </svg>
+                    </i>
+                    <div class="title">
+                        Search
+                    </div>
+                </a>
+            </div>
+        </div>*@
+
+    <div class="dashboard-quick-button-container" style="width: 450px;">
+        <div class="title">
+            Shipments
+        </div>
+        <div class="buttons">
+            <a href="/shipments/queue">
+                <svg class="icon">
+                    <use xlink:href="/images/icons.svg#clipboard-list"></use>
+                </svg>
+                <i>
+                    <svg>
+                        <use xlink:href="/images/icons.svg#edit"></use>
+                    </svg>
+                </i>
+                <div class="title">
+                    Shipment Queue
+                </div>
+            </a>
+            <a href="/shipments/">
+                <svg class="icon">
+                    <use xlink:href="/images/icons.svg#shipping-fast"></use>
+                </svg>
+                <i class="alt">
+                    <svg>
+                        <use xlink:href="/images/icons.svg#plus"></use>
+                    </svg>
+                </i>
+                <div class="title">
+                    New Shipment
+                </div>
+            </a>
+            <a href="/shipped-orders">
+                <svg class="icon">
+                    <use xlink:href="/images/icons.svg#barcode"></use>
+                </svg>
+                <i>
+                    <svg>
+                        <use xlink:href="/images/icons.svg#search"></use>
+                    </svg>
+                </i>
+                <div class="title">
+                    Search Orders
+                </div>
+            </a>
+        </div>
+    </div>
+    <div class="dashboard-quick-button-container">
+        <div class="title">
+            Fulfillment
+        </div>
+        <div class="buttons">
+            <a href="/fulfillment/orders">
+                <svg class="icon">
+                    <use xlink:href="/images/icons.svg#dolly"></use>
+                </svg>
+                <i>
+                    <svg>
+                        <use xlink:href="/images/icons.svg#plus"></use>
+                    </svg>
+                </i>
+                <div class="title">
+                    Orders
+                </div>
+            </a>
+            <a href="/fulfillment/replacements">
+                <svg class="icon">
+                    <use xlink:href="/images/icons.svg#sync-alt"></use>
+                </svg>
+                <i class="alt">
+                    <svg>
+                        <use xlink:href="/images/icons.svg#plus"></use>
+                    </svg>
+                </i>
+                <div class="title">
+                    Replacements
+                </div>
+            </a>
+        </div>
+    </div>
+    <div class="dashboard-quick-button-container">
+            <div class="title">
+                Uploads
+            </div>
+            <div class="buttons">
+                <a href="/uploads/locations">
+                    <svg class="icon">
+                        <use xlink:href="/images/icons.svg#store"></use>
+                    </svg>
+                    <i>
+                        <svg>
+                            <use xlink:href="/images/icons.svg#arrow-circle-up"></use>
+                        </svg>
+                    </i>
+                    <div class="title">
+                        Locations
+                    </div>
+                </a>
+                <a href="/uploads/auto-items">
+                    <svg class="icon">
+                        <use xlink:href="/images/icons.svg#sitemap"></use>
+                    </svg>
+                    <i class="alt">
+                        <svg>
+                            <use xlink:href="/images/icons.svg#arrow-circle-up"></use>
+                        </svg>
+                    </i>
+                    <div class="title">
+                        Auto Items
+                    </div>
+                </a>
+            </div>
+        </div>
+</div>
+@section scripts {
+    <script src="~/js/features/dashboard.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new Dashboard(@Html.Raw(Json.Serialize(Model)));
+            });
+    </script>
+}

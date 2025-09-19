@@ -1,0 +1,118 @@
+﻿
+
+<div class="page-title">Manage your account</div>
+
+<div class="page-messages">
+    <div class="message error validation-message" style="display: none;">
+        <div class="icon">
+            <svg>
+                <use xlink:href="/images/icons.svg#exclamation-triangle"></use>
+            </svg>
+        </div>
+        <p></p>
+    </div>
+</div>
+
+<div class="panel">
+    <div class="form-panel" style="flex-basis: 60%;">
+        <div class="row">
+            <div class="col">
+                <div class="form-element" style="width:200px;">
+                    <label>Name: <abbr title="required">*</abbr></label>
+                    <input class="pix-input user-read-only" type="text" id="name" name="name" value="" data-display-name="Name" required placeholder="Your name" maxlength="50" minlength="1" autocomplete="off">
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-element hidden" style="width:200px;">
+                    <label>Bill-to Email: <abbr title="required">*</abbr></label>
+                    <input class="pix-input" type="email" id="bill-to-email" name="bill-to-email" value="" data-display-name="Bill-to email" required maxlength="100" autocomplete="off">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <div class="form-element" style="width:400px;">
+                    <label>Email: </label>
+                    <input class="pix-input" type="text" id="email" name="email" disabled value="" data-display-name="Email" placeholder="Your email address" maxlength="100" minlength="1" autocomplete="off">
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-element hidden" style="width:200px;">
+                    <label>Bill-to Email cc: #1</label>
+                    <input class="pix-input" type="email" id="bill-to-email-cc1" name="bill-to-email-cc1" value="" data-display-name="Bill-to email cc: #1" maxlength="100" autocomplete="off">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <div class="form-element" style="width:200px;">
+                    <label>New Password: <abbr title="required">*</abbr></label>
+                    <input class="pix-input" type="password" id="password" name="password" value="" data-display-name="Password" placeholder="Change your password" maxlength="20" minlength="0" autocomplete="new-password">
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-element hidden" style="width:200px;">
+                    <label>Bill-to Email cc: #2</label>
+                    <input class="pix-input" type="email" id="bill-to-email-cc2" name="bill-to-email-cc2" value="" data-display-name="Bill-to email cc: #2" maxlength="100" autocomplete="off">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <div class="form-element">
+                    <label>Send Email Notifications?: <abbr title="required">*</abbr></label>
+                    <div class="pix-toggle"><input class="user-read-only" type="checkbox" id="sendNotifications" name="sendNotifications" data-display-name="Send Notifications"><label class="container" for="sendNotifications"><span class="labels"></span><span class="switch"></span></label></div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-element hidden" style="width:200px;">
+                    <label>Bill-to Email cc: #3</label>
+                    <input class="pix-input" type="email" id="bill-to-email-cc3" name="bill-to-email-cc3" value="" data-display-name="Bill-to email cc: #3" maxlength="100" autocomplete="off">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+            </div>
+            <div class="col">
+                <div class="form-element hidden" style="width:200px;">
+                    <label>Bill-to Email cc: #4</label>
+                    <input class="pix-input" type="email" id="bill-to-email-cc4" name="bill-to-email-cc4" value="" data-display-name="Bill-to email cc: #4" maxlength="100" autocomplete="off">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+            </div>
+            <div class="col">
+                <div class="form-element hidden" style="width:200px;">
+                    <label>Bill-to Email cc: #5</label>
+                    <input class="pix-input" type="email" id="bill-to-email-cc5" name="bill-to-email-cc5" value="" data-display-name="Bill-to email cc: #5" maxlength="100" autocomplete="off">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="page-bar">
+    <div class="left"></div>
+    <div class="center">
+        <button class="cpp-button orange" id="save-button">Save My Account</button>
+    </div>
+    <div class="right">
+        <span class='loading-message'><span class='loadingAnimation'></span>Saving Account...</span>
+    </div>
+</div>
+
+
+@section scripts {
+    <script src="~/js/dashboard.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new MyAccount(@Html.Raw(Json.Serialize(Model)));
+            });
+    </script>
+}

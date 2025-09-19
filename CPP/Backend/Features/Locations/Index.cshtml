@@ -1,0 +1,47 @@
+﻿@{
+    ViewData["Entity"] = "Locations";
+    ViewData["Descriptor"] = "Create, view and manage locations";
+}
+
+@section styles{
+    <style>
+        .grid-placeholder {
+            height: calc(100% - 130px);
+        }
+    </style>
+}
+
+
+<partial name="PageHeader" />
+
+<div style="display:flex">
+    <div class="search-placeholder" style="margin-right: 2em;"></div>
+
+    <div class="radio-toggle">
+        <input type="radio" name="statusToggle" id="activeActive" value="2" checked="checked" />
+        <label for="activeActive">Active</label>
+        <input type="radio" name="statusToggle" id="activeInactive" value="0" />
+        <label for="activeInactive">Inactive</label>
+        <input type="radio" name="statusToggle" id="activeDidNotRenew" value="3" />
+        <label for="activeDidNotRenew">Did Not Renew</label>
+        <input type="radio" name="statusToggle" id="activeNew" value="1" />
+        <label for="activeNew">New</label>
+        <input type="radio" name="statusToggle" id="activeAll" value="10" />
+        <label for="activeAll">All</label>
+    </div>
+</div>
+<div class="grid-placeholder">
+    <div class="grid ag-theme-balham"></div>
+</div>
+
+
+@section scripts {
+    <script src="~/js/features/locations.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new LocationSearch(@Html.Raw(Json.Serialize(Model)));
+            });
+    </script>
+}

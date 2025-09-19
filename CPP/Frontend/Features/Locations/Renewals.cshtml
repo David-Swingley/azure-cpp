@@ -1,0 +1,66 @@
+﻿
+@section styles{
+    <style>
+
+    </style>
+}
+
+
+
+    <div class="page-title">Manage Upcoming Renewals</div>
+
+    <div class="page-messages">
+        <div class="message">
+            <div class="icon">
+                <svg>
+                    <use xlink:href="/images/icons.svg#info-circle"></use>
+                </svg>
+            </div>
+            <p>This page lists locations that are recently expired or are set to expire within the next 60 days.  To request a renewal, select one or more locations and then click 'Request Renewal'</p>
+        </div>
+        <div class="message error renewal-message">
+            <div class="icon">
+                <svg>
+                    <use xlink:href="/images/icons.svg#exclamation-triangle"></use>
+                </svg>
+            </div>
+            <p>The locations below are eligible for renewal.  To avoid a lapse in service, please review the locations, make any necessary address changes and request a renewal.  An invoice will be sent shortly after we receive your request.</p>
+        </div>
+    </div>
+
+    <div class="table-bar">
+        <div class="left" style="display:flex;">
+            <div class="form-element" style="width: auto;margin-right: 20px;">
+                <input type="text" id="quick-search-input" placeholder="Type to search any column..." style="padding: 3px 5px; width: 400px;" />
+            </div>
+            <select name="sortSelect" id="sortSelect" required>
+                <option value="">Sort By:</option>
+                <option value='SA'>State - Asc</option>
+                <option value='SD'>State - Desc</option>
+            </select>
+        </div>
+        <div class="right">
+            <div>
+                <button class="table-bar-button orange" id="renew-button" style="width: 160px;" disabled>Request Renewal</button>
+            </div>
+            <div>
+                <button class="table-bar-button blue last" id="export-button">Export</button>
+            </div>
+        </div>
+    </div>
+    <div class="grid-placeholder">
+        <div class="grid ag-theme-balham"></div>
+    </div>
+
+
+@section scripts {
+    <script src="~/js/locations.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new Renewals(@Html.Raw(Json.Serialize(Model)));
+            });
+    </script>
+}
+

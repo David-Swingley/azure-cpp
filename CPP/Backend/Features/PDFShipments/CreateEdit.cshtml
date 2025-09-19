@@ -1,0 +1,68 @@
+﻿@model CPP.Data.Business.PDFShipments.PDFShipment
+
+@{
+    ViewData["Entity"] = "PDF Update";
+    ViewData["ID"] = Model.Name;
+
+    var states = await Cache.LoadAsync(CacheKeys.StatesAndProvinces);
+}
+
+@section styles{
+    <style>
+        .multi-wrapper .column {
+            height: 300px;
+        }
+    </style>
+}
+
+
+
+<partial name="PageHeader" />
+
+<div class="panel">
+    <div class="form-panel">
+        <form>
+            <pix-id asp-for="PDFShipmentId" class="master" />
+            <div class="row">
+                <div class="col x2">
+                    <div class="form-element">
+                        <label>Name: <abbr title="required">*</abbr></label>
+                        <pix-input asp-for="Name" />
+                    </div>
+                </div>
+                <div class="col x2"></div>
+            </div>
+            <div class="row">
+                <div class="col x2">
+                    <div class="form-element">
+                        <label>Description:</label>
+                        <pix-input asp-for="Description" />
+                    </div>
+                </div>
+                <div class="col x2"></div>
+            </div>
+            <div class="row spacer"></div>
+            <div class="row">
+                <div class="col x2">
+                    <div class="form-element" style="width: 170px;">
+                        <label>State: <abbr title="required">*</abbr></label>
+                        <pix-select allow-search="true" asp-for="State" asp-items="@states.Select(x => new SelectListItem{Text = x.Text, Value = x.Value})">
+                            <option value="">Please select a state</option>
+                        </pix-select>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/js/features/pdfShipments.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new PDFShipmentEdit(@Html.Raw(Json.Serialize(Model)));
+            });
+    </script>
+}

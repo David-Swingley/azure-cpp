@@ -1,0 +1,50 @@
+.open-sans-bold {
+    font-family: 'Open Sans bold', sans-serif;
+}
+
+#nav-bar-view-list {
+    border: none;
+}
+
+/** Inputs for whereabouts of location **/
+
+.add-new-location-note {
+    color: #DB0000;
+    margin-top: 70px;
+    padding: 0 15px;
+    text-align: center;
+}
+
+#special-shipping-instructions {
+    border: 1px solid #C3C3C3;
+    border-radius: 4px;
+    color: #707070;
+    font-size: 13px;
+    height: 120px;
+    padding: 10px 15px;
+    width: 100%;
+}
+
+input[type=date]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    display: none;
+}
+
+@media only screen and (min-width: 810px) {
+
+    /** add new location note **/
+
+    .add-new-location-note {
+        margin: 0 auto;
+        margin-top: 90px;
+        width: 80%
+    }
+}
+
+@media only screen and (min-width: 1126px) {
+
+    .add-new-location-note {
+        width: 60%
+    }
+
+}

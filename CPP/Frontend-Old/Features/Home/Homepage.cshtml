@@ -1,0 +1,73 @@
+<div id="company-header" class="company-header center-block open-sans company-header-my-account">
+
+</div>
+
+<div class="nav-bar open-sans">
+
+</div>
+
+<div id="homepage-banner" class="banner open-sans">
+    <span id="company-name-banner" class="banner-text-large open-sans-bold"></span>
+    <span class="banner-text-small">Welcome to your exclusive Compliance Protection Plan™ account page.</span>
+</div>
+
+<div class="quick-links">
+    <div class="quick-links-header open-sans-bold">
+        <span>Quick Links</span>
+    </div>
+    <div class="view-locations-link"><a href="/LocationsList">View List of Locations</a></div>
+    <div><a href="/AddNewLocation">Add New Locations</a></div>
+    <div><a href="/VerifyAddress">Verify Addresses</a></div>
+    <div><a href="/ShipmentHistory">View Shipment History</a></div>
+    <div><a href="/ApproachingRenewalDates">Upcoming Renewals</a></div>
+    <div><a href="/PurchaseReplacement">Replacement Poster(s)</a></div>
+    <div><a href="/IsPosterCurrent">Is My Poster Current?</a></div>
+</div>
+
+<div class="upcoming-shipments-container">
+    <p class="open-sans upcoming-shipments-header">Upcoming Shipments</p>
+
+    <div class="upcoming-shipments-table">
+        <div id="quarter-selector-container" class="quarter-selector-container"></div>
+        <div id="upcoming-shipments-container" class="grid-container">
+            <!-- <div id="nothing-to-show" style="display: none;">No Rows To Show</div> -->
+            <div id="nothing-to-show" class="upcoming-shipments-grid tables" style="display: none; padding-left: 30px;"></div>
+        </div>
+    </div>
+
+    <button class="open-sans">See All Upcoming Shipments</button>
+    
+</div>
+
+<div class="approaching-renewal-dates">
+    <div class="renewal-dates-header">
+        <p class="open-sans approaching-renewal-dates-header">Upcoming Renewals</p>
+        <div id='renew-locations-button' class="renew-locations-button open-sans-bold">Renew My Location(s)</div>
+    </div>
+    <div class="grid-container">
+        <div id="approaching-renewal-dates-grid" class="tables ag-theme-balham"></div>
+    </div>
+    <a href='/approachingrenewaldates'>
+        <button class="open-sans">See All Upcoming Renewals</button>
+    </a>
+</div>
+
+<div class="copyright open-sans modified-copyright">
+    <div class="copyright-message">&copy; OutSolve Labor Law Center @DateTime.UtcNow.Year. All Rights Reserved.</div>
+    <div class="phone-assistance">For assistance, please call us at 1-800-745-9970</div>
+</div>
+
+
+@section scripts {
+
+    <script src="~/js/features/table.js" asp-append-version="true"></script>
+    <script src="~/js/features/addresstable.js" asp-append-version="true"></script>
+    <script src="~/js/features/homepage.js" asp-append-version="true"></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                const homepage = new Homepage(@Html.Raw(Json.Serialize(Model)));
+            });
+    </script>
+}

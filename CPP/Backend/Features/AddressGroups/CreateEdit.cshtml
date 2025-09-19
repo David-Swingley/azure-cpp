@@ -1,0 +1,108 @@
+﻿@model CPP.Data.Business.AddressGroups.AddressGroup
+
+@{
+    ViewData["Entity"] = "Address Group";
+    ViewData["ID"] = Model.Name;
+    ViewData["Descriptor"] = "Edit address group details";
+
+    var customers = await Cache.LoadAsync(CacheKeys.CustomersCpp);
+}
+
+@section styles
+{
+}
+
+<partial name="PageHeader" />
+
+<div class="panel">
+    <div class="form-panel">
+        <form>
+            <pix-id asp-for="AddressGroupId" class="master" />
+            <div class="row">
+                <div class="col">
+                    <div class="form-element">
+                        <label>Customer: <abbr title="required">*</abbr></label>
+                        <pix-select asp-for="CustomerId" allow-search="true" asp-items="@customers.Select(x => new SelectListItem { Text = x.Text, Value = x.Value })">
+                            <option value="">Please select a customer</option>
+                        </pix-select>
+                    </div>
+                </div>
+                <div class="col x3"></div>
+            </div>
+            <div class="row">
+                <div class="col">
+                    <div class="form-element">
+                        <label>Name: <abbr title="required">*</abbr></label>
+                        <pix-input asp-for="Name" />
+                    </div>
+                </div>
+                <div class="col x3"></div>
+            </div>
+            <div class="row">
+                <div class="col x1">
+                    <div class="form-element">
+                        <label>Bill-to Email:</label>
+                        <pix-input asp-for="BillToEmail" type="email" />
+                    </div>
+                </div>
+                <div class="col x3"></div>
+            </div>
+            <div class="row">
+                <div class="col x1">
+                    <div class="form-element">
+                        <label>Bill-to Email CC: #1</label>
+                        <pix-input asp-for="BillToEmailCC1" type="email" />
+                    </div>
+                </div>
+                <div class="col x3"></div>
+            </div>
+            <div class="row">
+                <div class="col x1">
+                    <div class="form-element">
+                        <label>Bill-to Email CC: #2</label>
+                        <pix-input asp-for="BillToEmailCC2" type="email" />
+                    </div>
+                </div>
+                <div class="col x3"></div>
+            </div>
+            <div class="row">
+                <div class="col x1">
+                    <div class="form-element">
+                        <label>Bill-to Email CC: #3</label>
+                        <pix-input asp-for="BillToEmailCC3" type="email" />
+                    </div>
+                </div>
+                <div class="col x3"></div>
+            </div>
+            <div class="row">
+                <div class="col x1">
+                    <div class="form-element">
+                        <label>Bill-to Email CC: #4</label>
+                        <pix-input asp-for="BillToEmailCC4" type="email" />
+                    </div>
+                </div>
+                <div class="col x3"></div>
+            </div>
+            <div class="row">
+                <div class="col x1">
+                    <div class="form-element">
+                        <label>Bill-to Email CC: #5</label>
+                        <pix-input asp-for="BillToEmailCC5" type="email" />
+                    </div>
+                </div>
+                <div class="col x3"></div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section scripts
+{
+    <script src="~/js/features/addressGroups.js" asp-append-version="true" async></script>
+    <script>
+        app.queue.push(
+            function () {
+                new AddressGroupEdit(@Html.Raw(Json.Serialize(Model)));
+            });
+    </script>
+}

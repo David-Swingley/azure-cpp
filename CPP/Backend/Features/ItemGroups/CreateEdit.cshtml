@@ -1,0 +1,71 @@
+﻿@model CPP.Data.Business.Items.ItemGroup
+
+@{
+    ViewData["Entity"] = "Item Group";
+    ViewData["ID"] = Model.Name;
+
+    var items = await Cache.LoadAsync(CacheKeys.Items);
+}
+
+
+@section styles{
+    <style>
+        .multi-wrapper .column {
+            height: 300px;
+        }
+    </style>
+}
+
+<partial name="PageHeader" />
+
+<div class="panel">
+    <div class="form-panel">
+        <form>
+            <pix-id asp-for="ItemGroupId" class="master" />
+            <div class="row">
+                <div class="col x2">
+                    <div class="form-element">
+                        <label>Name:</label>
+                        <pix-input asp-for="Name" />
+                    </div>
+                </div>
+                <div class="col x2"></div>
+            </div>
+            <div class="row">
+                <div class="col x2">
+                    <div class="form-element">
+                        <label>Description:</label>
+                        <pix-input asp-for="Description" />
+                    </div>
+                </div>
+                <div class="col x2"></div>
+            </div>
+            <div class="row">
+                <div class="col x2">
+                    <div class="form-element">
+                        <label>Items:</label>
+                        <select required multiple="multiple" name="itemsSelect" id="itemsSelect">
+                            @foreach (var item in items){
+                                <option value="@item.Value">@item.Text</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+                <div class="col x2"></div>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+
+@section scripts {
+    <script src="~/js/features/itemGroups.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new ItemGroupEdit(@Html.Raw(Json.Serialize(Model)));
+            });
+    </script>
+}

@@ -1,0 +1,57 @@
+project:
+  namespace: 'CPP'
+  directory: .\Data
+database:
+  connectionName: 'Database:Connection'
+  userSecretsId: 'acfc2409-cea0-48c0-858e-3f0acf86f19d'
+  provider: SqlServer
+  schemas:
+    - dbo
+  exclude:
+    - exact: dbo.Item.Archive
+    - exact: dbo.Location.Archive
+    - exact: dbo.Location.Item.Archive
+    - exact: dbo.NewItemCodes
+data:
+  context:
+    name: '{Project.Namespace}Context'
+    baseClass: DbContext
+    namespace: '{Project.Namespace}.Data.DB'
+    directory: '{Project.Directory}\DB'
+  entity:
+    namespace: '{Project.Namespace}.Data.DB.Entities'
+    directory: '{Project.Directory}\DB\Entities'
+  mapping:
+    namespace: '{Project.Namespace}.Data.DB.Mapping'
+    directory: '{Project.Directory}\DB\Mapping'
+  query:
+    generate: false
+    indexPrefix: By
+    uniquePrefix: GetBy
+    namespace: '{Project.Namespace}.Data.DB.Queries'
+    directory: '{Project.Directory}\DB\Queries'
+model:
+  shared:
+    namespace: '{Project.Namespace}.Data.Domain.Models'
+    directory: '{Project.Directory}\Domain\Models'
+  read:
+    generate: false
+    name: '{Entity.Name}ReadModel'
+  create:
+    generate: false
+    name: '{Entity.Name}CreateModel'
+  update:
+    generate: false
+    name: '{Entity.Name}UpdateModel'
+  mapper:
+    generate: false
+    name: '{Entity.Name}Profile'
+    baseClass: AutoMapper.Profile
+    namespace: '{Project.Namespace}.Domain.Mapping'
+    directory: '{Project.Directory}\Domain\Mapping'
+  validator:
+    generate: false
+    name: '{Model.Name}Validator'
+    baseClass: AbstractValidator<{Model.Name}>
+    namespace: '{Project.Namespace}.Domain.Validation'
+    directory: '{Project.Directory}\Domain\Validation'

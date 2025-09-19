@@ -1,0 +1,106 @@
+﻿
+.main-menu h3 {
+    background: #06AFDA;
+    margin: 0;
+    font-weight: normal;
+    font-size: 1.1em;
+}
+
+    .main-menu h3 a {
+        padding: 5px 10px 5px 24px;
+        display: flex;
+        color: #fff;
+        text-decoration: none;
+        align-items: center;
+    }
+
+.main-menu > ul {
+    background: #EBF8FA;
+}
+
+    .main-menu > ul > li.active > h3 > a > svg {
+        fill: #06AFDA;
+        transform: rotate(90deg) translateY(5px) translateX(5px);
+    }
+
+    .main-menu > ul > li.active > h3 > a > svg:last-of-type {
+        fill: #fff;
+        transform: none;
+    }
+
+
+svg.main-menu-icon {
+    width: 22px;
+    height: 10px;
+    fill: #fff;
+    padding-right: 5px;
+    position: absolute;
+    left: 3px;
+    transition: all 0.15s ease-in;
+}
+
+svg.caret-menu-icon {
+    width: 25px;
+    height: 20px;
+    fill: #A5B4BA;
+    padding-right: 15px;
+    position: absolute;
+    right: 0;
+    transition: all 0.15s ease-in;
+    transform: rotate(-90deg) translateY(0px) translateX(8px);
+}
+
+.main-menu .active > a:not(:only-child) > svg {
+    fill: #6497b6;
+    transform: rotate(0deg) translateY(0px) translateX(7px);
+}
+
+.main-menu li {
+    list-style-type: none;
+}
+
+.main-menu ul ul li a {
+    color: #666;
+    text-decoration: none;
+    display: block;
+    padding: 4px 5px 4px 30px;
+    transition: all 0.15s;
+    position: relative;
+    background: #F4F4F4;
+}
+
+.main-menu ul ul ul li a {
+    padding: 4px 44px;
+    background: #f5f5f5;
+}
+
+.main-menu ul ul li a:hover {
+    background: #dae6ed;
+}
+
+.main-menu ul ul li a.selected {
+    background: #8FCDDC;
+    font-weight: 600;
+    color: #fff;
+}
+
+.main-menu ul ul {
+    display: none;
+    
+}
+
+.main-menu li.active > ul {
+    display: block;
+}
+
+.main-menu .active > a:not(:only-child) {
+    border-bottom: 1px solid #ccc;
+}
+
+.main-menu ul ul li a:not(:only-child):hover {
+    background: #edf2f5;
+}
+
+
+
+

@@ -1,0 +1,130 @@
+/** navbar **/
+
+.nav-bar {
+  display: none;
+  position: relative;
+}
+
+.nav-bar div:hover {
+  background-color: #06afda;
+  cursor: pointer;
+}
+
+.nav-bar a {
+  color: white;
+}
+
+.hidden-till-hover-options {
+  display: none;
+}
+
+.visible-options {
+  align-items: center;
+  color: white;
+  display: inline-flex;
+  height: 100%;
+  padding: 0 20px;
+}
+
+.selected-main-option {
+  background-color: #06afda;
+}
+
+.nav-bar .suboptions {
+  background-color: #06afda;
+  font-size: 11px;
+  left: 0;
+  padding: 0;
+  position: absolute;
+  top: 50px;
+  width: 100%;
+}
+
+.nav-bar .suboptions > div {
+  padding: 0;
+  text-align: center;
+}
+
+.underlined {
+  border-bottom: 2px solid #ffffff;
+  width: auto;
+}
+
+.nav-bar .suboptions {
+  background-color: #06afda;
+  font-size: 11px;
+  left: 0;
+  padding: 0;
+  position: absolute;
+  top: 50px;
+  width: 100%;
+}
+
+.nav-bar .enlarge-options {
+  font-size: 12px;
+}
+
+.nav-bar .suboptions > div {
+  padding: 0;
+  text-align: center;
+}
+
+.nav-bar .suboptions > div:hover {
+  border-bottom: 2px solid #ffffff;
+}
+
+@media only screen and (min-width: 810px) {
+  /** navbar **/
+
+  .nav-bar {
+    background-color: #061128;
+    border-bottom: 4.5px solid #06afda;
+    display: block;
+    font-size: 14px;
+    height: 55px;
+    width: 100%;
+  }
+
+  .nav-bar .home-option {
+    margin-left: 40px;
+  }
+
+  .nav-bar > div {
+    align-items: center;
+    color: white;
+    display: inline-flex;
+    height: 100%;
+    padding: 0 20px;
+  }
+
+  .nav-bar .suboptions > div {
+    margin: 0 auto;
+  }
+}
+
+@media only screen and (min-width: 1070px) {
+  /** navbar **/
+
+  .nav-bar .suboptions > div {
+    font-size: 12px;
+  }
+}
+
+@media only screen and (min-width: 1250px) {
+  /** navbar **/
+
+  .nav-bar {
+    font-size: 15px;
+  }
+
+  .nav-bar .suboptions > div {
+    font-size: 14px;
+  }
+}
+
+@media only screen and (max-width: 810px) {
+  .nav-bar {
+    display: none !important;
+  }
+}
+

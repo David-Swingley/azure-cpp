@@ -1,0 +1,51 @@
+﻿@{
+    Layout = "_LayoutMultiOrder";
+}
+
+@{
+    ViewData["Entity"] = "Auto Items";
+    ViewData["Descriptor"] = "Create, view and manage auto item mappings";
+}
+
+@section styles{
+    <style>
+        .grid-placeholder {
+            height: calc(100% - 130px);
+        }
+
+        .ag-header-cell[col-id="addToExisting"] .ag-header-cell-label {
+            justify-content: center;
+        }
+    </style>
+}
+
+
+<partial name="PageHeader" />
+
+<div style="display:flex">
+    <div class="search-placeholder" style="margin-right: 2em;"></div>
+
+@*    <div class="radio-toggle">
+        <input type="radio" name="activeToggle" id="activeActive" value="1" checked="checked" />
+        <label for="activeActive">Active</label>
+        <input type="radio" name="activeToggle" id="activeInactive" value="0" />
+        <label for="activeInactive">Inactive</label>
+        <input type="radio" name="activeToggle" id="activeAll" value="-1" />
+        <label for="activeAll">All</label>
+    </div>*@
+</div>
+<div class="grid-placeholder">
+    <div class="grid ag-theme-balham"></div>
+</div>
+
+
+@section scripts {
+    <script src="~/js/features/multiOrderAutoItems.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new MultiOrderAutoItemSearch(@Html.Raw(Model));
+            });
+    </script>
+}

@@ -1,0 +1,112 @@
+.recommended-postings-products-container {
+    width: 95%;
+}
+
+.product-container .product-instance {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+}
+
+.recommended-postings-instance .state-name {
+    font-size: 19px;
+}
+
+.recommended-postings-instance .product-container {
+    position: relative;
+}
+
+.recommended-postings-instance .product-container > div {
+    text-align: center;
+}
+
+.product-container .product-instance > div {
+    margin: 10px 0;
+}
+
+.product-container .product-instance > div > span {
+    display: block;
+    font-size: 18px;
+    text-align: center;
+}
+
+.product-container .product-instance > div > div {
+    font-size: 14px;
+}
+
+.product-container .product-instance .product-download-container {
+    margin-bottom: 0;
+}
+
+.recommended-postings-instance .product-container > div > div > div{
+    margin-top: 5px;
+}
+
+.recommended-postings-instance a {
+    color: #06AFDA;
+}
+
+@media only screen and (min-width: 810px) {
+
+    .recommended-posting-state {
+        margin: 0 auto 20px auto;
+    }
+
+    .recommended-postings-products-container .return-to-top-link { 
+        position: initial;
+    }
+
+    .recommended-postings-instance .state-name {
+        display: block;
+        font-size: 22px;
+        text-align: center;
+    }
+
+    .recommended-postings-instance .product-instance {
+        align-items: initial;
+        flex-direction: row;
+        margin-bottom: 30px;
+    }
+
+    .recommended-postings-instance .product-instance > div > span {
+        margin: 0 auto 10px 0;
+    }
+
+    .recommended-postings-instance .product-instance  .product-name-container{
+        width: 25%;
+    }
+
+    .recommended-postings-instance .product-instance .who-must-post-container {
+        width: 45%;
+    }
+
+    .recommended-postings-instance .product-instance .product-download-container {
+        width: 30%;
+    }
+
+    .recommended-postings-instance .product-instance > div {
+        margin: 0 auto;
+    }
+
+}
+
+@media only screen and (min-width: 1350px) {
+
+    .recommended-postings-instance .product-instance > div > span {
+        font-size: 19px;
+    }
+    
+    .recommended-postings-instance .state-name {
+        font-size: 24px;
+    }
+
+    .product-container .product-instance > div > div {
+        font-size: 14.5px;
+    }
+
+    .recommended-postings-products-container {
+        width: 1282.5px;
+    }
+    
+}
+

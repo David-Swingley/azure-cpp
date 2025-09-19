@@ -1,0 +1,130 @@
+
+/** header **/
+.header-dummy-space {
+    box-shadow: 0 10px 10px 2px;
+    height: 35px;
+}
+
+/** customer header and ID **/
+.customer-id-header {
+    align-items: center;
+    color: #535353;
+    display: flex;
+    flex-direction: column;
+    height: 140px;
+    justify-content: center;
+}
+
+.customer-id-header .edit-details {
+    font-size: 20px;
+}
+
+.customer-id-header .customer-id { 
+    font-family: 'Open Sans bold', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+.update-pass-popup {
+
+    width: 100%;
+   margin: 0;
+   padding: 0;
+   background-color:#000;
+   top: 0;
+   left: 0;
+
+/*    
+    background-color: black;
+    display: none;
+    height: 100vh;
+    position: relative;
+    width: 100vh; */
+}
+
+.update-pass-popup .update-pass-enter {
+    background-color: white;
+    top: 50%;
+    left: 50%;
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 200px;
+}
+
+.update-pass-popup .update-pass-background {
+    background-color: gray;
+    height: 100%;
+    width: 100%;
+}
+
+.myaccounts-button-container {
+    margin-left: auto;
+}
+
+#add-user-button {
+    background-color: #061128;
+    width: 130px;
+}
+
+#reset-pass-button {
+    background-color: #F48220;
+    width: 130px;
+    
+}
+
+.reset-pass-button {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/** Copyright edit descriptions **/
+.copyright-edit-page{
+    margin-top: 0;
+}
+
+#accounts-grid {
+    height: 300px;
+    width: 1500px;
+}
+
+@media only screen and (min-width: 500px) {
+
+    /** Edit forms **/
+
+    .edit-forms-container {
+        width: 75%;
+    }
+    
+}
+
+@media only screen and (min-width: 810px) {
+
+    /* .mobile-header-links-disappear {
+        display: none;
+    } */
+
+    /** edit forms **/
+
+    .edit-forms-container {
+        width: 682px;
+    }
+
+    .edit-forms-container div form div {
+        margin: 15px auto;
+        width: 450px;
+    }
+
+    .edit-forms-container .users-edit-container span {
+        width: 450px;
+    }
+
+    .modified-copyright {
+        margin: 0 auto;
+        margin-bottom: 90px;
+        margin-top: 30px;
+        position: initial;
+        width: 97%;
+    }
+
+}

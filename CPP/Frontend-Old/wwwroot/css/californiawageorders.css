@@ -1,0 +1,143 @@
+.ca-wage-orders-header {
+    text-align: center;
+}
+
+#california-wage-orders-container {
+    margin-top: 30px;
+}
+
+.california-wage-orders-container {
+    font-size: 13px;
+    width: 95%;
+}
+
+.california-wage-orders-container > div{
+    margin: 20px 0;
+}
+
+.iwc-message {
+    text-align: center;
+}
+
+.iwc-order-container {
+    display: flex;
+    flex-direction: column-reverse;
+}
+
+.download-iwc-instructs {
+    margin-bottom: 20px;
+}
+
+.download-iwc-header {
+    font-size: 13.5px;
+    font-weight: bold;
+}
+
+.want-to-display-iwc {
+    background-color: #E6F2FF;
+    border-radius: 13px;
+    margin: 0 auto;
+    padding: 15px;
+    text-align: center;
+    width: 70%;
+}
+
+.california-wage-orders-container ol {
+    list-style-type: decimal;
+    width: 90%;
+}
+
+.want-to-display-iwc-header {
+    font-size: 13px;
+    font-weight: bold;
+    /* font-size: 13.5px; */
+}
+
+.determine-wage-order a {
+    color: #06AFDA;
+}
+
+/* .wage-order-header {
+    font-size: 15px;
+    font-weight: bold;
+    text-align: center;
+} */
+
+.wage-order-headers div {
+    font-size: 15px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.wage-order-pdf-header {
+    display: none;
+}
+
+a[href*="IWC"] {
+    color: #06AFDA;
+}
+
+.wage-order-instance {
+    margin: 10px 0;
+}
+
+.wage-order-name {
+    margin-bottom: 5px;
+}
+
+@media only screen and (min-width: 810px) {
+
+    #california-wage-orders-container {
+        margin-top: 70px;
+    }
+
+    .download-iwc-header {
+        font-size: 16px;
+        font-weight: bold;
+    }
+
+    .wage-order-headers {
+        display: flex;
+    }
+
+    .wage-order-headers div {
+        font-size: 17px;
+        font-weight: bold;
+    }
+
+    .wage-order-pdf-header {
+        display: initial;
+    }
+
+    .wage-order-instance {
+        display: flex;
+    }
+
+    .download-wage-link {
+        margin-left: auto;
+    }
+
+    .wage-order-container {
+        width: 95%;
+    }
+    
+}
+
+@media only screen and (min-width: 1200px) {
+
+    .california-wage-orders-container .static-page-container {
+        width: 1125.75px;
+    }
+
+    .california-wage-orders-container {
+        font-size: 14px;
+        /* width: 95%; */
+    }
+    
+}
+/* 
+@media only screen and (min-width: 1300px) {
+
+    
+    
+} */

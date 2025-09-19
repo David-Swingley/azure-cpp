@@ -1,0 +1,102 @@
+﻿@model CPP.Data.Business.AddressGroups.AddressGroup
+
+@{
+    ViewData["Entity"] = "Customer";
+    ViewData["ID"] = Model.Name;
+    ViewData["Descriptor"] = "View address group details";
+
+    var customers = await Cache.LoadAsync(CacheKeys.CustomersCpp);
+}
+
+<partial name="PageHeader" />
+
+<div class="panel">
+    <div class="form-panel">
+        <div class="row">
+            <div class="col">
+                <div class="form-element">
+                    <label>Customer:</label>
+                    <pix-select asp-for="CustomerId" allow-search="true" asp-items="@customers.Select(x => new SelectListItem { Text = x.Text, Value = x.Value })" disabled>
+                        <option data-placeholder="true" value="">Please select a customer</option>
+                    </pix-select>
+                </div>
+            </div>
+            <div class="col x3"></div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <div class="form-element">
+                    <label>Name:</label>
+                    <div class="pix-display">@Model.Name</div>
+                </div>
+            </div>
+            <div class="col x3"></div>
+        </div>
+        <div class="row">
+            <div class="col x1">
+                <div class="form-element">
+                    <label>Bill-to Email:</label>
+                    <div class="pix-display">@Model.BillToEmail</div>
+                </div>
+            </div>
+            <div class="col x3"></div>
+        </div>
+        <div class="row">
+            <div class="col x1">
+                <div class="form-element">
+                    <label>Bill-to Email CC: #1</label>
+                    <div class="pix-display">@Model.BillToEmailCC1</div>
+                </div>
+            </div>
+            <div class="col x3"></div>
+        </div>
+        <div class="row">
+            <div class="col x1">
+                <div class="form-element">
+                    <label>Bill-to Email CC: #2</label>
+                    <div class="pix-display">@Model.BillToEmailCC2</div>
+                </div>
+            </div>
+            <div class="col x3"></div>
+        </div>
+        <div class="row">
+            <div class="col x1">
+                <div class="form-element">
+                    <label>Bill-to Email CC: #3</label>
+                    <div class="pix-display">@Model.BillToEmailCC3</div>
+                </div>
+            </div>
+            <div class="col x3"></div>
+        </div>
+        <div class="row">
+            <div class="col x1">
+                <div class="form-element">
+                    <label>Bill-to Email CC: #4</label>
+                    <div class="pix-display">@Model.BillToEmailCC4</div>
+                </div>
+            </div>
+            <div class="col x3"></div>
+        </div>
+        <div class="row">
+            <div class="col x1">
+                <div class="form-element">
+                    <label>Bill-to Email CC: #5</label>
+                    <div class="pix-display">@Model.BillToEmailCC5</div>
+                </div>
+            </div>
+            <div class="col x3"></div>
+        </div>
+    </div>
+</div>
+
+@section scripts
+{
+    <script src="~/js/features/addressGroups.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new AddressGroupDetail(@Html.Raw(Json.Serialize(Model)));
+            });
+    </script>
+}

@@ -1,0 +1,241 @@
+.federal-contractors-container {
+    width: 95%;
+}
+
+/* .federal-contractors-container .federal-contractors-notes {
+    margin-top: 60px;
+    width: 95%;
+} */
+#federal-contractor-header {
+    margin-top: 0;
+}
+
+.federal-contractors-container span {
+    display: flex;
+    text-align: center;
+}
+
+.federal-contractors-container .federal-note-one {
+    margin-bottom: 10px;
+}
+
+.federal-contractor-instance .poster-name {
+    color: #06AFDA;
+    font-size: 16px;
+    font-weight: 500;
+    margin: 18px auto;
+}
+
+.federal-contractor-instance > div > span {
+    display: block;
+    font-size: 17px;
+    font-weight: 500px;
+    margin: 20px 0;
+    text-align: center;
+}
+
+.federal-contractor-instance > div {
+    text-align: center;
+}
+
+.federal-contractor-instance .our-price {
+    font-size: 17px;
+    margin-bottom: 10px;
+    margin-top: 20px;
+}
+
+.faq-header {
+    color: #2E56AC;
+    font-size: 18px;
+    margin-bottom: 5px;
+    text-align: center;
+}
+
+.frequently-asked-questions-federal-contract .question{
+    color: #061128;
+    font-size: 14px;
+    margin-bottom: 5px;
+    margin-top: 10px;
+}
+
+.frequently-asked-questions-federal-contract .answer ol{
+    list-style: decimal;
+    margin: 0 auto;
+    width: 85%;
+}
+
+.frequently-asked-questions-federal-contract .answer ul{
+    list-style: initial;
+    margin: 0 auto;
+    width: 85%;
+}
+
+@media only screen and (min-width: 700px) {
+
+    .federal-contractors-container {
+        width: 90%;
+    }
+
+}
+
+@media only screen and (min-width: 810px) {
+
+    .federal-contractors-notes {
+        margin-top: 28px;
+    }
+
+    #federal-contractors-posters {
+        margin-top: 50px;
+    }
+
+    .federal-contractor-instance {
+        display: flex;
+        margin-bottom: 40px;
+    }
+
+    .federal-contractor-instance .poster-container {
+        width: 25%;
+    }
+
+    .federal-contractor-instance .poster-container {
+        width: 25%;
+    }
+
+    .federal-contractor-instance > div > span {
+        margin-top: 0;
+    }
+
+    .federal-contractor-instance .our-price {
+        margin-top: 0;
+    }
+
+    .federal-contractor-instance .poster-name {
+        margin-top: 0;
+    }
+
+    .federal-contractors-container .who-must-post-container {
+        width: 35%;
+    }
+
+    .federal-contractors-container .citations-container {
+        width: 24%;
+    }
+
+    .federal-contractors-container .our-price-container {
+        width: 16%;
+    }
+
+    /** faq **/
+
+    .federal-contractors-container .faq-header {
+        font-size: 21px;
+    }
+
+}
+
+@media only screen and (min-width: 950px) {
+
+    .federal-contractors-notes {
+        font-size: 12.5px;
+        width: 85%;
+    }
+
+    .federal-contractor-instance > div {
+        font-size: 12.5px;
+    }
+    
+}
+
+@media only screen and (min-width: 1030px) {
+
+    .federal-contractors-container .who-must-post-container {
+        padding: 0 10px;
+    }
+
+    .federal-contractors-container .citations-container {
+        padding-top: 0;
+        padding: 0 10px;
+    }
+    
+}
+
+@media only screen and (min-width: 1150px) {
+
+    .federal-contractors-notes {
+        font-size: 12.5px;
+        width: 80%;
+    }
+
+    .federal-contractors-container .who-must-post-container {
+        padding: 0 15px;
+    }
+
+    .federal-contractors-container .citations-container {
+        padding: 0 15px;
+    }
+
+    /** faq **/
+
+    .frequently-asked-questions-federal-contract .question {
+        font-size: 15.5px;
+    }
+
+    .frequently-asked-questions-federal-contract .answer {
+        font-size: 13.25px;
+    }
+    
+}
+
+@media only screen and (min-width: 1280px) {
+
+    .federal-contractors-notes {
+        font-size: 13px;
+    }
+
+    .federal-contractor-instance > div {
+        font-size: 13px;
+    }
+
+    .federal-contractor-instance .poster-name {
+        font-size: 19px;
+    }
+
+    .federal-contractor-instance > div > span {
+        font-size: 19px;
+    }
+    
+    .federal-contractor-instance .our-price {
+        font-size: 19px;
+    }
+    
+}
+
+@media only screen and (min-width: 1400px) {
+
+    
+
+    .federal-contractors-notes {
+        font-size: 13.5px;
+    }
+
+    .federal-contractor-instance > div {
+        font-size: 13.5px;
+    }
+
+    .federal-contractor-instance .poster-name {
+        font-size: 20px;
+    }
+
+    .federal-contractor-instance > div > span {
+        font-size: 20px;
+    }
+    
+    .federal-contractor-instance .our-price {
+        font-size: 20px;
+    }
+
+    .federal-contractors-container {
+        width: 1246.5px;
+    }
+    
+}

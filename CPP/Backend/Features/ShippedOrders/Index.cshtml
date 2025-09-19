@@ -1,0 +1,103 @@
+﻿@model CPP.Data.Business.ShippedOrders.ShippedOrderSearchItem
+
+@{
+    ViewData["Entity"] = "Shipped Orders";
+    ViewData["Descriptor"] = "View and manage shipped orders";
+
+    var customers = await Cache.LoadAsync(CacheKeys.CustomersCpp);
+    var states = await Cache.LoadAsync(CacheKeys.StatesAndProvinces);
+    var shippingMethods = await Cache.LoadAsync(CacheKeys.ShippingMethods);
+}
+
+@section styles{
+    <style>
+        .grid-placeholder {
+            height: calc(100% - 250px);
+            min-height: 500px;
+        }
+    </style>
+}
+
+
+<partial name="PageHeader" />
+
+<div style="display:flex">
+    <div class="search-placeholder" style="margin-right: 3em;"></div>
+
+    <div class="radio-toggle">
+        <input type="radio" name="activeToggle" id="activeAll" value="-1" checked="checked" />
+        <label for="activeAll">All</label>
+        <input type="radio" name="activeToggle" id="activeOk" value="1" />
+        <label for="activeOk">Ready To Ship</label>
+        <input type="radio" name="activeToggle" id="activeS" value="2" />
+        <label for="activeS">Shipped</label>
+    </div>
+
+</div>
+
+<div style="display:flex;">
+    <div class="form-element" style="width: 280px;margin-right: 3em;">
+        <label>Customer: <abbr title="required"></abbr></label>
+        <pix-select asp-for="CustomerId" allow-search="true" asp-items="@customers.Select(x => new SelectListItem{Text = x.Text, Value = x.Value})">
+            <option data-placeholder="true" value="">Please select a customer</option>
+        </pix-select>
+    </div>
+    <div class="form-element" style="width: 200px;margin-right: 3em;">
+        <label>Location:</label>
+        <input type="text" id="location" placeholder="Enter a location ID or name..." />
+    </div>
+    <div class="form-element">
+        <label>Start Date:</label>
+        <input type="text" id="startDate" style="width: 100px;" />
+    </div>
+    <div class="form-element">
+        <label>End Date:</label>
+        <input type="text" id="endDate" style="width: 100px;" />
+    </div>
+    <div class="form-element">
+        <label>Address1:</label>
+        <input type="text" id="address" style="width: 200px;" />
+    </div>
+</div>
+
+<div style="display:flex;">
+
+</div>
+
+<div class="form-button-bar" style="justify-content: space-between;">
+    <div style="width: 33%; display: flex; justify-content: start;">
+        <button class="form-button green" id="export-orders-button" disabled style="width: 200px;">Export Shipped Orders</button>
+    </div>
+    <div style="width: 33%; display: flex; justify-content: center;">
+        <button class="form-button orange" id="create-reshipment-button" disabled>Reship Order</button>
+    </div>
+    <div style="width: 33%; display: flex; justify-content: center;">
+        <button class="form-button orange" id="edit-reshipment-button" disabled>Edit Order</button>
+    </div>
+    <div style="width: 33%; display: flex; justify-content: flex-end;">
+        <button class="form-button" id="delete-orders-button" disabled>Delete Shipped Orders</button>
+    </div>
+</div>
+
+<div class="grid-placeholder">
+    <div class="grid ag-theme-balham"></div>
+</div>
+
+<form method="post" target="_blank" name="exportform" style="display: none;">
+    <input type="hidden" name="orderIds" id="orderIds" />
+</form>
+
+@section scripts {
+    <script src="~/js/features/shippedOrders.js" asp-append-version="true" async></script>
+
+    <script>
+    app.queue.push(
+        function () {
+            new ShippedOrderSearch(
+                @Html.Raw(Json.Serialize(Model)),
+                @Html.Raw(Json.Serialize(states)),
+                @Html.Raw(Json.Serialize(shippingMethods))
+            );
+        });
+    </script>
+}

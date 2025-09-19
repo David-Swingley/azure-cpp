@@ -1,0 +1,155 @@
+/** Grid inputs **/
+.grid-headings {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.grid-headings .grid-header {
+    color: #535353;
+    font-size: 22px;
+}  
+
+.grid-headings .view-count-options {
+    font-size: 13px;
+    margin: 15px;
+}
+
+.grid-headings .view-count-options span {
+    color: #44C3E3;
+}
+
+.grid-headings select,
+.grid-headings input  {
+    margin-bottom: 16px;
+}
+
+.grid-button-container {
+    display:flex;
+    justify-content: center;
+    margin-bottom: 16px;
+}
+
+.grid-options {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.grid-button-container .grid-button {
+    align-items: center;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    height: 40px;
+    justify-content: center;
+    font-size: 14px;
+    width: 110px;
+}
+
+.grid-button-container .search-button {
+    background-color: #061128;
+    margin-left: 12px;
+}
+
+.grid-button-container .reset-button {
+    background-color: #F4821F;
+    margin: 0 12px;
+}
+
+.grid-button-container .export-list-button {
+    background-color: #2E56AC;
+}
+
+@media only screen and (min-width: 500px) {
+
+    .grid-headings {
+        margin: 0 auto;
+        width: 475px;
+    }
+    
+}
+
+@media only screen and (min-width: 810px) {
+
+    .grid-plus-options-container .grid-options {
+        flex-direction: row;
+        margin-left: auto;
+        width: auto;
+    }
+
+    .grid-plus-options-container {
+        margin: 0 auto;
+        width: 95%
+    }
+
+    .grid-headings {
+        align-items: center;
+        flex-direction: row;
+        margin: initial;
+        margin-top: 80px;
+        width: initial;
+    }
+
+    .grid-headings select {
+        margin-right: 10px;
+    }
+
+    .grid-headings select, .grid-headings input {
+        width: 140px;
+    }
+
+    .grid-headings .view-count-options {
+        margin: 15px 5px;
+    }
+
+    .grid-button-container .grid-button {
+        height: 36px;
+        width: 100px;
+    }
+
+    .grid-headings select,
+    .grid-headings input  {
+        width: 100px;
+    }
+
+/* 
+    .grid-plus-options-container .grid-options {
+        display: flex;
+        margin-left: auto;
+    }
+
+    .grid-headings {
+        align-items: center;
+        flex-direction: row;
+        margin-top: 80px;
+    }
+
+    .grid-headings select {
+        margin-right: 10px;
+    }
+
+    .grid-headings select, .grid-headings input {
+        width: 140px;
+    }
+
+    .grid-headings .view-count-options {
+        margin: 15px 5px;
+    } */
+
+}
+
+@media only screen and (min-width: 1100px) {
+
+    .grid-headings .view-count-options {
+        margin-right: 25px;
+    }
+
+}
+
+@media only screen and (min-width: 1300px) {
+
+
+}

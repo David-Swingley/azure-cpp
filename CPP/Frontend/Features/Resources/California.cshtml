@@ -1,0 +1,439 @@
+﻿
+@section styles{
+    <style>
+        .static-page-container {
+            align-items: center;
+            color: #535353;
+            display: flex;
+            flex-direction: column;
+            margin: 0 auto;
+            margin-top: 20px;
+        }
+
+        .poster-container {
+            align-items: center;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .static-page-container .static-page-header {
+            color: #F48220;
+            font-size: 21px;
+            margin: 31px auto;
+            text-align: center;
+        }
+
+        .static-page-container .state-name {
+            color: #06AFDA;
+            font-size: 19px;
+            font-weight: 500;
+            margin-top: 0;
+        }
+
+        @@media only screen and (min-width: 810px) {
+
+            .poster-container {
+                width: 30%;
+            }
+
+            .static-page-container .static-page-header {
+                font-size: 22px;
+            }
+
+            .static-page-container .state-name {
+                font-size: 22px;
+                text-align: center;
+            }
+        }
+
+        @@media only screen and (min-width: 1350px) {
+
+            .static-page-container .state-name {
+                font-size: 24px;
+            }
+
+            .static-page-container .static-page-header {
+                font-size: 22px;
+            }
+        }
+
+
+        .ca-wage-orders-header {
+    text-align: center;
+}
+
+#california-wage-orders-container {
+    margin-top: 30px;
+}
+
+.california-wage-orders-container {
+    font-size: 13px;
+    width: 95%;
+}
+
+.california-wage-orders-container > div{
+    margin: 20px 0;
+}
+
+.iwc-message {
+    text-align: center;
+}
+
+.iwc-order-container {
+    display: flex;
+    flex-direction: column-reverse;
+}
+
+.download-iwc-instructs {
+    margin-bottom: 20px;
+}
+
+.download-iwc-header {
+    font-size: 13.5px;
+    font-weight: bold;
+}
+
+.want-to-display-iwc {
+    background-color: #E6F2FF;
+    border-radius: 13px;
+    margin: 0 auto;
+    padding: 15px;
+    text-align: center;
+    width: 70%;
+}
+
+.california-wage-orders-container ol {
+    list-style-type: decimal;
+    width: 90%;
+}
+
+.want-to-display-iwc-header {
+    font-size: 13px;
+    font-weight: bold;
+    /* font-size: 13.5px; */
+}
+
+.determine-wage-order a {
+    color: #06AFDA;
+}
+
+/* .wage-order-header {
+    font-size: 15px;
+    font-weight: bold;
+    text-align: center;
+} */
+
+.wage-order-headers div {
+    font-size: 15px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.wage-order-pdf-header {
+    display: none;
+}
+
+a[href*="IWC"] {
+    color: #06AFDA;
+}
+
+.wage-order-instance {
+    margin: 10px 0;
+}
+
+.wage-order-name {
+    margin-bottom: 5px;
+}
+
+@@media only screen and (min-width: 810px) {
+
+    #california-wage-orders-container {
+        margin-top: 70px;
+    }
+
+    .download-iwc-header {
+        font-size: 16px;
+        font-weight: bold;
+    }
+
+    .wage-order-headers {
+        display: flex;
+    }
+
+    .wage-order-headers div {
+        font-size: 17px;
+        font-weight: bold;
+    }
+
+    .wage-order-pdf-header {
+        display: initial;
+    }
+
+    .wage-order-instance {
+        display: flex;
+    }
+
+    .download-wage-link {
+        margin-left: auto;
+    }
+
+    .wage-order-container {
+        width: 95%;
+    }
+
+}
+
+@@media only screen and (min-width: 1200px) {
+
+    .california-wage-orders-container .static-page-container {
+        width: 1125.75px;
+    }
+
+    .california-wage-orders-container {
+        font-size: 14px;
+        /* width: 95%; */
+    }
+
+}
+
+    </style>
+}
+
+
+<div class="page-title">California Wage Orders</div>
+
+
+
+    <div class="static-page-container open-sans ">
+
+        <div id="california-wage-orders" class="california-wage-orders-container">
+            <div class="iwc-message">
+                The Industrial Welfare Commission (IWC) Wage
+                Orders have been recently updated by the
+                Department of Industrial Relations to reflect
+                the 1/1/2019 minimum wage increase in
+                California. All 17 IWC wage orders from
+                LaborLawCenter™ are updated.
+            </div>
+
+            <div class="iwc-order-container">
+                <div class="want-to-display-iwc">
+                    <div class="want-to-display-iwc-header">
+                        Do You Want to Display the
+                        IWC Wage Order Poster?
+                    </div>
+                    <div>Order now for $17.99 each.</div>
+                    <a href="https://www.laborlawcenter.com/iwc-poster/" target="_blank">
+                        <img src="/images/order-now-button.png">
+                    </a>
+                </div>
+
+                <div class="download-iwc-instructs">
+                    <div class="download-iwc-header">
+                        How to Download and Display the IWC Wage Order
+                    </div>
+
+                    <ol>
+                        <li>
+                            Select the wage order that matches
+                            your industry from the chart below.
+                        </li>
+                        <li>
+                            Click the download link next to the
+                            wage order to download it. The wage
+                            orders are formatted to print on
+                            8.5" x 11" paper.
+                        </li>
+                        <li>
+                            To be in compliance, display the
+                            California Wage Order in a
+                            conspicuous place for all employees
+                            to read – preferably next to
+                            your labor law poster.
+                        </li>
+                    </ol>
+
+
+                </div>
+
+            </div>
+
+            <div class="determine-wage-order">
+                If you do not know which wage order
+                applies to your business,
+                <a href="/pdfs/IWC_Order_Classification.pdf" target="blank">
+                    click here
+                </a>
+                to determine the correct wage order
+                to download.
+            </div>
+
+        </div>
+
+        <div class="wage-order-container">
+            <div class="wage-order-headers">
+                <div class="wage-order-header">IWC Wage Order</div>
+                <div class="wage-order-pdf-header">PDF Version</div>
+            </div>
+
+            <div id="iwc-wage-orders" class="Asaaa">
+
+
+                <div class="wage-order-instance">
+                    <div class="wage-order-name">Wage Order #1: Manufacturing Industry</div>
+                    <div class="download-wage-link">
+                        <a href="/pdfs/FED310-IWC1.pdf" target="_blank">
+                            DOWNLOAD
+                        </a>
+                    </div>
+                </div>
+
+                <div class="wage-order-instance">
+                    <div class="wage-order-name">Wage Order #2: Personal Services Industry</div>
+                    <div class="download-wage-link">
+                        <a href="/pdfs/FED315-IWC2.pdf" target="_blank">
+                            DOWNLOAD
+                        </a>
+                    </div>
+                </div>
+
+                <div class="wage-order-instance">
+                    <div class="wage-order-name">Wage Order #3: Canning, Freezing, and Preserving Industry</div>
+                    <div class="download-wage-link">
+                        <a href="/pdfs/FED320-IWC3.pdf" target="_blank">
+                            DOWNLOAD
+                        </a>
+                    </div>
+                </div>
+
+                <div class="wage-order-instance">
+                    <div class="wage-order-name">Wage Order #4: Professional, Technical, Clerical, Mechanical and Similar Occupations</div>
+                    <div class="download-wage-link">
+                        <a href="/pdfs/FED325-IWC4.pdf" target="_blank">
+                            DOWNLOAD
+                        </a>
+                    </div>
+                </div>
+
+                <div class="wage-order-instance">
+                    <div class="wage-order-name">Wage Order #5: Public Housekeeping Industry</div>
+                    <div class="download-wage-link">
+                        <a href="/pdfs/FED330-IWC5.pdf" target="_blank">
+                            DOWNLOAD
+                        </a>
+                    </div>
+                </div>
+
+                <div class="wage-order-instance">
+                    <div class="wage-order-name">Wage Order #6: Laundry, Linen Supply, Dry Cleaning and Dyeing Industry</div>
+                    <div class="download-wage-link">
+                        <a href="/pdfs/FED335-IWC6.pdf" target="_blank">
+                            DOWNLOAD
+                        </a>
+                    </div>
+                </div>
+
+                <div class="wage-order-instance">
+                    <div class="wage-order-name">Wage Order #7: Mercantile Industry</div>
+                    <div class="download-wage-link">
+                        <a href="/pdfs/FED340-IWC7.pdf" target="_blank">
+                            DOWNLOAD
+                        </a>
+                    </div>
+                </div>
+
+                <div class="wage-order-instance">
+                    <div class="wage-order-name">Wage Order #8: Industries Handling Products After Harvest</div>
+                    <div class="download-wage-link">
+                        <a href="/pdfs/FED345-IWC8.pdf" target="_blank">
+                            DOWNLOAD
+                        </a>
+                    </div>
+                </div>
+
+                <div class="wage-order-instance">
+                    <div class="wage-order-name">Wage Order #9: Transportation Industry</div>
+                    <div class="download-wage-link">
+                        <a href="/pdfs/FED350-IWC9.pdf" target="_blank">
+                            DOWNLOAD
+                        </a>
+                    </div>
+                </div>
+
+                <div class="wage-order-instance">
+                    <div class="wage-order-name">Wage Order #10: Amusement and Recreation Industry</div>
+                    <div class="download-wage-link">
+                        <a href="/pdfs/FED355-IWC10.pdf" target="_blank">
+                            DOWNLOAD
+                        </a>
+                    </div>
+                </div>
+
+                <div class="wage-order-instance">
+                    <div class="wage-order-name">Wage Order #11: Broadcasting Industry</div>
+                    <div class="download-wage-link">
+                        <a href="/pdfs/FED360-IWC11.pdf" target="_blank">
+                            DOWNLOAD
+                        </a>
+                    </div>
+                </div>
+
+                <div class="wage-order-instance">
+                    <div class="wage-order-name">Wage Order #12: Motion Picture Industry</div>
+                    <div class="download-wage-link">
+                        <a href="/pdfs/FED365-IWC12.pdf" target="_blank">
+                            DOWNLOAD
+                        </a>
+                    </div>
+                </div>
+
+                <div class="wage-order-instance">
+                    <div class="wage-order-name">Wage Order #13: Industries Preparing Agricultural Products for Market, on the Farm</div>
+                    <div class="download-wage-link">
+                        <a href="/pdfs/FED370-IWC13.pdf" target="_blank">
+                            DOWNLOAD
+                        </a>
+                    </div>
+                </div>
+
+                <div class="wage-order-instance">
+                    <div class="wage-order-name">Wage Order #14: Agricultural Occupations</div>
+                    <div class="download-wage-link">
+                        <a href="/pdfs/FED375-IWC14.pdf" target="_blank">
+                            DOWNLOAD
+                        </a>
+                    </div>
+                </div>
+
+                <div class="wage-order-instance">
+                    <div class="wage-order-name">Wage Order #15: Household Occupation</div>
+                    <div class="download-wage-link">
+                        <a href="/pdfs/FED380-IWC15.pdf" target="_blank">
+                            DOWNLOAD
+                        </a>
+                    </div>
+                </div>
+
+                <div class="wage-order-instance">
+                    <div class="wage-order-name">Wage Order #16: Certain On-Site Occupations in the Construction, Drilling, Logging, Mining Industries</div>
+                    <div class="download-wage-link">
+                        <a href="/pdfs/FED385-IWC16.pdf" target="_blank">
+                            DOWNLOAD
+                        </a>
+                    </div>
+                </div>
+
+                <div class="wage-order-instance">
+                    <div class="wage-order-name">Wage Order #17: Miscellaneous Employees</div>
+                    <div class="download-wage-link">
+                        <a href="/pdfs/FED390-IWC17.pdf" target="_blank">
+                            DOWNLOAD
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+

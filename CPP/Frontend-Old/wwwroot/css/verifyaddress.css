@@ -1,0 +1,30 @@
+.shipment-queue-notes {
+    color: #575757;
+    margin: 50px auto;
+    margin-bottom: 40px;
+    text-align: center;
+    width: 95%;
+}
+
+.shipment-queue-notes .first {
+    margin-bottom: 20px;
+}
+
+@media only screen and (min-width: 636px) {
+
+    .shipment-queue-notes {
+        width: 75%;
+    }
+
+}
+
+@media only screen and (min-width: 810px) {
+
+    .shipment-queue-notes {
+        font-size: 13px;
+        margin-bottom: 0;
+        margin-top: 80px;
+        width: 60%;
+    }
+
+}

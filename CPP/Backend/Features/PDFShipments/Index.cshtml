@@ -1,0 +1,34 @@
+﻿@{
+    ViewData["Entity"] = "PDF Updates";
+    ViewData["Descriptor"] = "Create, view and manage pdf updates";
+}
+
+@section styles{
+    <style>
+        .grid-placeholder {
+            height: calc(100% - 125px);
+        }
+
+    .ag-header-cell[col-id="emailTemplate"] .ag-header-cell-label,
+    .ag-header-cell[col-id="emailSent"] .ag-header-cell-label { justify-content: center; }
+    </style>
+}
+
+<partial name="PageHeader" />
+
+<div class="search-placeholder"></div>
+
+<div class="grid-placeholder">
+    <div class="grid ag-theme-balham"></div>
+</div>
+
+@section scripts {
+    <script src="~/js/features/pdfShipments.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new PDFShipmentsSearch(@Html.Raw(Model));
+            });
+    </script>
+}

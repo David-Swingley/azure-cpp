@@ -1,0 +1,45 @@
+﻿module.exports = function (grunt) {
+    grunt.initConfig({
+        clean: ["temp/"],
+        //concat: {
+        //    all: {
+        //        src: ['wwwroot/js/modals/events.js', 'wwwroot/js/modals/modal.js', 'wwwroot/js/modals/timeout.js'],
+        //        dest: 'wwwroot/js/modals/modals.js'
+        //    }
+        //},
+        //jshint: {
+        //    files: ['wwwroot/js/modals/modals.js'],
+        //    options: {
+        //        '-W069': false,
+        //        'esversion': 6
+        //    }
+        //},
+        uglify: {
+            options: {
+                output: {
+                    comments: false
+                }
+            },
+            aggrid: {
+                src: ['wwwroot/lib/ag-grid/ag-grid-enterprise.noStyle.js'],
+                dest: 'wwwroot/lib/ag-grid/ag-grid-enterprise.noStyle.min2.js'
+            },
+            //modals: {
+            //    src: ['wwwroot/js/modals/modals.js'],
+            //    dest: 'wwwroot/js/modals/modals.min.js'
+            //}
+        },
+        watch: {
+            files: ["wwwroot/js/*.js"],
+            tasks: ["all"]
+        }
+    });
+
+    grunt.loadNpmTasks("grunt-contrib-clean");
+    grunt.loadNpmTasks('grunt-contrib-jshint');
+    grunt.loadNpmTasks('grunt-contrib-concat');
+    grunt.loadNpmTasks('grunt-contrib-uglify-es');
+
+    grunt.registerTask("all", ['clean', 'uglify']);
+};
+

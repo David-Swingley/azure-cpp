@@ -1,0 +1,78 @@
+<div id="company-header" class="company-header center-block open-sans company-header-my-account">
+
+</div>
+
+<div id="nav-bar-view-list" class="nav-bar open-sans" style="display: none;">
+
+</div>
+
+<div class="support-container">
+    <div class="contact-info open-sans">
+        <span class="open-sans">Contact Us</span>
+        <div class="mailing-info">
+            Mailing Address:<br>
+            &copy; OutSolve Labor Law Center<br>
+            1651 E St Andrew Pl<br>
+            Santa Ana, CA 92705<br>
+            PH: 800-745-9970<br>
+            FAX: 714-276-6445<br>
+        </div>
+
+        <div>
+            Should you encounter any issues with our 
+            Exclusive Compliance Protection Plan™ website 
+            or have any comments, please feel free to 
+            email us at corporate@laborlawcenter.com, 
+            contact us via phone at 800-745-9970, or 
+            chat live with a representative.
+        </div>
+    </div>
+
+    <div class="contact-info-form-container">
+        <form class="open-sans">
+            <div id="contact-inputs-blank">Please Fill in All Fields</div>
+            <div>
+                <label for="your-name-contact">Your Name:</label>
+                <input id="your-name-contact" type="text">
+            </div>
+            <div>
+                <label for="your-number-contact">Phone Number:</label>
+                <input id="your-number-contact" type="text">
+            </div>
+            <div>
+                <label for="your-email-contact">Email Address:</label>
+                <input id="your-email-contact" type="email">
+            </div>
+            <div>
+                <label for="subject-contact">Subject:</label>
+                <input id="subject-contact" type="email">
+            </div>
+            <div>
+                <label for="message-contact">Message:</label>
+                <textarea id="message-contact"></textarea>
+            </div>
+        </form>
+    </div>
+
+    <button id="contact-submit-button">Submit</button>
+</div>
+
+<div class="copyright open-sans modified-copyright">
+    <div class="copyright-message">&copy; OutSolve Labor Law Center @DateTime.UtcNow.Year. All Rights Reserved.</div>
+    <div class="phone-assistance">For assistance, please call us at 1-800-745-9970</div>
+</div>
+
+
+
+@section scripts {
+
+    <script src="~/js/features/checkifloggedin.js" asp-append-version="true"></script>
+    <script src="~/js/features/support.js" asp-append-version="true"></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                const support = new Support(@Html.Raw(Json.Serialize(Model)));
+            });
+    </script>
+}

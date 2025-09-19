@@ -1,0 +1,35 @@
+@{
+    ViewData["Entity"] = "Billing Terms";
+    ViewData["Descriptor"] = "Create, view and manage Billing Terms";
+}
+
+@section styles{
+    <style>
+        .grid-placeholder {
+            height: calc(100% - 130px);
+        }
+    </style>
+}
+
+
+<partial name="PageHeader" />
+
+<div style="display:flex">
+    <div class="search-placeholder" style="margin-right: 3em;"></div>
+
+</div>
+<div class="grid-placeholder">
+    <div class="grid ag-theme-balham"></div>
+</div>
+
+
+@section scripts {
+    <script src="~/js/features/billingTerms.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new BillingTermsSearch(@Html.Raw(Model));
+            });
+    </script>
+}

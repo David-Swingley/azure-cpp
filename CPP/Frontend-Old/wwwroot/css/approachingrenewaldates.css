@@ -1,0 +1,30 @@
+.table-checkbox {
+  border-radius: 0;
+  height: 13px;
+  width: 13px;
+}
+
+.grid-button-container .renew-locations-button {
+  align-items: center;
+  background-color: #06b5dd;
+  border-radius: 5px;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  font-size: 13px;
+  height: 36px;
+  justify-content: center;
+  margin-left: 12px;
+  text-align: center;
+  width: 170px;
+}
+
+@media only screen and (min-width: 500px) {
+  .renewal-dates-container .renewal-dates-header {
+    margin-bottom: 20px;
+  }
+
+  .renewal-dates-container {
+    margin-top: 40px;
+  }
+}

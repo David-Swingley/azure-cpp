@@ -1,0 +1,173 @@
+﻿@model CPP.Data.Business.Shipments.Shipment
+
+@{
+    ViewData["Entity"] = "Shipment";
+    ViewData["ID"] = Model.Name;
+
+    var itemGroups = await Cache.LoadAsync(CacheKeys.ItemGroups);
+    var items = await Cache.LoadAsync(CacheKeys.Items);
+}
+
+@section styles{
+    <style>
+        .multi-wrapper .column {
+            height: 300px;
+        }
+
+
+        .itemSelect,
+        .itemGroupsSelect {
+            margin-bottom: 0;
+        }
+
+        .itemGroupsSelect .multi-wrapper .column{
+            height: 150px;
+        }
+    </style>
+}
+
+
+
+<partial name="PageHeader" />
+
+<div class="panel">
+    <div class="form-panel">
+        <form>
+            <pix-id asp-for="ShipmentId" class="master" />
+            <div class="row">
+                <div class="col x2">
+                    <div class="form-element">
+                        <label>Name: <abbr title="required">*</abbr></label>
+                        <pix-input asp-for="Name" />
+                    </div>
+                </div>
+                <div class="col x2"></div>
+            </div>
+            <div class="row">
+                <div class="col x2">
+                    <div class="form-element">
+                        <label>Description:</label>
+                        <pix-input asp-for="Description" />
+                    </div>
+                </div>
+                <div class="col x2"></div>
+            </div>
+            <div class="row spacer"></div>
+            <div class="row">
+                <div class="col">
+                    <div class="form-element">
+                        <label>Show Shipment on Customer Homepage: <abbr title="required">*</abbr></label>
+                        <pix-toggle asp-for="ShowOnHomepage" />
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="form-element">
+                        <label>Compliance Code</label>
+                        <pix-input asp-for="ComplianceCode" />
+                    </div>
+                </div>
+                <div class="col x2"></div>
+            </div>
+            <div class="row">
+                <div class="col x2">
+                    <div class="form-element">
+                        <label>Affected Poster(s):</label>
+                        <pix-input asp-for="QtrReason" />
+                    </div>
+                </div>
+                <div class="col x2"></div>
+            </div>
+            <div class="row">
+                <div class="col x3">
+                    <div class="form-element">
+                        <label>Description of Updates</label>
+                        <pix-input asp-for="QtrDescription" />
+                    </div>
+                </div>
+                <div class="col"></div>
+            </div>
+            <div class="row">
+                <div class="col">
+                    <div class="form-element">
+                        <label>Affected Areas</label>
+                        <pix-input asp-for="QtrState" />
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="form-element">
+                        <label>Shipment Month</label>
+                        <pix-select asp-for="QtrMonth" allow-search="true">
+                            <option value="">Please select a month</option>
+                            <option value="January">January</option>
+                            <option value="February">February</option>
+                            <option value="March">March</option>
+                            <option value="April">April</option>
+                            <option value="May">May</option>
+                            <option value="June">June</option>
+                            <option value="July">July</option>
+                            <option value="August">August</option>
+                            <option value="September">September</option>
+                            <option value="October">October</option>
+                            <option value="November">November</option>
+                            <option value="December">December</option>
+                        </pix-select>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="form-element">
+                        <label>Shipment Year</label>
+                        <pix-select asp-for="QtrYear" allow-search="true">
+                            <option value="">Please select a year</option>
+                            <option value="2022">2022</option>
+                            <option value="2023">2023</option>
+                            <option value="2024">2024</option>
+                            <option value="2025">2025</option>
+                        </pix-select>
+                    </div>
+                </div>
+                <div class="col"></div>
+            </div>
+            <div class="row spacer"></div>
+            <div class="row">
+                <div class="col x2">
+                    <div class="form-element itemGroupsSelect">
+                        <pix-input asp-for="ItemGroupIDs" style="display: none;"/>
+                        <label>Item Groups:</label>
+                        <select required multiple="multiple" name="itemGroupsSelect" id="itemGroupsSelect">
+                            @foreach (var item in itemGroups) {
+                                <option value="@item.Value">@item.Text</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+                <div class="col x2"></div>
+            </div>
+            <div class="row spacer"></div>
+            <div class="row">
+                <div class="col x2">
+                    <div class="form-element itemSelect">
+                        <pix-input asp-for="ItemIDs" style="display: none;" />
+                        <label>Items:</label>
+                        <select required multiple="multiple" name="itemsSelect" id="itemsSelect">
+                            @foreach (var item in items) {
+                                <option value="@item.Value">@item.Text</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+                <div class="col x2"></div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/js/features/shipments.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new ShipmentEdit(@Html.Raw(Json.Serialize(Model)));
+            });
+    </script>
+}

@@ -1,0 +1,27 @@
+﻿@model CPP.Frontend.Options.CompletePostersOptions
+
+
+@section styles{
+    <style>
+    </style>
+}
+
+<div class="page-title" id="top">Complete Poster Downloads</div>
+
+@await Html.PartialAsync("~/Features/Shared/_Posters.cshtml", Model)
+
+
+@section scripts {
+
+    <script type="text/javascript">
+        var quickSelect = document.querySelector("#quickLinkSelect");
+
+        quickSelect.addEventListener("change", function (evt) {
+            var state = document.querySelector(".name." + quickSelect.value);
+
+            state.scrollIntoView({ behavior: 'smooth' });
+            quickSelect.value = "";
+        });
+    </script>
+}
+

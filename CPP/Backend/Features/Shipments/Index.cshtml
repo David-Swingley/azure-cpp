@@ -1,0 +1,38 @@
+﻿@{
+    ViewData["Entity"] = "Shipments";
+    ViewData["Descriptor"] = "Create, view and manage shipments";
+}
+
+@section styles{
+    <style>
+        .grid-placeholder {
+            height: calc(100% - 125px);
+        }
+
+    .ag-header-cell[col-id="showOnHomepage"] .ag-header-cell-label,
+    .ag-header-cell[col-id="emailTemplate"] .ag-header-cell-label,
+    .ag-header-cell[col-id="emailSent"] .ag-header-cell-label,
+    .ag-header-cell[col-id="queue"] .ag-header-cell-label,
+    .ag-header-cell[col-id="itemCount"] .ag-header-cell-label,
+    .ag-header-cell[col-id="itemGroupCount"] .ag-header-cell-label { justify-content: center; }
+    </style>
+}
+
+<partial name="PageHeader" />
+
+<div class="search-placeholder"></div>
+
+<div class="grid-placeholder">
+    <div class="grid ag-theme-balham"></div>
+</div>
+
+@section scripts {
+    <script src="~/js/features/shipments.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new ShipmentsSearch(@Html.Raw(Model));
+            });
+    </script>
+}

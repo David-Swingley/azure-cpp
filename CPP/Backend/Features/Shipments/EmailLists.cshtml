@@ -1,0 +1,90 @@
+﻿@model CPP.Data.Business.Shipments.PrintCount
+
+@{
+    ViewData["Entity"] = "Email Lists";
+    ViewData["Descriptor"] = "View emails by customer, item or shipment";
+
+    var customers = await Cache.LoadAsync(CacheKeys.CustomersCpp);
+    var items = await Cache.LoadAsync(CacheKeys.Items);
+    var shipments = await Cache.LoadAsync(CacheKeys.CustomersCpp);
+    var itemGroups = await Cache.LoadAsync(CacheKeys.ItemGroups);
+}
+
+@section styles{
+    <style>
+        .grid-placeholder {
+            height: calc(100% - 285px);
+        }
+    </style>
+}
+
+<partial name="PageHeader" />
+
+<div class="form-panel" style="padding: 0; border: none;">
+
+    <div class="row">
+        <div class="col">
+            <div class="form-element">
+                <label>Customer: <abbr title="required">*</abbr></label>
+                <pix-select asp-for="CustomerId" allow-search="true" asp-items="@customers.Select(x => new SelectListItem{Text = x.Text, Value = x.Value})">
+                    <option data-placeholder="true" value="">Please select a customer</option>
+                    <option value="0">All Active Customers</option>
+                </pix-select>
+            </div>
+        </div>
+        <div class="col"></div>
+        <div class="col">
+            <div class="form-element">
+                <label>Item: <abbr title="required">*</abbr></label>
+                <pix-select asp-for="ItemId" allow-search="true" asp-items="@items.Select(x => new SelectListItem{Text = x.Text, Value = x.Value})">
+                    <option data-placeholder="true" value="">Please select an item</option>
+                </pix-select>
+            </div>
+        </div>
+        <div class="col"></div>
+    </div>
+    <div class="row">
+        <div class="col x2">
+            <div class="form-element">
+                <label>Shipment: <abbr title="required">*</abbr></label>
+                <pix-select asp-for="ShipmentId" allow-search="true" asp-items="@shipments.Select(x => new SelectListItem{Text = x.Text, Value = x.Value})">
+                    <option data-placeholder="true" value="">Please select a shipment</option>
+                </pix-select>
+            </div>
+        </div>
+        <div class="col">
+            <div class="form-element">
+                <label>Item Group: <abbr title="required">*</abbr></label>
+                <pix-select asp-for="ItemGroupId" allow-search="true" asp-items="@itemGroups.Select(x => new SelectListItem{Text = x.Text, Value = x.Value})">
+                    <option data-placeholder="true" value="">Please select an item group</option>
+                </pix-select>
+            </div>
+        </div>
+        <div class="col"></div>
+    </div>
+</div>
+
+<div class="form-button-bar" style="margin-top: 10px;">
+    <div class="col1"><button class="form-button green" id="export-button" disabled>Export</button></div>
+    <div class="col2">
+    </div>
+    <div class="col3">
+        <button class="form-button orange" id="email-list-button" disabled style="margin-right: 0;">Email List</button>
+
+    </div>
+</div>
+
+<div class="grid-placeholder" style="display: none;">
+    <div class="grid ag-theme-balham"></div>
+</div>
+
+@section scripts {
+    <script src="~/js/features/shipments.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new EmailLists(@Html.Raw(Json.Serialize(Model)));
+            });
+    </script>
+}

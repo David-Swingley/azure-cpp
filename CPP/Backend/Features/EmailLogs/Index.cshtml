@@ -1,0 +1,60 @@
+﻿@using CPP.Data
+@using CPP.Data.Business.Logs
+
+@model EmailLogSearchRequest
+
+@{
+    ViewData["Entity"] = "Email Logs";
+    ViewData["Descriptor"] = "View email logs";
+}
+
+@section styles
+{
+    <style>
+        .grid-placeholder {
+            height: calc(100% - 90px);
+            min-height: 500px;
+        }
+
+        .ag-header-cell[col-id="type"] .ag-header-cell-label,
+        .ag-header-cell[col-id="status"] .ag-header-cell-label {
+            justify-content: center;
+        }
+    </style>
+}
+
+<partial name="PageHeader" />
+
+<div style="display:flex">
+    <div class="search-placeholder"></div>
+</div>
+
+<div style="display:flex">
+    <div class="form-element" style="width: 300px; margin-right: 3em;">
+        <label>Email Type:</label>
+        <pix-select asp-for="EmailType" allow-search="true" asp-items="@Enum.GetValues<EmailType>().Select(x => new SelectListItem{Text = x.ToString(), Value =  x.ToInt().ToString()})">
+            <option data-placeholder="true" value="">Please select a type</option>
+        </pix-select>
+    </div>
+    <div class="form-element" style="width: 300px">
+        <label>Recipient:</label>
+        <input type="text" id="recipient" placeholder="Enter a recipient address..."/>
+    </div>
+
+</div>
+
+<div class="grid-placeholder">
+    <div class="grid ag-theme-balham"></div>
+</div>
+
+@section scripts
+{
+    <script src="~/js/features/emailLogs.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new EmailLogSearch(@Html.Raw(Json.Serialize(Model)));
+            });
+    </script>
+}

@@ -1,0 +1,34 @@
+<div id="company-header" class="company-header center-block open-sans company-header-my-account">
+    
+</div>
+
+<div id="nav-bar-view-list" class="nav-bar open-sans">
+
+</div>
+
+<div class="grid-plus-options-container">
+    <div id="grid-headings" class="grid-headings"></div>
+
+    <div class="address-grid-container grid-container">
+        <div id="purchase-replacement-grid" class="tables ag-theme-balham"></div>
+    </div>
+
+    <div class="copyright open-sans modified-copyright">
+        <div class="copyright-message">&copy; OutSolve Labor Law Center @DateTime.UtcNow.Year. All Rights Reserved.</div>
+        <div class="phone-assistance">For assistance, please call us at 1-800-745-9970</div>
+    </div>
+</div>
+
+@section scripts {
+
+    <script src="~/js/features/gridheadings.js" asp-append-version="true"></script>
+    <script src="~/js/features/table.js" asp-append-version="true"></script>
+    <script src="~/js/features/addresstable.js" asp-append-version="true"></script>
+    <script src="~/js/features/purchasereplacement.js" asp-append-version="true"></script>
+    <script>
+        app.queue.push(
+            function () {
+                const purchaseReplacement = new PurchaseReplacement(@Html.Raw(Json.Serialize(Model)));
+            });
+    </script>
+}

@@ -1,0 +1,73 @@
+﻿@model CPP.Data.Business.Items.AutoItem
+
+@{
+    ViewData["Entity"] = "Auto Item";
+    ViewData["ID"] = Model.Name;
+}
+
+<partial name="PageHeader" />
+
+<div class="panel">
+    <div class="form-panel">
+        <div class="row">
+            <div class="col x2">
+                <div class="form-element">
+                    <label>Name:</label>
+                    <div class="pix-display">@Model.Name</div>
+                </div>
+            </div>
+            <div class="col x2"></div>
+        </div>
+        <div class="row">
+            <div class="col x2">
+                <div class="form-element">
+                    <label>Description:</label>
+                    <div class="pix-display">@Model.Description</div>
+                </div>
+            </div>
+            <div class="col x2"></div>
+        </div>
+        <div class="row">
+            <div class="col x2">
+                <div class="form-element">
+                    <label>Customer:</label>
+                    <div class="pix-display">@Model.CustomerName</div>
+                </div>
+            </div>
+            <div class="col x2"></div>
+        </div>
+        <div class="row">
+            <div class="col x2">
+                <div class="form-element">
+                    <label>Zip Codes:</label>
+                    <div class="pix-display">@Model.ZipCodeString</div>
+                </div>
+            </div>
+            <div class="col x2"></div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <div class="form-element">
+                    <label>Items:</label>
+                    <div class="pix-display">
+                        @foreach (var item in Model.Items) {
+                            <div>@item.Item.Name</div>
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="col x3"></div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/js/features/autoItems.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new AutoItemDetail(@Html.Raw(Json.Serialize(Model)));
+            });
+    </script>
+}

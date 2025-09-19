@@ -1,0 +1,79 @@
+﻿@using CPP.Data.Business.ShippedOrders;
+
+@model ShippedOrderSearchItem
+
+@{
+    ViewData["Entity"] = "Import Tracking";
+    ViewData["Descriptor"] = "Import tracking data for shipped orders";
+
+    var customers = await Cache.LoadAsync(CacheKeys.CustomersCpp);
+}
+
+@section styles {
+    <style>
+        .grid-placeholder {
+            height: calc(100% - 250px);
+            min-height: 500px;
+        }
+    </style>
+}
+
+<partial name="PageHeader" />
+
+<div style="display:flex">
+    <div class="search-placeholder" style="margin-right: 3em;"></div>
+
+    <div class="radio-toggle">
+        <input type="radio" name="activeToggle" id="activeS" value="2" checked="checked" />
+        <label for="activeS">Shipped</label>
+    </div>
+</div>
+
+<div style="display:flex;">
+    <div class="form-element" style="width: 280px;margin-right: 3em;">
+        <label>Customer: <abbr title="required"></abbr></label>
+        <pix-select asp-for="CustomerId" allow-search="true" asp-items="@customers.Select(x => new SelectListItem { Text = x.Text, Value = x.Value })">
+            <option data-placeholder="true" value="">Please select a customer</option>
+        </pix-select>
+    </div>
+    <div class="form-element" style="width: 200px;margin-right: 3em;">
+        <label>Location:</label>
+        <input type="text" id="location" placeholder="Enter a location ID or name..." />
+    </div>
+    <div class="form-element">
+        <label>Start Date:</label>
+        <input type="text" id="startDate" style="width: 100px;" />
+    </div>
+    <div class="form-element">
+        <label>End Date:</label>
+        <input type="text" id="endDate" style="width: 100px;" />
+    </div>
+</div>
+
+<div style="display:flex;">
+
+</div>
+
+<div class="form-button-bar" style="justify-content: space-between;">
+    <div style="width: 33%; display: flex; justify-content: start;">
+        <button class="form-button green" id="import-button" disabled style="width: 200px;">* DOES NOT WORK *</button>
+    </div>
+</div>
+
+<div class="grid-placeholder">
+    <div class="grid ag-theme-balham"></div>
+</div>
+
+@section scripts {
+    <script src="~/js/features/shippedOrders.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new ShippedOrderTracking(
+                    @Html.Raw(Json.Serialize(Model))
+                );
+            }
+        );
+    </script>
+}

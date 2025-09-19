@@ -1,0 +1,13 @@
+.renewal-confirmation-container {
+  margin: 50px auto 0 auto;
+  width: 90%;
+}
+
+@media only screen and (min-width: 810px) {
+  .renewal-confirmation-container {
+    font-size: 15px;
+    margin-top: 70px;
+    text-align: center;
+    width: 40%;
+  }
+}

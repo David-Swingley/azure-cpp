@@ -1,0 +1,17 @@
+.address-grid-container > div {
+  height: 100%;
+  width: 1700px;
+}
+
+.ag-theme-balham .ag-header-cell::after,
+.ag-theme-balham .ag-header-group-cell::after {
+  border: none;
+}
+
+.ag-header-cell-label .ag-header-cell-text {
+  color: black;
+}
+
+.ag-theme-balham .ag-header {
+  font-weight: 400;
+}

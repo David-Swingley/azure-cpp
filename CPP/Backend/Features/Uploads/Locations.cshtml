@@ -1,0 +1,110 @@
+﻿@model CPP.Data.Business.Locations.Location
+
+@{
+    ViewData["Entity"] = "Upload Locations";
+    ViewData["Descriptor"] = "Upload and create locations from a csv file";
+
+    var customers = await Cache.LoadAsync(CacheKeys.CustomersCpp);
+}
+
+@section styles {
+    <style>
+        .grid-placeholder {
+            height: calc(100% - 310px);
+        }
+
+        .message.error {
+            color: #f00;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .good-record {
+            background-color: #c9eabb !important;
+        }
+
+        .bad-record {
+            background-color: #ffc5c5 !important;
+        }
+    </style>
+}
+
+
+<partial name="PageHeader" />
+
+<div class="panel">
+    <div class="form-panel">
+        <form>
+            <pix-id asp-for="LocationId" class="master" />
+            <div class="row">
+                <div class="col">
+                    <div class="form-element">
+                        <label>Customer: <abbr title="required">*</abbr></label>
+                        <pix-select asp-for="CustomerId" allow-search="true" asp-items="@customers.Select(x => new SelectListItem{Text = x.Text, Value = x.Value})">
+                            <option data-placeholder="true" value="">Please select a customer</option>
+                        </pix-select>
+                    </div>
+                </div>
+                <div class="col x3"></div>
+            </div>
+            <div class="row">
+                <div class="col x2">
+                    <div class="form-element">
+                        <label>CSV File: <abbr title="required">*</abbr></label>
+                        <input type="file" id="file" />
+                        @*<div class="upload-placeholder" style="margin-right: 3em;"></div>*@
+                    </div>
+                </div>
+                <div class="col x2"></div>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<div class="form-button-bar" style="justify-content: space-between; margin-top: 10px;">
+    <div style="width: 33%; display: flex; justify-content: start;">
+        <button class="form-button" id="validate-button" disabled>Validate File</button>
+    </div>
+    <div style="width: 33%; display: flex; justify-content: center;">
+        <button class="form-button purple" id="export-button" disabled>Get Billing Counts</button>
+    </div>
+    <div style="width: 33%; display: flex; justify-content: flex-end;">
+        <button class="form-button orange" id="upload-locations-button" disabled>Upload Locations</button>
+    </div>
+    <div style="display: flex; justify-content: flex-end;">
+        <button class="form-button orange" id="upload-pricing-button" disabled>Upload Pricing</button>
+    </div>
+</div>
+
+<div class="panel" id="resultsPanel" style="display: none;flex-direction:column;">
+    <div class="form-panel">
+        <form>
+            <div class="row">
+                <div class="col x4">
+                    <div id="statusMessage"></div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="grid-placeholder" style="display: none;">
+    <div class="grid ag-theme-balham"></div>
+</div>
+
+
+<form method="post" target="_blank" name="exportform" style="display: none;">
+    <input type="hidden" name="records" id="records" />
+</form>
+
+@section scripts {
+    <script src="~/js/features/uploads.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new LocationUpload(@Html.Raw(Json.Serialize(Model)));
+            });
+    </script>
+}

@@ -1,0 +1,164 @@
+﻿@model CPP.Data.Business.Locations.BulkEditItem
+
+@{
+    ViewData["Entity"] = "Bulk Location Edits";
+    ViewData["Descriptor"] = "Make changes to one or more locations at a time";
+
+    var customers = await Cache.LoadAsync(CacheKeys.CustomersCpp);
+    var states = await Cache.LoadAsync(CacheKeys.StatesAndProvinces);
+    var items = await Cache.LoadAsync(CacheKeys.Items);
+    var shippingMethods = await Cache.LoadAsync(CacheKeys.ShippingMethods);
+}
+
+@section styles{
+    <style>
+        .grid-placeholder {
+            height: calc(100% - 350px);
+            min-height: 300px;
+        }
+
+        .form-button {
+            width: 145px;
+            font-size: 13px;
+        }
+
+    </style>
+}
+
+
+<partial name="PageHeader" />
+
+<div style="display:flex">
+    <div class="search-placeholder" style="margin-right: 3em;"></div>
+
+    <div class="radio-toggle">
+        <input type="radio" name="statusToggle" id="activeActive" value="2" checked="checked" />
+        <label for="activeActive">Active</label>
+        <input type="radio" name="statusToggle" id="activeInactive" value="0" />
+        <label for="activeInactive">Inactive</label>
+        <input type="radio" name="statusToggle" id="activeDidNotRenew" value="3" />
+        <label for="activeDidNotRenew">Did Not Renew</label>
+        <input type="radio" name="statusToggle" id="activeNew" value="1" />
+        <label for="activeNew">New</label>
+        <input type="radio" name="statusToggle" id="activeAll" value="10" />
+        <label for="activeAll">All</label>
+    </div>
+</div>
+
+<div style="display:flex">
+
+    <div class="form-element" style="width: 500px;margin-right: 3em;">
+        <label>Customer: <abbr title="required"></abbr></label>
+        <pix-select asp-for="CustomerId" allow-search="true" asp-items="@customers.Select(x => new SelectListItem{Text = x.Text, Value = x.Value})">
+            <option data-placeholder="true" value="">Please select a customer</option>
+        </pix-select>
+    </div>
+
+    <div class="form-element" style="width: 110px;margin-right: 0;">
+        <label>Expires Between:</label>
+        <input type="text" placeholder="Start Date" id="expireDateStart" style="width: 100px;" /> 
+    </div>
+
+    <div class="form-element" style="width: 120px;margin-right: 3em;">
+        <label>&nbsp;</label>
+        <input type="text" placeholder="End Date" id="expireDateEnd" style="width: 100px;" />
+    </div>
+
+    <div class="form-element" style="width: 120px;margin-right: 0;">
+        <label>Bad Address: </label>
+        <pix-toggle asp-for="IsBadAddress" />
+    </div>
+
+    <div class="form-element">
+        <label>Renewal Requested: </label>
+        <pix-toggle asp-for="IsRenewalRequested" />
+    </div>
+
+    <div class="form-element">
+        <label>On Hold: </label>
+        <pix-toggle asp-for="IsOnHold" />
+    </div>
+</div>
+
+
+<div style="display:flex">
+    <div class="form-element">
+        <label>City:</label>
+        <input type="text" placeholder="City" id="city" style="width: 230px;" />
+    </div>
+
+    <div class="form-element" style="width: 170px;">
+        <label>State:</label>
+        <pix-select allow-search="true" asp-for="State" asp-items="@states.Select(x => new SelectListItem{Text = x.Text, Value = x.Value})">
+            <option data-placeholder="true" value="">Please select a state</option>
+        </pix-select>
+    </div>
+
+    <div class="form-element">
+        <label>Postal Code:</label>
+        <input type="text" placeholder="Postal Code" id="zip" style="width: 100px;" />
+    </div>
+
+    <div class="form-element" style="width: 210px;">
+        <label>Item: <abbr title="required">*</abbr></label>
+        <pix-select asp-for="ItemId" allow-search="true" asp-items="@items.Select(x => new SelectListItem{Text = x.Text, Value = x.Value})">
+            <option data-placeholder="true" value="">Please select an item</option>
+        </pix-select>
+    </div>
+    
+    <div class="form-element">
+        <label>Custom Code:</label>
+        <input type="text" placeholder="Custom Code" id="customCode" style="width: 100px;" />
+    </div>
+</div>
+
+<div class="form-button-bar" style="justify-content: space-between;">
+    <div class="col1" style="width: 66%;">
+        <button class="form-button red" id="inactivate-button" disabled>Inactivate</button>
+        <button class="form-button yellow" id="did-not-renew-button" disabled style="display:none;">Did Not Renew</button>
+        <button class="form-button purple" id="set-shipping-carrier-button" disabled>Set Ship Method</button>
+        <button class="form-button orange" id="renew-button" disabled>Renew</button>
+        <button class="form-button aqua" id="replace-button" disabled>Quick Replace</button>
+        <button class="form-button brown" id="set-ship-date-button" disabled>Set Ship Date</button>
+        <button class="form-button yellow" id="remove-on-hold-button" disabled>Remove On Hold</button>
+    </div>
+    <div class="col2" style="width: 0;">
+    </div>
+    <div class="col3">
+        <button class="form-button" id="export-button" disabled>Export</button>
+        <button class="form-button green" id="summary-button" disabled style="margin-right: 0;">Account Summary</button>
+    </div>
+</div>
+
+<div class="tab-button-bar">
+    <div class="col1">
+        <div class="form-element" style="margin-bottom: 0; margin-right: 0;">
+            <input type="text" id="quick-filter-input" placeholder="Quick Filter..." style="padding: 3px 5px; width: 300px;" />
+        </div>
+    </div>
+    <div class="col2"></div>
+    <div class="col3"></div>
+</div>
+
+
+<div class="grid-placeholder">
+    <div class="grid ag-theme-balham"></div>
+</div>
+
+<form method="post" target="_blank" name="exportform" style="display: none;">
+    <input type="hidden" name="locationIds" id="locationIds" />
+</form>
+
+@section scripts {
+    <script src="~/js/features/locations.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new BulkEdit(
+                    @Html.Raw(Json.Serialize(Model)),
+                    @Html.Raw(Json.Serialize(shippingMethods))
+                );
+            });
+    </script>
+}

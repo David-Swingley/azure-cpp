@@ -1,0 +1,40 @@
+<div id="company-header" class="company-header center-block open-sans company-header-my-account">
+    
+</div>
+
+<div id="nav-bar-view-list" class="nav-bar open-sans">
+
+</div>
+
+<div class="static-page-container open-sans">
+
+    <div class="static-page-container is-poster-current-container open-sans" id="top">
+        <div id="is-poster-current-header" class="static-page-header">Complete Poster Downloads?</div>
+
+
+        <div id="is-poster-current" class="is-poster-current-container">
+
+        </div>
+
+    </div>
+
+    <div class="copyright open-sans">
+        <div class="copyright-message">&copy; OutSolve Labor Law Center @DateTime.UtcNow.Year. All Rights Reserved.</div>
+        <div class="phone-assistance">For assistance, please call us at 1-800-745-9970</div>
+    </div>
+
+</div>
+	    
+@section scripts {
+
+    <script src="~/js/features/stateselector.js" asp-append-version="true"></script>
+    <script src="~/js/features/posterdownloads.js" asp-append-version="true"></script>
+    <script src="~/js/features/completeposterdownloads.js" asp-append-version="true"></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                const ispostercurrent = new CompletePosterDownloads(@Html.Raw(Json.Serialize(Model)));
+            });
+    </script>
+}

@@ -1,0 +1,762 @@
+﻿@using CPP.Data.Business.Customers
+
+@model Customer
+
+@{
+    ViewData["Entity"] = "Customer";
+    ViewData["ID"] = Model.Name;
+    ViewData["Descriptor"] = "View customer details";
+
+    var states = await Cache.LoadAsync(CacheKeys.States);
+    var provinces = await Cache.LoadAsync(CacheKeys.Provinces);
+    var shippingMethods = await Cache.LoadAsync(CacheKeys.ShippingMethods);
+    var billingTerms = await Cache.LoadAsync(CacheKeys.BillingTerms);
+    var installmentFrequencies = await Cache.LoadAsync(CacheKeys.InstallmentFrequencies);
+    var invoiceFrequency = await Cache.LoadAsync(CacheKeys.InvoiceFrequency);
+}
+
+@section styles {
+    <style>
+        .panel.tables {
+            height: calc(100% - 240px);
+            min-height: 400px;
+        }
+
+        .on-hold-record {
+            background-color: #ffee65 !important;
+        }
+
+        .js-prorated-prices > .row {
+            margin-bottom: 2em;
+        }
+    </style>
+}
+
+<partial name="PageHeader" />
+
+<div class="panel">
+    <div class="display-panel">
+        <div class="row">
+            <div class="col x2" style="display: flex; flex-direction: row;">
+                <div class="form-element" style="width: 120px;">
+                    <label>Customer Id:</label>
+                    <div class="pix-display">@Model.CustomerId</div>
+                </div> 
+                <div class="form-element" style="width: 100%;">
+                    <label>Name:</label>
+                    <div class="pix-display">@Model.Name</div>
+                </div>
+                <div class="form-element" style="width: 100px;">
+                    <label>Status:</label>
+                    <div class="pix-display">
+                        @if (Model.Active) {
+                            <span>Active</span>
+                        }
+                        else {
+                            <span>Inactive</span>
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-element" style="width: 100px;">
+                    <label>Email Renewals:</label>
+                    <div class="pix-display">
+                        @if (Model.EmailRenewals) {
+                            <span>Yes</span>
+                        }
+                        else {
+                            <span>Do Not Send</span>
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-element" style="width: 100px;">
+                    <label>Email Tracking:</label>
+                    <div class="pix-display">
+                        @if (Model.EmailTracking) {
+                            <span>Yes</span>
+                        }
+                        else {
+                            <span>Do Not Send</span>
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-element">
+                    <label>Bill-to Email:</label>
+                    <div class="pix-display">@Model.BillToEmail</div>    
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col x2">
+                <div class="form-element">
+                    <label>Memo:</label>
+                    <div class="pix-display">@Model.Memo</div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-element" style="width: 100px;">
+                    <label>Email Shipments:</label>
+                    <div class="pix-display">
+                        @if (Model.EmailShipments) {
+                            <span>Yes</span>
+                        }
+                        else {
+                            <span>Do Not Send</span>
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-element" style="width: 100px;">
+                    <label>Is Pro-Rated:</label>
+                    <div class="pix-display">
+                        @if (Model.IsProRated) {
+                            <span>Yes</span>
+                        }
+                        else {
+                            <span>No</span>
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-element">
+                    <label>Bill-to Email CC: #1</label>
+                    <div class="pix-display">@Model.BillToEmailCC1</div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <div class="form-element">
+                    <label>Default Shipping Method:</label>
+                    <div class="pix-display">@(shippingMethods.FirstOrDefault(x => x.Value == Model.DefaultShippingCarrier)?.Text ?? string.Empty)</div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-element">
+                    <label>Customer Type:</label>
+                    <div class="pix-display">@Model.CustomerType?.ToCustomerTypeEnum().ToString()</div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-element" style="width: 120px;">
+                    <label>Require Approval:</label>
+                    <div class="pix-display">
+                        @if (Model.RequireReplacementApproval) {
+                            <span>Yes</span>
+                        }
+                        else {
+                            <span>No</span>
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-element" style="width: 120px;">
+                    <label>Use Auto Add-ons:</label>
+                    <div class="pix-display">
+                        @if (Model.UseAutoAddons) {
+                            <span>Yes</span>
+                        }
+                        else {
+                            <span>No</span>
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-element">
+                    <label>Bill-to Email CC: #2</label>
+                    <div class="pix-display">@Model.BillToEmailCC2</div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col x2">
+                <div class="flex">
+                    <div class="form-element" style="width:100px;">
+                        <label>Intranet Key:</label>
+                        <div class="pix-display">@Model.IntranetKey</div>
+                    </div>
+                    <div class="form-element" style="width:100px;">
+                        <label>Custom Code:</label>
+                        <div class="pix-display">@Model.CustomCode</div>
+                    </div>
+                    <div class="form-element" style="width:100px;">
+                        <label>Sales Rep:</label>
+                        <div class="pix-display">@Model.SalesRep</div>
+                    </div>
+                    <div class="form-element" style="width:150px;">
+                        <label>Subscription End Date:</label>
+                        <div class="pix-display">@Model.SubscriptionEndDate?.ToString("MM/dd/yyyy")</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-element" style="width: 120px;">
+                    <label>Default Plan Year:</label>
+                    <div class="pix-display">@Model.DefaultPlanYear</div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-element" style="width:100px;">
+                    <label>Is Distributor:</label>
+                    <div class="pix-display">
+                        @if (Model.IsDistributor) {
+                            <span>Yes</span>
+                        }
+                        else {
+                            <span>No</span>
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-element">
+                    <label>Bill-to Email CC: #3</label>
+                    <div class="pix-display">@Model.BillToEmailCC3</div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col x3">
+                <div class="flex">
+                    <div class="form-element" style="width: 200px">
+                        <label>Invoice Frequency:</label>
+                        <div class="pix-display">@(invoiceFrequency.FirstOrDefault(x => x.Value == Model.InvoiceFrequency.ToString())?.Text ?? string.Empty)</div>
+                    </div>
+                    <div class="form-element" style="width:100px;">
+                        <label>By Location:</label>
+                        <div class="pix-display">
+                            @if (Model.ConsolidatedByLocation) {
+                                <span>Yes</span>
+                            }
+                            else {
+                                <span>No</span>
+                            }
+                        </div>
+                    </div>
+                    <div class="form-element" style="width:150px;">
+                        <label>By Address Group:</label>
+                        <div class="pix-display">
+                            @if (Model.ConsolidatedByAddressGroup) {
+                                <span>Yes</span>
+                            }
+                            else {
+                                <span>No</span>
+                            }
+                        </div>
+                    </div>
+                    <div class="form-element" style="width:150px;">
+                        <label>By Purchase Order:</label>
+                        <div class="pix-display">
+                            @if (Model.ConsolidatedByPurchaseOrder) {
+                                <span>Yes</span>
+                            }
+                            else {
+                                <span>No</span>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-element" style="width:100px;">
+                    <label>Manual Upload:</label>
+                    <div class="pix-display">
+                        @if (Model.ManualUpload) {
+                            <span>Yes</span>
+                        }
+                        else {
+                            <span>No</span>
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-element">
+                    <label>Bill-to Email CC: #4</label>
+                    <div class="pix-display">@Model.BillToEmailCC4</div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col x3">
+                <div class="flex">
+                    <div class="form-element" style="width: 200px;">
+                        <label>Billing Terms:</label>
+                        <div class="pix-display">@(billingTerms.FirstOrDefault(x => x.Value == Model.BillingTermId.ToString())?.Text ?? string.Empty)</div>
+                    </div>
+                    <div class="form-element" style="width: 200px;">
+                        <label>Installment Frequency:</label>
+                        <div class="pix-display">@(installmentFrequencies.FirstOrDefault(x => x.Value == Model.InstallmentFrequency.ToString())?.Text ?? string.Empty)</div>
+                    </div>
+                    <div class="form-element" style="width: 200px;">
+                        <label>Outsolve Id:</label>
+                        <div class="pix-display">@Model.OutsolveId</div>
+                    </div>
+                    <div class="form-element" style="width: 200px;">
+                        <label>Blanket PO:</label>
+                        <div class="pix-display">@Model.BlanketPurchaseOrder</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-element" style="width:100px;">
+                    <label>System Origin:</label>
+                    <div class="pix-display">@Model.SystemOrigin.ToSystemOriginEnum().ToString()</div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-element">
+                    <label>Bill-to Email CC: #5</label>
+                    <div class="pix-display">@Model.BillToEmailCC5</div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col x5">
+                <div class="form-element">
+                    <label>Notes:</label>
+                    <textarea class="pix-display" disabled cols="1" rows="@(!string.IsNullOrWhiteSpace(Model.Notes) ? "5" : "1")">@Model.Notes</textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="panel tables">
+    <div class="tabs-container" style="width: 100%;">
+        <ul class="nav-tabs">
+            <li class="active"><a href="#tab-locations">Locations</a></li>
+            <li><a href="#tab-company-pdf">Company PDF</a></li>
+            <li><a href="#tab-shipments">Recent Shipments</a></li>
+            <li><a href="#tab-logins">Logins</a></li>
+            <li><a href="#tab-pricing">Pricing</a></li>
+            @if (Model.IsProRated)
+            {
+                <li><a href="#tab-prorated-pricing">Prorated Pricing</a></li>
+            }
+            <li><a href="#tab-address-groups">Address Groups</a></li>
+        </ul>
+        <div class="tab-content" style="height: 100%;">
+            <div id="tab-locations" class="tab-pane active" style="height: 100%;">
+                <div class="tab-button-bar">
+                    <div class="col1" style="width: 66%;">
+                        <div class="form-element" style="margin-bottom: 0; margin-right: 1em;">
+                            <input type="text" id="quick-filter-locations-input" placeholder="Quick Search Locations..." style="padding: 3px 5px; width: 300px;" />
+                        </div>
+                        <div class="radio-toggle" style="margin-bottom: 0; margin-right: 1em;">
+                            <input type="radio" name="statusToggle" id="activeActive" value="2" @if (Model.Active){@Html.Raw("checked='checked'")} />
+                            <label for="activeActive">Active</label>
+                            <input type="radio" name="statusToggle" id="activeInactive" value="0" @if (!Model.Active){@Html.Raw("checked='checked'")} />
+                            <label for="activeInactive">Inactive</label>
+                            <input type="radio" name="statusToggle" id="activeNew" value="1" />
+                            <label for="activeNew">New</label>
+                            <input type="radio" name="statusToggle" id="activeDidNotRenew" value="3" />
+                            <label for="activeDidNotRenew">Did Not Renew</label>
+                            <input type="radio" name="statusToggle" id="activeAll" value="10" />
+                            <label for="activeAll">All</label>
+                        </div>
+                        <button class="tab-button orange" id="export-locations-button" style="margin-right: 1em;">Export</button>
+                        <button class="tab-button orange" id="export-locations-emails-button" style="margin-right: 1em;">Export Location Emails</button>
+                    </div>
+                    <div class="col2" style="display:none;"></div>
+                    <div class="col3"><button class="tab-button" id="new-location-button" style="margin-right: 0;">Add New Location</button></div>
+                </div>
+                <div class="grid-placeholder locations" style="height: 100%;padding: 1em;">
+                    <div class="grid ag-theme-balham"></div>
+                </div>
+            </div>
+            <div id="tab-logins" class="tab-pane" style="height: 100%;">
+                <div class="tab-button-bar">
+                    <div class="col1">
+                        <div class="form-element" style="margin-bottom: 0; margin-right: 1em;">
+                            <input type="text" id="quick-filter-logins-input" placeholder="Quick Search Logins..." style="padding: 3px 5px; width: 300px;" />
+                        </div>
+                    </div>
+                    <div class="col2"></div>
+                    <div class="col3"><button class="tab-button" id="new-login-button" style="margin-right: 0;height: 25px;">Add New User</button></div>
+                </div>
+                <div class="grid-placeholder logins" style="height: 100%;padding: 1em;">
+                    <div class="grid ag-theme-balham"></div>
+                </div>
+            </div>
+            <div id="tab-shipments" class="tab-pane" style="height: 100%;">
+                <div class="tab-button-bar">
+                    <div class="col1" style="width: 66%;">
+                        <div class="form-element" style="margin-bottom: 0; margin-right: 1em;">
+                            <input type="text" id="quick-filter-shipments-input" placeholder="Quick Search Last 6 Months Shipments..." style="padding: 3px 5px; width: 300px;" />
+                        </div>
+                        <button class="tab-button orange" id="export-shipments-button" style="margin-right: 1em;height: 25px;">Export</button>
+                    </div>
+                    <div class="col2"></div>
+                    <div class="col3">
+                        <button class="tab-button" id="all-shipments-button" style="margin-right: 0;height: 25px;">Search All Shipments</button>
+                    </div>
+                </div>
+                <div class="grid-placeholder shipments" style="height: 100%;padding: 1em;">
+                    <div class="grid ag-theme-balham"></div>
+                </div>
+            </div>
+            <div id="tab-pricing" class="tab-pane" style="height: 100%;">
+                <div class="tab-button-bar">
+                    <div class="col1">
+@*                        <button class="tab-button orange" id="generate-quote-button" style="height: 25px;">Generate Quote</button>
+                        <button class="tab-button purple" id="generate-invoice-button" style="height: 25px;">Generate Invoice</button>
+                        <button class="tab-button green" id="export-pricing-button" style="margin-right: 1em;height: 25px;">Generate Pricing Sheet</button>
+*@                    </div>
+                    <div class="col2"></div>
+                    <div class="col3"><button class="tab-button" id="edit-pricing-button" style="margin-right: 0;height: 25px;">Edit Pricing</button></div>
+                </div>
+                <div class="pricing-container" style="height: 100%; padding: 1em;">
+                     <div class="display-panel" style="height: 100%; padding: 1em; border: 1px solid #ccc;"> 
+                         <div class="row">
+                             <div class="col" style="display: flex; flex-direction: row;">
+                                 <div class="form-element" style="width: 100px; min-width:100px;">
+                                     <label>1CPP Fed:</label>
+                                    <div class="pix-display FED1YR">0.00</div>
+                                 </div>
+                             </div>
+                             <div class="col" style="display: flex; flex-direction: row;">
+                                 <div class="form-element" style="width: 100px; min-width:100px;">
+                                     <label>1CPP 50:</label>
+                                    <div class="pix-display CPP501YR">0.00</div>
+                                 </div>
+                             </div>
+                             <div class="col" style="display: flex; flex-direction: row;">
+                                 <div class="form-element" style="width: 100px; min-width:100px;">
+                                     <label>1CPP 60:</label>
+                                     <div class="pix-display CPP601YR">0.00</div>
+                                 </div>
+                             </div>
+                             <div class="col" style="display: flex; flex-direction: row;">
+                                 <div class="form-element" style="width: 100px; min-width:100px;">
+                                     <label>1CPP 80:</label>
+                                     <div class="pix-display CPP801YR">0.00</div>
+                                 </div>
+                             </div>
+                             <div class="col" style="display: flex; flex-direction: row;">
+                                 <div class="form-element" style="width: 100px; min-width:100px;">
+                                     <label>Replacement xx50:</label>
+                                     <div class="pix-display Replacement50">0.00</div>
+                                 </div>
+                             </div>
+                         </div>
+                        <div class="row">
+                            <div class="col" style="display: flex; flex-direction: row;">
+                                <div class="form-element" style="width: 100px; min-width:100px;">
+                                    <label>2CPP Fed:</label>
+                                    <div class="pix-display FED2YR">0.00</div>
+                                </div>
+                            </div>
+                            <div class="col" style="display: flex; flex-direction: row;">
+                                <div class="form-element" style="width: 100px; min-width:100px;">
+                                    <label>2CPP 50:</label>
+                                    <div class="pix-display CPP502YR">0.00</div>
+                                </div>
+                            </div>
+                            <div class="col" style="display: flex; flex-direction: row;">
+                                <div class="form-element" style="width: 100px; min-width:100px;">
+                                    <label>2CPP 60:</label>
+                                    <div class="pix-display CPP602YR">0.00</div>
+                                </div>
+                            </div>
+                            <div class="col" style="display: flex; flex-direction: row;">
+                                <div class="form-element" style="width: 100px; min-width:100px;">
+                                    <label>2CPP 80:</label>
+                                    <div class="pix-display CPP802YR">0.00</div>
+                                </div>
+                            </div>
+                            <div class="col"></div>
+                        </div>
+                        <div class="row">
+                            <div class="col" style="display: flex; flex-direction: row;">
+                                <div class="form-element" style="width: 100px; min-width:100px;">
+                                    <label>3CPP Fed:</label>
+                                    <div class="pix-display FED3YR">0.00</div>
+                                </div>
+                            </div>
+                            <div class="col" style="display: flex; flex-direction: row;">
+                                <div class="form-element" style="width: 100px; min-width:100px;">
+                                    <label>3CPP 50:</label>
+                                    <div class="pix-display CPP503YR">0.00</div>
+                                </div>
+                            </div>
+                            <div class="col" style="display: flex; flex-direction: row;">
+                                <div class="form-element" style="width: 100px; min-width:100px;">
+                                    <label>3CPP 60:</label>
+                                    <div class="pix-display CPP603YR">0.00</div>
+                                </div>
+                            </div>
+                            <div class="col" style="display: flex; flex-direction: row;">
+                                <div class="form-element" style="width: 100px; min-width:100px;">
+                                    <label>3CPP 80:</label>
+                                    <div class="pix-display CPP803YR">0.00</div>
+                                </div>
+                            </div>
+                            <div class="col"></div>
+                        </div>
+                        <div class="row">
+                            <div class="col" style="display: flex; flex-direction: row;">
+                                <div class="form-element" style="width: 100px; min-width:100px;">
+                                    <label>Preorder:</label>
+                                    <div class="pix-display Preorder">0.00</div>
+                                </div>
+                            </div>
+                            <div class="col" style="display: flex; flex-direction: row;">
+                                <div class="form-element" style="width: 200px; min-width:100px;">
+                                    <label>New Order Shipping Cost:</label>
+                                    <div class="pix-display NewOrderShippingCost">0.00</div>
+                                </div>
+                            </div>
+                            <div class="col" style="display: flex; flex-direction: row;">
+                                <div class="form-element" style="width: 200px; min-width:100px;">
+                                    <label>Replacement Shipping Cost:</label>
+                                    <div class="pix-display ReplacementShippingCost">0.00</div>
+                                </div>
+                            </div>
+                            <div class="col" style="display: flex; flex-direction: row;">
+                                <div class="form-element" style="width: 200px; min-width:100px;">
+                                    <label>Canadian Shipping Cost:</label>
+                                    <div class="pix-display CanadianShippingCost">0.00</div>
+                                </div>
+                            </div>
+                            <div class="col" style="display: flex; flex-direction: row;">
+                                <div class="form-element" style="width: 200px; min-width:100px;">
+                                    <label>Canadian Revision Cost:</label>
+                                    <div class="pix-display CanadianRevisionCost">0.00</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col" style="display: flex; flex-direction: row;">
+                                <div class="form-element" style="width: 200px; min-width:100px;">
+                                    <label>PreOrder Shipping Cost:</label>
+                                    <div class="pix-display PreOrderShippingCost">0.00</div>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="form-element" style="width: 200px; min-width:100px;">
+                                    <label>eCompliance Single:</label>
+                                    <div class="pix-display EComplianceSingle">0.00</div>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="form-element" style="width: 200px; min-width:100px;">
+                                    <label>eCompliance All US:</label>
+                                    <div class="pix-display EComplianceAllUS">0.00</div>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="form-element" style="width: 200px; min-width:100px;">
+                                    <label>eCompliance All Canada:</label>
+                                    <div class="pix-display EComplianceAllCA">0.00</div>
+                                </div>
+                            </div>
+                            <div class="col"></div>
+                        </div>
+                         <div id="pricing-grid-container" style="margin-top: 20px;"></div>
+                         <div id="pricing-history-grid-container" style="margin-top: 20px;"></div>
+                     </div>
+                </div>
+            </div>
+            <div id="tab-company-pdf" class="tab-pane" style="height: 100%;">
+                <div class="tab-button-bar">
+                    <div class="col1"></div>
+                    <div class="col2"></div>
+                    <div class="col3">
+                        <button class="tab-button purple" id="create-ecompliance-renewal-button" style="height: 25px;">Create Renewal</button>
+                        <button class="tab-button purple" id="create-ecompliance-update-button" style="height: 25px;">Create Order</button>
+                        <button hidden class="tab-button orange" id="sync-ecompliance-items-button" style="height: 25px;">Sync Items</button>
+                        <button class="tab-button" id="edit-company-pdf-button" style="margin-right: 0;height: 25px;">Edit Company PDF</button>
+                    </div>
+                </div>
+                <div class="company-pdf-container" style="height: 100%; padding: 1em;">
+                    <div class="display-panel" style="height: 100%; padding: 1em; border: 1px solid #ccc;">
+                        <div class="row">
+                            <div class="col x2">
+                                <div class="form-element">
+                                    <label>Name:</label>
+                                    <div class="pix-display EComplianceLocationName"></div>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="form-element">
+                                    <label>Attention:</label>
+                                    <div class="pix-display EComplianceLocationAttention"></div>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="form-element">
+                                    <label>Phone:</label>
+                                    <div class="pix-display EComplianceLocationPhone"></div>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="form-element">
+                                    <label>Address Billing Group:</label>
+                                    <div class="pix-display EComplianceLocationAddressGroup"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <div class="form-element">
+                                    <label>Address1:</label>
+                                    <div class="pix-display EComplianceLocationAddress1"></div>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="form-element">
+                                    <label>Address2:</label>
+                                    <div class="pix-display EComplianceLocationAddress2"></div>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="form-element">
+                                    <label>City:</label>
+                                    <div class="pix-display EComplianceLocationCity"></div>
+                                </div>
+                            </div>
+                            <div class="col" style="flex-flow: row;">
+                                <div class="form-element" style="width: 80px;">
+                                    <label>State:</label>
+                                    <div class="pix-display EComplianceLocationState"></div>
+                                </div>
+                                <div class="form-element" style="width: 80px;">
+                                    <label>Postal Code:</label>
+                                    <div class="pix-display EComplianceLocationZip"></div>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="form-element">
+                                    <label>Purchase Order:</label>
+                                    <div class="pix-display EComplianceLocationPurchaseOrder"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <div class="form-element">
+                                    <label>Company PDF Renewal Date:</label>
+                                    <div class="pix-display CPDFRenewalDate"></div>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="form-element" style="width: 170px;">
+                                    <label>Number of Years:</label>
+                                    <div class="pix-display RenewalYears"></div>
+                                </div>
+                            </div>
+                            <div class="col x3"></div>
+                        </div>
+                        <div class="row">
+                            <div class="col" style="display: flex; flex-direction: row;">
+                                <div class="form-element" style="width: 250px; min-width:250px;">
+                                    <label>English Telecommute State(s):</label>
+                                    <div class="pix-display PDFEnglishStates"></div>
+                                    <label class="PDFEnglishStatesTotal">Total:</label>
+                                </div>
+                            </div>
+                            <div class="col" style="display: flex; flex-direction: row;">
+                                <div class="form-element" style="width: 250px; min-width:250px;">
+                                    <label>Spanish Telecommute State(s):</label>
+                                    <div class="pix-display PDFSpanishStates"></div>
+                                    <label class="PDFSpanishStatesTotal">Total:</label>
+                                </div>
+                            </div>
+                            <div class="col x2"></div>
+                        </div>
+                        <div class="row">
+                            <div class="col" style="display: flex; flex-direction: row;">
+                                <div class="form-element" style="width: 250px; min-width:250px;">
+                                    <label>English Telecommute Provinces(s):</label>
+                                    <div class="pix-display PDFEnglishProvinces"></div>
+                                    <label class="PDFEnglishProvincesTotal">Total:</label>
+                                </div>
+                            </div>
+                            <div class="col" style="display: flex; flex-direction: row;">
+                                <div class="form-element" style="width: 250px; min-width:250px;">
+                                    <label>French Telecommute Provinces(s):</label>
+                                    <div class="pix-display PDFFrenchProvinces"></div>
+                                    <label class="PDFFrenchProvincesTotal">Total:</label>
+                                </div>
+                            </div>
+                            <div class="col x2"></div>
+                        </div>
+                        <div id="company-pdf-grid-container" style="margin-top: 20px;"></div>
+
+                    </div>
+                </div> 
+            </div>
+            <div id="tab-prorated-pricing" class="tab-pane" style="height: 100%">
+                <div class="tab-button-bar">
+                    <div class="col1"></div>
+                    <div class="col2"></div>
+                    <div class="col3"><button class="tab-button" id="edit-pricing-button2" style="margin-right: 0;height: 25px;">Edit Pricing</button></div>
+                </div>
+                <div class="prorated-pricing-container" style="height: 100%;padding: 1em;">
+                    <div class="display-panel js-prorated-prices" style="height: 100%; padding: 1em; border: 1px solid #ccc;">
+                    </div>
+                </div>
+            </div>
+            <div id="tab-address-groups" class="tab-pane" style="height: 100%;">
+                <div class="tab-button-bar">
+                    <div class="col1"><button class="tab-button orange" id="export-address-groups-button" style="margin-right: 1em;height: 25px;">Export</button></div>
+                    <div class="col2"></div>
+                    <div class="col3"><button class="tab-button" id="new-address-group-button" style="margin-right: 0;height: 25px;">Add New Group</button></div>
+                </div>
+                <div class="grid-placeholder js-address-groups" style="height: 100%;padding: 1em;">
+                    <div class="grid ag-theme-balham"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<form action="/locations/create" method="post" target="_blank" name="newlocationform" style="display: none;">
+    <input type="hidden" name="customerId" value="@Model.CustomerId" />
+</form>
+
+<form action="/logins/create" method="post" name="newloginform" style="display: none;">
+    <input type="hidden" name="customerId" value="@Model.CustomerId" />
+</form>
+
+<form action="/employee-pdf/create" method="post" name="newemployeepdfform" style="display: none;">
+    <input type="hidden" name="customerId" value="@Model.CustomerId" />
+</form>
+
+<form action="/uploads/employee-pdfs" method="post" target="_blank" name="uploademployeepdfform" style="display: none;">
+    <input type="hidden" name="customerId" value="@Model.CustomerId" />
+</form>
+
+<form action="/shipped-orders/" method="post" target="_blank" name="allshipmentsform" style="display: none;">
+    <input type="hidden" name="customerId" value="@Model.CustomerId" />
+</form>
+
+<form action="/address-groups/create" method="post" name="newaddressgroupform" style="display: none;">
+    <input type="hidden" name="customerId" value="@Model.CustomerId" />
+</form>
+
+@section scripts {
+    <script src="~/js/features/customers.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new CustomerDetail(                    
+                    @Html.Raw(Json.Serialize(Model)),
+                    "cpp",
+                    @Html.Raw(Json.Serialize(states)),
+                    @Html.Raw(Json.Serialize(provinces))
+                );
+            });
+    </script>
+}

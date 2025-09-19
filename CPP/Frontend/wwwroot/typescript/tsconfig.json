@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "noImplicitAny": false,
+    "noEmitOnError": true,
+    "removeComments": true,
+    "incremental": true,
+    "alwaysStrict": false,
+    "sourceMap": false,
+    "target": "es2018",
+    "module": "none",
+    "rootDir": "",
+    "outDir": "../js/",
+    "typeRoots": [ "../typescript/@types/" ]
+  },
+  "compileOnSave": true,
+  "include": [
+    "./"
+  ]
+}

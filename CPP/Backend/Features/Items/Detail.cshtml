@@ -1,0 +1,60 @@
+﻿@model CPP.Data.Business.Items.Item
+
+@{
+    ViewData["Entity"] = "Item";
+    ViewData["ID"] = Model.Name;
+}
+
+<partial name="PageHeader" />
+
+<div class="panel">
+    <div class="form-panel">
+        <div class="row">
+            <div class="col">
+                <div class="form-element">
+                    <label>Name:</label>
+                    <div class="pix-display">@Model.Name</div>
+                </div>
+            </div>
+            <div class="col x3"></div>
+        </div>
+        <div class="row">
+            <div class="col x3">
+                <div class="form-element">
+                    <label>Description:</label>
+                    <div class="pix-display">@Model.Description</div>
+                </div>
+            </div>
+            <div class="col"></div>
+        </div>
+        <div class="row">
+            <div class="col x3">
+                <div class="form-element">
+                    <label>Description:</label>
+                    <div class="pix-display">@Model.FriendlyDescription</div>
+                </div>
+            </div>
+            <div class="col"></div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <div class="form-element">
+                    <label>Default Price:</label>
+                    <div class="pix-display">@Model.DefaultPrice</div>
+                </div>
+            </div>
+            <div class="col x3"></div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/js/features/items.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new ItemDetail(@Html.Raw(Json.Serialize(Model)));
+            });
+    </script>
+}

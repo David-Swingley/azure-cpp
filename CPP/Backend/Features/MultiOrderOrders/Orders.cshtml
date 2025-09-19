@@ -1,0 +1,42 @@
+﻿@using CPP.Data.Business.MultiOrder
+
+@{
+    Layout = "_LayoutMultiOrder";
+}
+
+@{
+    ViewData["Entity"] = "Orders - Ready To Process";
+    ViewData["Descriptor"] = "Create, view and manage orders";
+}
+
+@section styles{
+    <style>
+        .grid-placeholder {
+            height: calc(100% - 130px);
+        }
+    </style>
+}
+
+
+<partial name="PageHeader" />
+
+<div style="display:flex">
+    <div class="search-placeholder" style="margin-right: 3em;"></div>
+</div>
+<div class="grid-placeholder">
+    <div class="grid ag-theme-balham"></div>
+</div>
+
+
+@section scripts {
+    <script src="~/js/features/multiOrderOrders.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new MultiOrderOrderSearch(
+                    @Html.Raw(Json.Serialize(Model)),
+                    @Html.Raw(Json.Serialize(MultiOrderType.Regular)));
+            });
+    </script>
+}

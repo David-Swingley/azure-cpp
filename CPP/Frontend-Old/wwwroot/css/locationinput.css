@@ -1,0 +1,175 @@
+.open-sans-bold {
+  font-family: "Open Sans bold", sans-serif;
+}
+
+#nav-bar-view-list {
+  border: none;
+}
+
+/** Inputs for whereabouts of location **/
+
+.location-input-container {
+  color: #535353;
+  margin: 0 auto;
+  width: 92%;
+}
+
+.location-input-container .location-input-edit {
+  font-size: 20px;
+  margin-top: 30px;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.location-input-container .location-input-edit .warning {
+  color: red;
+  display: none;
+  font-size: 12px;
+}
+
+.location-input-container input {
+  border: 1.4px solid #c3c3c3;
+  border-radius: 4px;
+  color: #202124;
+  font-size: 12px;
+  height: 38px;
+  margin-bottom: 10px;
+  padding: 0 12px;
+  width: 100%;
+}
+
+.location-input-container select {
+  background-color: white;
+  border: 1.4px solid #c3c3c3;
+  border-radius: 4px;
+  color: #202124;
+  font-size: 12px;
+  height: 38px;
+  margin-bottom: 10px;
+  padding: 0 12px;
+  width: 100%;
+}
+
+.location-input-container label {
+  display: inline-block;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.location-input-container .two-inputs-container {
+  display: flex;
+}
+
+.location-input-container .two-inputs-container div {
+  display: inline-block;
+  width: 48%;
+}
+
+.location-input-container .two-inputs-container div:nth-child(2) {
+  margin-left: auto;
+}
+
+/** The order information about the location **/
+
+#special-shipping-instructions {
+  border: 1px solid #c3c3c3;
+  border-radius: 4px;
+  color: #707070;
+  font-size: 13px;
+  height: 120px;
+  padding: 10px 15px;
+  width: 100%;
+}
+
+.location-input-container form input[type*="submit"] {
+  background-color: #f48220;
+  border: none;
+  color: white;
+  cursor: pointer;
+  display: block;
+  font-size: 15px;
+  margin: 30px auto;
+  width: 110px;
+}
+
+/* .increase-poster-quantity-container {
+  align-items: center;
+  display: flex !important;
+  font-size: 14px;
+} */
+
+/* #increase-poster-quantity {
+  color: #35afda;
+  cursor: pointer;
+} */
+
+/* #increase-poster-quantity:hover {
+  text-decoration: underline;
+} */
+
+@media only screen and (min-width: 810px) {
+  /** container for inputting location info **/
+
+  .location-input-container {
+    margin-top: 30px;
+    width: 80%;
+  }
+
+  .location-input-container .location-input-edit {
+    margin-bottom: 10px;
+    text-align: left;
+  }
+
+  .location-input-container form {
+    display: flex;
+    justify-content: center;
+    margin-top: 15px;
+    position: relative;
+  }
+
+  .location-input-container form > div {
+    width: 45%;
+  }
+
+  .location-input-container form .dividing-line {
+    border: 0.5px solid #eeeeee;
+    margin: 0 auto;
+    width: 0.1px;
+  }
+
+  .location-input-container form input[type*="submit"] {
+    bottom: 0;
+    margin: 0;
+    position: absolute;
+    right: 0;
+  }
+
+  .location-input-container .add-new-location-address-info {
+    height: 450px;
+  }
+
+  .location-input-container .add-new-location-time-quantity-info {
+    height: 500px;
+    margin-top: 0;
+  }
+}
+
+@media only screen and (min-width: 1126px) {
+  .location-input-container form > div {
+    width: 405px;
+  }
+}
+
+@media only screen and (min-width: 1350px) {
+  .location-input-container {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    width: 1080px;
+  }
+
+  .location-input-container form,
+  .location-input-container .location-input-edit {
+    width: 100%;
+  }
+}

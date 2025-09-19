@@ -1,0 +1,287 @@
+﻿@model CPP.Data.Business.Locations.Location
+
+@{
+    ViewData["Entity"] = "Location";
+    ViewData["ID"] = Model.Name;
+    ViewData["Descriptor"] = "View location details";
+}
+
+@section styles{
+    <style>
+        .panel.grids{
+            /*height: calc(100% - 490px);*/
+            min-height: 300px;
+        }
+    </style>
+}
+
+<partial name="PageHeader" />
+
+<div class="panel">
+    <div class="display-panel">
+        <div class="row">
+            <div class="col">
+                <div class="form-element">
+                    <label>Customer:</label>
+                    <div class="pix-display">@Model.CustomerName</div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-element" style="min-width: 100px; width: 100px;">
+                    <label>Location Id:</label>
+                    <div class="pix-display">@Model.LocationId</div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-element">
+                    <label>Status:</label>
+                    <div class="pix-display">
+                        @switch (Model.Status) {
+                            case 1:
+                                <span>New</span>
+                                break;
+
+                            case 2:
+                                <span>Active</span>
+                                break;
+
+                            case 0:
+                                <span>Inactive</span>
+                                break;
+                            case 3:
+                                <span>Did Not Renew</span>
+                                break;
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-element">
+                    <label>Plan Year:</label>
+                    <div class="pix-display">@Model.PlanYear</div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-element">
+                    <label>Bill-to Email:</label>
+                    <div class="pix-display">@Model.BillToEmail</div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col x2">
+                <div class="form-element">
+                    <label>Name:</label>
+                    <div class="pix-display">@Model.Name</div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-element">
+                    <label>Invoice:</label>
+                    <div class="pix-display">@Model.InvoiceNumber</div>
+                </div>
+            </div>
+            <div class="col" style="flex-direction: row;">
+                <div class="form-element" style="width: 100px;">
+                    <label>Bad Address:</label>
+                    <div class="pix-display">
+                        <span>@(Model.IsBadAddress ? "Yes" : "No")</span>
+                    </div>
+                </div>
+                <div class="form-element" style="width: 100px;">
+                    <label>On Hold:</label>
+                    <div class="pix-display">
+                        <span>@(Model.IsOnHold ? "Yes" : "No")</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-element">
+                    <label>Bill-to Email CC: #1</label>
+                    <div class="pix-display">@Model.BillToEmailCC1</div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col x2">
+                <div class="form-element">
+                    <label>Attention:</label>
+                    <div class="pix-display">@Model.Attention</div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-element" style="min-width: 170px; width: 170px;">
+                    <label>Original Subscription Date:</label>
+                    <div class="pix-display">@Model.OriginalSubscriptionDate?.ToString("MM/dd/yyyy")</div>
+                </div>
+            </div>
+            <div class="col" style="flex-direction: row;">
+                <div class="form-element" style="width: 100px; margin-right: 30px;">
+                    <label>Start Date:</label>
+                    <div class="pix-display">@(Model.StartDate != null ? Model.StartDate.Value.ToString("MM/dd/yyyy") : "")</div>
+                </div>
+                <div class="form-element" style="width: 100px;">
+                    <label>End Date:</label>
+                    <div class="pix-display">@(Model.EndDate != null ? Model.EndDate.Value.ToString("MM/dd/yyyy") : "")</div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-element">
+                    <label>Bill-to Email CC: #2</label>
+                    <div class="pix-display">@Model.BillToEmailCC2</div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <div class="form-element">
+                    <label>Address1:</label>
+                    <div class="pix-display">@Model.Address1</div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-element">
+                    <label>Address2:</label>
+                    <div class="pix-display">@Model.Address2</div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-element">
+                    <label>Shipping Method:</label>
+                    <div class="pix-display">@Model.ShippingCarrier</div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-element">
+                    <label>Initial Ship Date:</label>
+                    <div class="pix-display">@(Model.DateToShip != null ? Model.DateToShip.Value.ToString("MM/dd/yyyy") : "")</div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-element">
+                    <label>Bill-to Email CC: #3</label>
+                    <div class="pix-display">@Model.BillToEmailCC3</div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <div class="form-element">
+                    <label>City:</label>
+                    <div class="pix-display">@Model.City</div>
+                </div>
+            </div>
+            <div class="col x3" style="flex-flow: row;">
+                <div class="form-element" style="width: 170px;">
+                    <label>State:</label>
+                    <div class="pix-display">@Model.State</div>
+                </div>
+                <div class="form-element" style="width: 100px;">
+                    <label>Postal Code:</label>
+                    <div class="pix-display">@Model.Zip</div>
+                </div>
+                <div class="form-element" style="width: 100px;">
+                    <label>Shipping Cost:</label>
+                    <div class="pix-display">@Model.ShippingCost</div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-element">
+                    <label>Bill-to Email CC: #4</label>
+                    <div class="pix-display">@Model.BillToEmailCC4</div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <div class="form-element">
+                    <label>Phone:</label>
+                    <div class="pix-display">@Model.Phone</div>
+                </div>
+            </div>
+            <div class="col x3">
+                <div class="form-element">
+                    <label>Special Instructions:</label>
+                    <div class="pix-display">@Model.SpecialInstructions</div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-element">
+                    <label>Bill-to Email CC: #5</label>
+                    <div class="pix-display">@Model.BillToEmailCC5</div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <div class="form-element">
+                    <label>Custom Code:</label>
+                    <div class="pix-display">@Model.CustomCode</div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-element">
+                    <label>Address Billing Group:</label>
+                    <div class="pix-display">@Model.AddressGroups.FirstOrDefault(ag => ag.AddressGroupId == Model.AddressGroupId)?.Name</div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-element">
+                    <label>Purchase Order:</label>
+                    <div class="pix-display">@Model.PurchaseOrder</div>
+                </div>
+            </div>
+            <div class="col"></div>
+            <div class="col">
+                <div class="form-element">
+                    <label>QR Code Email:</label>
+                    <div class="pix-display">@Model.QRCodeEmail</div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col x5">
+                <div class="form-element">
+                    <label>Notes:</label>
+                    <div class="pix-display">@Model.CustomerNotes</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="item-grid-container" style="margin-bottom: 20px;"></div>
+
+<div class="panel grids">
+    <div class="tabs-container" style="width: 100%;">
+        <ul class="nav-tabs">
+            <li class="active"><a href="#tab-shipments">Shipments</a></li>
+            <li><a href="#tab-billOnly-orders">Bill Only</a></li>
+        </ul>
+        <div class="tab-content" style="height: 100%;">
+            <div id="tab-shipments" class="tab-pane active" style="height: 100%;">
+                <div class="grid-placeholder shipments" style="height: 100%; padding: 1em;">
+                    <div class="grid ag-theme-balham"></div>
+                </div>
+            </div>
+            <div id="tab-billOnly-orders" class="tab-pane" style="height: 100%;">
+                <div class="grid-placeholder billOnly-orders" style="height: 100%; padding: 1em;">
+                    <div class="grid ag-theme-balham"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+@section scripts {
+    <script src="~/js/features/locations.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new LocationDetail(@Html.Raw(Json.Serialize(Model)));
+            });
+    </script>
+}

@@ -1,0 +1,195 @@
+﻿@model CPP.Data.Business.Customers.Customer
+
+@{
+    ViewData["Entity"] = "Customer";
+    ViewData["ID"] = Model.Name;
+    ViewData["Descriptor"] = "View custom email message";
+
+    var items = await Cache.LoadAsync(CacheKeys.Items);
+}
+
+@section styles{
+    <style>
+
+    </style>
+}
+
+<partial name="PageHeader" />
+
+<div class="panel">
+    <div class="display-panel">
+        <div class="row">
+            <div class="col x4" style="display: flex; flex-direction: row;">
+                <div class="form-element" style="width: 100px; min-width:100px;">
+                    <label>Customer Id:</label>
+                    <div class="pix-display">@Model.CustomerId</div>
+                </div> 
+                <div class="form-element" style="width: 100%;">
+                    <label>Name:</label>
+                    <div class="pix-display">@Model.Name</div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col" style="display: flex; flex-direction: row;">
+                <div class="form-element" style="width: 100px; min-width:100px;">
+                    <label>1CPP FED:</label>
+                    <pix-input asp-for="Pricing.Fed1yr" />
+                </div>
+            </div>
+            <div class="col" style="display: flex; flex-direction: row;">
+                <div class="form-element" style="width: 100px; min-width:100px;">
+                    <label>1CPP 50:</label>
+                    <pix-input asp-for="Pricing.Cpp501yr" />
+                </div>
+            </div>
+            <div class="col" style="display: flex; flex-direction: row;">
+                <div class="form-element" style="width: 100px; min-width:100px;">
+                    <label>1CPP 60:</label>
+                    <pix-input asp-for="Pricing.Cpp601yr" />
+                </div>
+            </div>
+            <div class="col" style="display: flex; flex-direction: row;">
+                <div class="form-element" style="width: 100px; min-width:100px;">
+                    <label>1CPP 80:</label>
+                    <pix-input asp-for="Pricing.Cpp801yr" />
+                </div>
+            </div>
+            <div class="col" style="display: flex; flex-direction: row;">
+                <div class="form-element" style="width: 100px; min-width:100px;">
+                    <label>Replacement xx50:</label>
+                    <pix-input asp-for="Pricing.Replacement50" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col" style="display: flex; flex-direction: row;">
+                <div class="form-element" style="width: 100px; min-width:100px;">
+                    <label>2CPP FED:</label>
+                    <pix-input asp-for="Pricing.Fed2yr" />
+                </div>
+            </div>
+            <div class="col" style="display: flex; flex-direction: row;">
+                <div class="form-element" style="width: 100px; min-width:100px;">
+                    <label>2CPP 50:</label>
+                    <pix-input asp-for="Pricing.Cpp502yr" />
+                </div>
+            </div>
+            <div class="col" style="display: flex; flex-direction: row;">
+                <div class="form-element" style="width: 100px; min-width:100px;">
+                    <label>2CPP 60:</label>
+                    <pix-input asp-for="Pricing.Cpp602yr" />
+                </div>
+            </div>
+            <div class="col" style="display: flex; flex-direction: row;">
+                <div class="form-element" style="width: 100px; min-width:100px;">
+                    <label>2CPP 80:</label>
+                    <pix-input asp-for="Pricing.Cpp802yr" />
+                </div>
+            </div>
+            <div class="col" style="display: flex; flex-direction: row;"></div>
+        </div>
+        <div class="row">
+            <div class="col" style="display: flex; flex-direction: row;">
+                <div class="form-element" style="width: 100px; min-width:100px;">
+                    <label>3CPP FED:</label>
+                    <pix-input asp-for="Pricing.Fed3yr" />
+                </div>
+            </div>
+            <div class="col" style="display: flex; flex-direction: row;">
+                <div class="form-element" style="width: 100px; min-width:100px;">
+                    <label>3CPP 50:</label>
+                    <pix-input asp-for="Pricing.Cpp503yr" />
+                </div>
+            </div>
+            <div class="col" style="display: flex; flex-direction: row;">
+                <div class="form-element" style="width: 100px; min-width:100px;">
+                    <label>3CPP 60:</label>
+                    <pix-input asp-for="Pricing.Cpp603yr" />
+                </div>
+            </div>
+            <div class="col" style="display: flex; flex-direction: row;">
+                <div class="form-element" style="width: 100px; min-width:100px;">
+                    <label>3CPP 80:</label>
+                    <pix-input asp-for="Pricing.Cpp803yr" />
+                </div>
+            </div>
+            <div class="col" style="display: flex; flex-direction: row;"></div>
+        </div>
+        <div class="row">
+            <div class="col" style="display: flex; flex-direction: row;">
+                <div class="form-element" style="width: 100px; min-width:100px;">
+                    <label>Preorder:</label>
+                    <pix-input asp-for="Pricing.Preorder" />
+                </div>
+            </div>
+            <div class="col" style="display: flex; flex-direction: row;">
+                <div class="form-element" style="width: 200px; min-width:100px;">
+                    <label>New Order Shipping Cost:</label>
+                    <pix-input asp-for="Pricing.NewOrderShippingCost" />
+                </div>
+            </div>
+            <div class="col" style="display: flex; flex-direction: row;">
+                <div class="form-element" style="width: 200px; min-width:100px;">
+                    <label>Replacement Shipping Cost:</label>
+                    <pix-input asp-for="Pricing.ReplacementShippingCost" />
+                </div>
+            </div>
+            <div class="col" style="display: flex; flex-direction: row;">
+                <div class="form-element" style="width: 200px; min-width:100px;">
+                    <label>Canadian Shipping Cost:</label>
+                    <pix-input asp-for="Pricing.CanadianShippingCost" />
+                </div>
+            </div>
+            <div class="col" style="display: flex; flex-direction: row;">
+                <div class="form-element" style="width: 200px; min-width:100px;">
+                    <label>Canadian Revision Cost:</label>
+                    <pix-input asp-for="Pricing.CanadianRevisionCost" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col" style="display: flex; flex-direction: row;">
+                <div class="form-element" style="width: 200px; min-width:100px;">
+                    <label>PreOrder Shipping Cost:</label>
+                    <pix-input asp-for="Pricing.PreOrderShippingCost" />
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-element" style="width: 200px; min-width:100px;">
+                    <label>eCompliance Single:</label>
+                    <pix-input asp-for="Pricing.EComplianceSingle" />
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-element" style="width: 200px; min-width:100px;">
+                    <label>eCompliance All US:</label>
+                    <pix-input asp-for="Pricing.EComplianceAllUS" />
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-element" style="width: 200px; min-width:100px;">
+                    <label>eCompliance All Canada:</label>
+                    <pix-input asp-for="Pricing.EComplianceAllCA" />
+                </div>
+            </div>
+            <div class="col" style="display: flex; flex-direction: row;"></div>
+        </div>
+        <div id="pricing-grid-container" style="margin-top: 20px;"></div>
+    </div>
+</div>
+
+
+@section scripts {
+    <script src="~/js/features/customers.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new CustomerPricing(
+                    @Html.Raw(Json.Serialize(Model)),
+                    @Html.Raw(Json.Serialize(items))
+                );
+            });
+    </script>
+}

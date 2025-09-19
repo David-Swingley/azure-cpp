@@ -1,0 +1,254 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head><title>
+	Labor Law Center
+</title><meta content="width=device-width, initial-scale=1, maximum-scale=1" name="viewport"/><link href="css/style.css" rel="stylesheet" type="text/css"/><link href="css/colorbox.css" rel="stylesheet" type="text/css"/><link href="css/tabbedstyle.css" rel="stylesheet" type="text/css"/><link href="css/slicknav.css" rel="stylesheet" type="text/css"/>
+<script src="js/lytebox.js" type="text/javascript"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/modernizr/2.6.2/modernizr.min.js" type="text/javascript"></script>
+<script src="js/jquery-1.11.1.min.js" type="text/javascript"></script>
+<script src="js/jquery-ui-1.8.18.min.js" type="text/javascript"></script>
+<script src="js/jquery.slicknav.js" type="text/javascript"></script>
+<script src="js/jquery.doubleScroll.js" type="text/javascript"></script>
+<link href="css/style.css" rel="stylesheet" type="text/css"/>
+<!--[if IE 6]>
+<script type="text/javascript" src="js/DD_belatedPNG.js"></script> 
+<script type="text/javascript">
+DD_belatedPNG.fix('.png, img');
+</script>
+<![endif]-->
+<script type="text/javascript">
+jQuery(document).ready(function(){
+	/* Resposive Menu */
+	jQuery('#mainmenu').slicknav();
+	
+	/* Double Scroll */
+	jQuery('.double-scroll').doubleScroll();
+});
+</script>
+<!-- begin olark code -->
+<script async="" type="text/javascript"> ; (function (o, l, a, r, k, y) { if (o.olark) return; r = "script"; y = l.createElement(r); r = l.getElementsByTagName(r)[0]; y.async = 1; y.src = "//" + a; r.parentNode.insertBefore(y, r); y = o.olark = function () { k.s.push(arguments); k.t.push(+new Date) }; y.extend = function (i, j) { y("extend", i, j) }; y.identify = function (i) { y("identify", k.i = i) }; y.configure = function (i, j) { y("configure", i, j); k.c[i] = j }; k = y._ = { s: [], t: [+new Date], c: {}, l: a }; })(window, document, "static.olark.com/jsclient/loader.js");
+    /* custom configuration goes here (www.olark.com/documentation) */
+    olark.identify('1489-221-10-8074');
+    olark.configure('system.hb_disable_mobile', true);</script>
+<!-- end olark code -->
+</head>
+<body>
+<form action="Default.aspx" id="aspnetForm" method="post" name="aspnetForm">
+<input id="__VIEWSTATE" name="__VIEWSTATE" type="hidden" value="/wEPDwUKMTcwMTYzNTkyNA9kFgJmD2QWAgIDD2QWAgIDDxYCHgRUZXh0BSI8YSBocmVmPSJEZWZhdWx0LmFzcHgiPlNpZ24gSW48L2E+ZGSZKCHLv2oqTylhaMAODKIWgBvwKw=="/>
+<script src="/ScriptResource.axd?d=aoT-YidxSWJgEd23O76xC8QBYUNO9D5LmflRKqgWL37vFSknQ13VsNc77UjhBCV32beoI9APbAJDh2ec3xQJOW1Z_pLyvCqA3aYFdD5ZcjzCDRLUTPRsaXWbMeQbi2amtgNtnlaxYqMOpEoF7WRF3_4zcTlQ6HWRxruzNdZ-KWwxEJrG0&amp;t=3f4a792d" type="text/javascript"></script>
+<script type="text/javascript">
+//<![CDATA[
+if (typeof(Sys) === 'undefined') throw new Error('ASP.NET Ajax client-side framework failed to load.');
+//]]>
+</script>
+<input id="__VIEWSTATEGENERATOR" name="__VIEWSTATEGENERATOR" type="hidden" value="CA0B0334"/>
+<input id="__EVENTVALIDATION" name="__EVENTVALIDATION" type="hidden" value="/wEWBAKdz+zVCgKH+NrJAQKOsPfSCQKRnIq9DzWYdV5QTDuKH4eukx+wIQnI1zEM"/>
+<div id="dvContainer" style="position:fixed;display:none;z-index:602;border:0px solid green;">
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td id="cboxTopLeft"> </td>
+<td id="cboxTopCenter"> </td>
+<td align="right" id="cboxTopRight"> </td>
+</tr>
+<tr>
+<td id="cboxMiddleLeft"> </td>
+<td><table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td bgcolor="#FFFFFF"><table border="0" cellpadding="4" cellspacing="0" width="100%">
+<tr>
+<td class="td_border"><table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td class="title_box"><span id="spnHeading"></span></td>
+<td align="right"><span id="spnCloseText"></span></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td><iframe frameborder="0" height="400" id="frmContainer" name="frmContainer" scrolling="auto" src="blank.htm" style="border-style: solid; border-width: 0px; border-color:Black;" width="100%"></iframe>
+<iframe frameborder="0" height="0" id="frmMessage" name="frmMessage" scrolling="no" src="blank.htm" style="border-style: solid; border-width: 0px; border-color:Black;" width="100%"></iframe></td>
+</tr>
+</table></td>
+</tr>
+</table></td>
+<td align="right" id="cboxMiddleRight"> </td>
+</tr>
+<tr>
+<td id="cboxBottomLeft"> </td>
+<td id="cboxBottomCenter"> </td>
+<td align="right" id="cboxBottomRight"> </td>
+</tr>
+</table>
+</div>
+<div id="locklayer" style="display: none; z-index: 601; border: solid 0px #3399FF;
+position: absolute; left: 0px; top: 0px; width: 100%; height: 100%;">
+<table border="0" height="100%" style="background:transperent url(images/transperent.jpg ) repeat; filter: alpha(opacity=80);
+mozopacity: 0.8; opacity: 0.8;" width="100%">
+<tr>
+<td> </td>
+</tr>
+</table>
+</div>
+<div id="dvContainer1" style="position:fixed;display:none;z-index:604;border:0px solid green;">
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td id="cboxTopLeft"> </td>
+<td id="cboxTopCenter"> </td>
+<td align="right" id="cboxTopRight"> </td>
+</tr>
+<tr>
+<td id="cboxMiddleLeft"> </td>
+<td><table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td bgcolor="#FFFFFF"><table border="0" cellpadding="4" cellspacing="0" width="100%">
+<tr>
+<td class="td_border"><table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td class="title_lytebox"><span id="spnHeading1"></span></td>
+<td align="right"><span id="spnCloseText1"></span></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td><iframe frameborder="0" height="0" id="frmContainer1" name="frmContainer1" scrolling="no" src="blank.htm" style="border-style: solid; border-width: 0px; border-color:Black;" width="100%"></iframe>
+<iframe frameborder="0" height="0" id="frmMessage1" name="frmMessage1" scrolling="no" src="blank.htm" style="border-style: solid; border-width: 0px; border-color:Black;" width="100%"></iframe></td>
+</tr>
+</table></td>
+</tr>
+</table></td>
+<td align="right" id="cboxMiddleRight"> </td>
+</tr>
+<tr>
+<td id="cboxBottomLeft"> </td>
+<td id="cboxBottomCenter"> </td>
+<td align="right" id="cboxBottomRight"> </td>
+</tr>
+</table>
+</div>
+<div id="locklayer1" style="display: none; z-index: 603; border: solid 0px #3399FF;
+position: absolute; left: 0px; top: 0px; width: 100%; height: 100%;">
+<table border="0" height="100%" style="background:transperent url(images/transperent.jpg) repeat; filter: alpha(opacity=80);
+mozopacity: 0.8; opacity: 0.8;" width="100%">
+<tr>
+<td> </td>
+</tr>
+</table>
+</div>
+<div id="wrapper">
+<div id="header">
+<div id="header_left"><a href="Default.aspx"><img alt="Labor Law Center" src="images/logo.jpg"/></a></div>
+<div id="header_right">
+<div id="header_right1"><a href="privacypolicy.aspx">Privacy Policy</a> | <a href="contactus.aspx">Contact Us</a></div>
+<div id="header_right2">
+<a href="Default.aspx">Sign In</a>
+<a href="javascript:void(0);" onclick="olark('api.box.expand')">Live Chat</a></div></div>
+<div class="clr"> </div>
+</div>
+<span id="ctl00_lblslider">
+<div id="slider"><img alt="" src="images/slider.jpg"/></div></span>
+<div id="container">
+<div id="container_left">
+<div id="welcome_content">
+            Join the thousands of businesses nationwide that have already taken advantage of
+            our <a href="http://laborlawcenter.com/c-33-compliance-protection-plan.aspx" target="_blank"><span>Compliance Protection Plan™</span></a> - your ticket to hassle free
+            compliance, where you will never miss a mandatory compliance update - Guaranteed.</div>
+<div id="welcome_plan">
+<div id="welcome_plan_title">
+                What the plan includes:</div>
+<div id="welcome_plan_left">
+<ul>
+<li>One Complete (State + Federal) Poster, shipped</li>
+<li>Ongoing monitoring of labor laws by our experts</li>
+<li>NEW poster shipped whenever changes occur</li>
+<li>No restriction on the number of posters shipped</li>
+<li>Backed by Our Unlimited Compliance Guarantee!</li>
+</ul>
+<a href="http://laborlawcenter.com/c-33-compliance-protection-plan.aspx" target="_blank">
+<img alt="" height="32" src="images/learn_about.jpg" width="159"/></a></div>
+<div id="welcome_plan_right">
+<img alt="" height="157" src="images/protection.jpg" width="156"/></div>
+<div class="clr">
+                 </div>
+</div>
+<div id="news">
+<div id="news_contents"></div>
+</div>
+</div>
+<div id="container_right">
+<div class="container_box">
+<div class="container_box_title">
+                Member Login</div>
+<div class="container_box_content">
+<div id="member_login">
+<div class="error">
+</div>
+<div class="member_login_form">
+<div class="member_login_form_fld_name">
+                            Email Address:</div>
+<div class="member_login_form_fld">
+<input id="ctl00_MainContent_txtEmail" maxlength="100" name="ctl00$MainContent$txtEmail" type="text"/>
+</div>
+</div>
+<div class="member_login_form">
+<div class="member_login_form_fld_name">
+                            Password:</div>
+<div class="member_login_form_fld">
+<input id="ctl00_MainContent_txtPassword" maxlength="30" name="ctl00$MainContent$txtPassword" type="password"/>
+</div>
+</div>
+<div id="member_login_forget">
+<a href="forgetpassword.aspx">Forget your password?</a></div>
+<div id="member_login_new_register">
+                        New User? Contact us at 800-745-9970 to get set-up (new) </div>
+<div id="member_login_btn">
+<input id="ctl00_MainContent_btnLogin" name="ctl00$MainContent$btnLogin" onclick='javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions("ctl00$MainContent$btnLogin", "", true, "", "", false, false))' type="submit" value="Log In"/>
+</div>
+</div>
+</div>
+</div>
+<div class="container_box none">
+<div class="container_box_title">
+                Whatâ€™s the online advantage?</div>
+<div class="container_box_content">
+<div id="online_advantage">
+<ul>
+<li>View active listings</li>
+<li>Make address corrections</li>
+<li>Add new locations</li>
+<li>Monitor shipping activity</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="clr">
+         </div>
+</div>
+</div>
+<div id="footer">
+<div class="footer-container">
+<div id="footer_left">&copy; OutSolve Labor Law Center @DateTime.UtcNow.Year. All Rights Reserved.</div>
+<div id="footer_right">For assistance, please call us at <a href="tel:18007459970">1-800-745-9970</a></div>
+<div class="clr"> </div>
+</div>
+</div>
+<script type="text/javascript">
+$('.signin_menu ul > li a, ul.left-menu > li a').each(function(){   
+var currentli = $(this);
+var url = window.location.pathname;
+var filename = url.substring(url.lastIndexOf('/')+1).toLowerCase();
+var liPage = currentli.attr('href').toLowerCase();
+var liPage = liPage.split("?")[0];
+var liATag = $('li a.active');
+if(liPage == filename)			
+currentli.addClass('active');
+liATag.parent('li').parent('ul').parent('li').children().addClass('active');
+});
+</script>
+<script type="text/javascript">
+//<![CDATA[
+Sys.Application.initialize();
+//]]>
+</script>
+</form>
+</body>
+</html>

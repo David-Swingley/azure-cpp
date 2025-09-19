@@ -1,0 +1,132 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="~/js/features/home.js" asp-append-version="true"></script>
+    <link rel="SHORTCUT ICON" href="images/favicon.ico">
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans&display=swap" rel="stylesheet">
+    <title>@ViewData["Title"] - OutSolve LaborLawCenter</title>
+
+    @*<environment include="Development">*@
+    <link href="~/lib/animate/animate.css" rel="stylesheet" />
+    <link href="~/lib/slimselect/slimselect.css" rel="stylesheet" />
+    <link href="~/lib/noty/noty.css" rel="stylesheet" />
+
+    <link href="~/lib/ag-grid/themes/ag-grid.css" rel="stylesheet" />
+    <link href="~/lib/ag-grid/themes/ag-theme-balham.css" rel="stylesheet" />
+    <!-- <link href="~/css/normalize.css" rel="stylesheet" /> -->
+    <link href="~/css/login.css" rel="stylesheet" />
+    <link href="~/css/companyheader.css" rel="stylesheet" />
+    <link href="~/css/posterdownloads.css" rel="stylesheet" />
+    <link href="~/css/myaccount.css" rel="stylesheet" />
+    <link href="~/css/navbar.css" rel="stylesheet" />
+    <link href="~/css/productfillin.css" rel="stylesheet" />
+    <link href="~/css/changepassword.css" rel="stylesheet" />
+    <link href="~/css/californiawageorders.css" rel="stylesheet" />
+    <link href="~/css/addnewlocation.css" rel="stylesheet" />
+    <link href="~/css/locationinput.css" rel="stylesheet" />
+    <link href="~/css/federalcontractors.css" rel="stylesheet" />
+    <link href="~/css/compliancenotices.css" rel="stylesheet" />
+    <link href="~/css/replaceorder.css" rel="stylesheet" />
+    <link href="~/css/approachingrenewaldates.css" rel="stylesheet" />
+    <link href="~/css/staticpage.css" rel="stylesheet" />
+    <link href="~/css/addresstable.css" rel="stylesheet" />
+    <link href="~/css/renewalconfirmation.css" rel="stylesheet" />
+    <link href="~/css/privacypolicy.css" rel="stylesheet" />
+    <link href="~/css/renewalconfirmation.css" rel="stylesheet" />
+    <link href="~/css/recommendedcompliancepostings.css" rel="stylesheet" />
+    <link href="~/css/stateselector.css" rel="stylesheet" />
+    <link href="~/css/support.css" rel="stylesheet" />
+    <link href="~/css/increasequantity.css" rel="stylesheet" />
+    <link href="~/css/homepage.css" rel="stylesheet" />
+    <link href="~/css/locationslist.css" rel="stylesheet" />
+    <link href="~/css/shipmenthistory.css" rel="stylesheet" />
+    <link href="~/css/verifyaddress.css" rel="stylesheet" />
+    <link href="~/css/purchasereplacement.css" rel="stylesheet" />
+    <link href="~/css/renewalconfirmation.css" rel="stylesheet" />
+    <link href="~/css/gridheadings.css" rel="stylesheet" />
+    <link href="~/css/site.css" rel="stylesheet" />
+    <link href="~/css/library-corrections.css" rel="stylesheet" />
+    <link href="~/css/customizations.css" rel="stylesheet" />
+    <link href="~/css/agoverride.css" rel="stylesheet" />
+    @*<link rel="stylesheet" href="~/lib/frappe-charts/frappe-charts.min.css" />
+    *@
+    @*</environment>
+        <environment exclude="Development">
+            <link rel="stylesheet" href="~/css/site.min.css" />
+        </environment>*@
+
+    <style>
+        #preloader {
+            display: block;
+            position: fixed;
+            z-index: 99999;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            min-width: 100%;
+            background: #06AFDA url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTciIGhlaWdodD0iNTciIHZpZXdCb3g9IjAgMCA1NyA1NyIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBzdHJva2U9IiNmZmYiPg0KICAgIDxnIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCI+DQogICAgICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEgMSkiIHN0cm9rZS13aWR0aD0iMiI+DQogICAgICAgICAgICA8Y2lyY2xlIGN4PSI1IiBjeT0iNTAiIHI9IjUiPg0KICAgICAgICAgICAgICAgIDxhbmltYXRlIGF0dHJpYnV0ZU5hbWU9ImN5IiBiZWdpbj0iMHMiIGR1cj0iMi4ycyIgdmFsdWVzPSI1MDs1OzUwOzUwIiBjYWxjTW9kZT0ibGluZWFyIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPg0KICAgICAgICAgICAgICAgIDxhbmltYXRlIGF0dHJpYnV0ZU5hbWU9ImN4IiBiZWdpbj0iMHMiIGR1cj0iMi4ycyIgdmFsdWVzPSI1OzI3OzQ5OzUiIGNhbGNNb2RlPSJsaW5lYXIiIHJlcGVhdENvdW50PSJpbmRlZmluaXRlIi8+DQogICAgICAgICAgICA8L2NpcmNsZT4NCiAgICAgICAgICAgIDxjaXJjbGUgY3g9IjI3IiBjeT0iNSIgcj0iNSI+DQogICAgICAgICAgICAgICAgPGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iY3kiIGJlZ2luPSIwcyIgZHVyPSIyLjJzIiBmcm9tPSI1IiB0bz0iNSIgdmFsdWVzPSI1OzUwOzUwOzUiIGNhbGNNb2RlPSJsaW5lYXIiIHJlcGVhdENvdW50PSJpbmRlZmluaXRlIi8+DQogICAgICAgICAgICAgICAgPGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iY3giIGJlZ2luPSIwcyIgZHVyPSIyLjJzIiBmcm9tPSIyNyIgdG89IjI3IiB2YWx1ZXM9IjI3OzQ5OzU7MjciIGNhbGNNb2RlPSJsaW5lYXIiIHJlcGVhdENvdW50PSJpbmRlZmluaXRlIi8+DQogICAgICAgICAgICA8L2NpcmNsZT4NCiAgICAgICAgICAgIDxjaXJjbGUgY3g9IjQ5IiBjeT0iNTAiIHI9IjUiPg0KICAgICAgICAgICAgICAgIDxhbmltYXRlIGF0dHJpYnV0ZU5hbWU9ImN5IiBiZWdpbj0iMHMiIGR1cj0iMi4ycyIgdmFsdWVzPSI1MDs1MDs1OzUwIiBjYWxjTW9kZT0ibGluZWFyIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPg0KICAgICAgICAgICAgICAgIDxhbmltYXRlIGF0dHJpYnV0ZU5hbWU9ImN4IiBmcm9tPSI0OSIgdG89IjQ5IiBiZWdpbj0iMHMiIGR1cj0iMi4ycyIgdmFsdWVzPSI0OTs1OzI3OzQ5IiBjYWxjTW9kZT0ibGluZWFyIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPg0KICAgICAgICAgICAgPC9jaXJjbGU+DQogICAgICAgIDwvZz4NCiAgICA8L2c+DQo8L3N2Zz4=') center no-repeat;
+            background-size: 2.5em;
+            opacity: 1;
+        }
+    </style>
+
+    @RenderSection("styles", required: false)
+</head>
+<body>
+    <div id="preloader"></div>
+    <main class="hide-transitions">
+        <div class="content-panel">
+            <div class="content">
+                @RenderBody()
+            </div>
+        </div>
+    </main>
+
+    <!-- <footer>
+        <div class="footer-file-info">
+            <span class="file-info-source" style="margin-left: 1em;">User logged in...</span>
+        </div>
+        <div class="footer-controls">
+            <a href="#"><span class="icon-diff"></span>1 file</a>
+        </div>
+    </footer> -->
+    @*<environment include="Development">
+    *@
+    <script src="~/lib/axios/axios.min.js" asp-append-version="true" async></script>
+    <script src="~/lib/ag-grid/ag-grid-enterprise.noStyle.js" async></script>
+
+    <script src="~/js/app.js" asp-append-version="true" async></script>
+    <script src="~/js/utilities.js" asp-append-version="true" async></script>
+
+
+    <script src="~/js/features/cookiehandler.js" asp-append-version="true" async></script>
+    <script src="~/js/features/companyheader.js" asp-append-version="true" async></script>
+    <script src="~/js/features/navbar.js" asp-append-version="true" async></script>
+
+    @*Load Components*@
+    @*<script src="~/js/pix-components/events.js" asp-append-version="true" async></script>
+        <script src="~/js/pix-components/grid.js" asp-append-version="true" async></script>
+        <script src="~/js/pix-components/searchInput.js" asp-append-version="true" async></script>
+        <script src="~/js/pix-components/autocomplete.js" asp-append-version="true" async></script>
+        <script src="~/js/pix-components/dropdown.js" asp-append-version="true" async></script>
+        <script src="~/js/pix-components/tabs.js" asp-append-version="true" async></script>*@
+
+
+    <script>
+        app = {};
+        app.queue = [];
+        app.data = @Html.Raw(Json.Serialize(this.ViewContext.RouteData.Values["data"]));
+        window.addEventListener("load", function (e) { window.removeEventListener("load", arguments.callee, !1); new App(); });
+    </script>
+
+    @*</environment>
+        <environment exclude="Development">
+            <script src="~/js/app.min.js" type="module" asp-append-version="true"></script>
+        </environment>*@
+
+    @RenderSection("scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,101 @@
+﻿@{
+    ViewData["Title"] = "Login Page";
+}
+
+<div id="company-header" class="company-header center-block open-sans">
+    <div class="width-15 flex-center-v-h menu-container">
+        <div class="menu-icon">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+    </div>
+    <div class="logo-container">
+        <img src="../../images/llclogo.png" alt="LLC Logo">
+    </div>
+    <span class="header-links">
+        <a href="/privacypolicy">Privacy Policy</a> | 
+        <a href="/support">Contact Us</a>
+    </span>
+</div>
+
+<div class="banner login-banner open-sans">
+    <span class="banner-text-large open-sans-bold">The Compliance Protection Plan&trade; Exclusive Membership Site</span>
+    <span class="banner-text-small">A website exclusively for OutSolve Labor Law Center&#39;s elite members</span>
+</div>
+
+<p class="business-message open-sans">
+    Join the thousands of businesses nationwide that have already 
+    taken advantage of our Compliance Protection Plan™ - your 
+    ticket to hassle free compliance, where you will never miss a 
+    mandatory compliance update - Guaranteed.
+</p>
+
+<div class="desktop-lower-half-homepage">
+    <div class="member-login open-sans">
+        <h1 class="open-sans-bold">Member Login</h1>
+
+        <div class="login-box">
+        <div id="no-email-pass-msg" class="login-error-msg">Email and password need to be entered</div>
+        <div id="invalid-email-or-pass" class="login-error-msg">Invalid email/password</div>
+            <form method="post" id="login-form">
+                <div class="center-block">
+                    <label for="email-address-login">Email Address</label>
+                    <input id="email-address-login" type="email" name="email-address">
+                </div>
+                <div class="center-block">
+                    <label for="password-login">Password</label>
+                    <input id="password-login" type="password" name="password">
+                </div>
+                <div class="center-block">
+                    <input type="submit" value="Log In">
+                    <a href="/forgotpassword">Forgot Your Password?</a>
+                </div>
+            </form>
+            <span>New User? Contact us at 800-745-9970 to get set-up.</span>
+        </div>
+    </div>
+
+    <div class="plan-includes-container">
+        <div class="plan-includes-header open-sans-bold">What the plan includes:</div>
+
+        <div class="plan-includes open-sans center-block">
+            <div><span class="checkmark">&#10003;</span>&nbsp;&nbsp;&nbsp;One Complete (State + Federal) Poster, shipped</div>
+            <div><span class="checkmark">&#10003;</span>&nbsp;&nbsp;&nbsp;Ongoing monitoring of labor laws by our experts</div>
+            <div><span class="checkmark">&#10003;</span>&nbsp;&nbsp;&nbsp;NEW poster shipped whenever changes occur</div>
+            <div><span class="checkmark">&#10003;</span>&nbsp;&nbsp;&nbsp;No restriction on the number of posters shipped</div>
+            <div><span class="checkmark">&#10003;</span>&nbsp;&nbsp;&nbsp;Backed by Our Unlimited Compliance Guarantee!</div>
+        </div>
+
+        <div class="learn-cpp">
+            <img src="~/images/protection.png">
+            <div>
+                <a href="https://www.laborlawcenter.com/compliance-protection-plan/"><button class="open-sans">Learn About CPP</button></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="advantages open-sans">
+        <div class="rhetorical-question open-sans-bold">What's the online advantage?</div>
+        <div class="advantages-points">• View active listings</div>
+        <div class="advantages-points">• Make address corrections</div>
+        <div class="advantages-points">• Add new locations</div>
+        <div class="advantages-points">• Monitor shipping activity</div>
+    </div>
+
+    <div class="copyright open-sans">
+        <div class="copyright-message">&copy; OutSolve Labor Law Center @DateTime.UtcNow.Year. All Rights Reserved..</div>
+        <div class="phone-assistance">For assistance, please call us at 1-800-745-9970</div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/js/features/login.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new Login(@Html.Raw(Json.Serialize(Model)));
+            });
+    </script>
+}

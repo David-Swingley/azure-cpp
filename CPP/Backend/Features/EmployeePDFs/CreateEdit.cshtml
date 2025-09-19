@@ -1,0 +1,96 @@
+﻿@model CPP.Data.Business.CustomerEmployeePDFs.CustomerEmployeePDF
+
+@{
+    ViewData["Entity"] = "Employee PDF";
+    ViewData["ID"] = Model.Email;
+    ViewData["Descriptor"] = "Edit employee pdf details";
+
+    var customers = await Cache.LoadAsync(CacheKeys.CustomersCpp);
+    var states = await Cache.LoadAsync(CacheKeys.States);
+}
+
+<partial name="PageHeader" />
+
+<div class="panel">
+    <div class="form-panel">
+        <form>
+            <pix-id asp-for="EmployeePDFId" class="master" />
+            <div class="row">
+                <div class="col">
+                    <div class="form-element">
+                        <label>Customer: <abbr title="required">*</abbr></label>
+                        <pix-select asp-for="CustomerId" allow-search="true" asp-items="@customers.Select(x => new SelectListItem{Text = x.Text, Value = x.Value})">
+                            <option value="">Please select a customer</option>
+                        </pix-select>
+                    </div>
+                </div>
+                <div class="col x3"></div>
+            </div>
+            <div class="row">
+                <div class="col">
+                    <div class="form-element">
+                        <label>Name:</label>
+                        <pix-input asp-for="Name" />
+                    </div>
+                </div>
+                <div class="col x3"></div>
+            </div>
+            <div class="row">
+                <div class="col x2">
+                    <div class="form-element">
+                        <label>Email: <abbr title="required">*</abbr></label>
+                        <pix-input asp-for="Email" />
+                    </div>
+                </div>
+                <div class="col x2"></div>
+            </div>
+            <div class="row">
+                <div class="col x2" style="display: flex; flex-direction: row;">
+                    <div class="form-element" style="width: 200px; min-width:200px;">
+                        <label>Company PDF Renewal Date:</label>
+                        <pix-input asp-for="RenewalDate" required/>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col x2">
+                    <div class="form-element">
+                        <label>English Telecommute Poster State(s):</label>
+
+                        <select required multiple="multiple" name="itemsSelectEnglish" id="itemsSelectEnglish">
+                            @foreach (var item in states) {
+                                <option value="@item.Value">@item.Text</option>
+                            }
+                        </select>
+
+                    </div>
+                </div>
+                <div class="col x2">
+                    <div class="form-element">
+                        <label>Spanish Telecommute Poster State(s):</label>
+
+                        <select required multiple="multiple" name="itemsSelectSpanish" id="itemsSelectSpanish">
+                            @foreach (var item in states) {
+                                <option value="@item.Value">@item.Text</option>
+                            }
+                        </select>
+
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+
+@section scripts {
+    <script src="~/js/features/customers.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new EmployeePDFEdit(@Html.Raw(Json.Serialize(Model)));
+            });
+    </script>
+}

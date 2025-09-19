@@ -1,0 +1,31 @@
+<div id="company-header" class="company-header center-block open-sans company-header-my-account">
+
+</div>
+
+<div id="nav-bar-view-list" class="nav-bar open-sans" style="display: none;">
+
+</div>
+
+<div class='renewal-confirmation-container'>
+    Thank you for renewing! You should receive an email shortly regarding the details of the renewal.
+    If you would like to go to the homepage, click <a href='/homepage' style='color: blue;'>here</a>.
+</div>
+
+@section scripts {
+
+
+    <script>
+        const { email } = new CookieHandler().getCookies();
+        console.log(new CookieHandler().getCookies())
+        if (email){
+            new CompanyHeader();
+            document.getElementsByClassName("nav-bar")[0].style.display = "block";
+            new NavBar(false, false);
+        }else {
+            window.localStorage.clear()
+            new CookieHandler().deleteAllCookies();
+            window.location = window.location.origin;
+        }
+    </script>
+}
+

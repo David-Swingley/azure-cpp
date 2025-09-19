@@ -1,0 +1,32 @@
+﻿@{
+    ViewData["Entity"] = "Users";
+    ViewData["Descriptor"] = "Create, view and manage system users";
+}
+
+@section styles {
+    <style>
+    .grid-placeholder {
+        height: calc(100% - 130px);
+    }
+    </style>
+}
+
+
+<partial name="PageHeader" />
+
+<div class="search-placeholder"></div>
+
+<div class="grid-placeholder">
+    <div class="grid ag-theme-balham"></div>
+</div>
+
+@section scripts {
+    <script src="~/js/features/security/users.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new UserSearch(@Html.Raw(Model));
+            });
+    </script>
+}

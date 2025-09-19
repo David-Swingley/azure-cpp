@@ -1,0 +1,23 @@
+﻿@{
+    ViewData["Entity"] = "Roles";
+    ViewData["Descriptor"] = "Create, view and manage system roles";
+}
+
+<partial name="PageHeader" />
+
+<div class="search-placeholder"></div>
+
+<div class="grid-placeholder">
+    <div class="grid ag-theme-balham"></div>
+</div>
+
+@section scripts {
+    <script src="~/js/features/security/roles.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new RoleSearch(@Html.Raw(Model));
+            });
+    </script>
+}

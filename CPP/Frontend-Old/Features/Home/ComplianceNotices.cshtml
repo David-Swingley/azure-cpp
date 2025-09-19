@@ -1,0 +1,39 @@
+<div id="company-header" class="company-header center-block open-sans company-header-my-account">
+    
+</div>
+
+<div id="nav-bar-view-list" class="nav-bar open-sans">
+
+</div>
+
+<div class="static-page-container compliance-notices-container open-sans">
+
+    <div class="static-page-container open-sans" id="top">
+        <div id="compliance-notices-header" class="static-page-header">Compliance Notices</div>
+
+
+        <div id="compliance-notices" class="compliance-notices-container">
+
+        </div>
+
+    </div>
+
+    <div class="copyright open-sans">
+        <div class="copyright-message">&copy; OutSolve Labor Law Center @DateTime.UtcNow.Year. All Rights Reserved.</div>
+        <div class="phone-assistance">For assistance, please call us at 1-800-745-9970</div>
+    </div>
+
+</div>
+			    
+@section scripts {
+
+    <script src="~/js/features/stateselector.js" asp-append-version="true"></script>
+    <script src="~/js/features/compliancenotices.js" asp-append-version="true"></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                const complianceNotices = new ComplianceNotices(@Html.Raw(Json.Serialize(Model)));
+            });
+    </script>
+}

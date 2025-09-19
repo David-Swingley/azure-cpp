@@ -1,0 +1,336 @@
+﻿@using CPP.Data.Business.Customers
+
+@model Customer
+
+@{
+    Layout = "_LayoutMultiOrder";
+
+    ViewData["Entity"] = "Customer";
+    ViewData["ID"] = Model.Name;
+    ViewData["Descriptor"] = "Edit customer details";
+
+    var shippingMethods = await Cache.LoadAsync(CacheKeys.ShippingMethods);
+    var planYears = await Cache.LoadAsync(CacheKeys.PlanYears);
+    var billingTerms = await Cache.LoadAsync(CacheKeys.BillingTerms);
+    var installmentFrequencies = await Cache.LoadAsync(CacheKeys.InstallmentFrequencies);
+    var invoiceFrequency = await Cache.LoadAsync(CacheKeys.InvoiceFrequency);
+
+    var create = ViewContext.RouteData.Values["Action"]?.ToString() == "Create";
+
+    @if (create)
+    {
+        Model.SystemOrigin = SystemOrigin.Multi.ToInt();
+    }
+}
+
+
+<partial name="PageHeader" />
+
+<div class="panel">
+    <div class="form-panel">
+        <form>
+            <pix-id asp-for="CustomerId" class="master" />
+            <div class="row">
+                <div class="col x2">
+                    <div class="form-element">
+                        <label>Name:</label>
+                        <pix-input asp-for="Name" />
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="form-element">
+                        <label>Send Renewal Emails: <abbr title="required">*</abbr></label>
+                        <pix-toggle asp-for="EmailRenewals" />
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="form-element">
+                        <label>Send Tracking Update Emails: <abbr title="required">*</abbr></label>
+                        <pix-toggle asp-for="EmailTracking" />
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="form-element">
+                        <label>Bill-to Email: <abbr title="required">*</abbr></label>
+                        <pix-input asp-for="BillToEmail" type="email" required="True" />
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col x2">
+                    <div class="form-element">
+                        <label>Memo:</label>
+                        <pix-input asp-for="Memo" />
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="form-element">
+                        <label>Send Shipment Emails: <abbr title="required">*</abbr></label>
+                        <pix-toggle asp-for="EmailShipments" />
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="form-element">
+                        <label>Is Pro-Rated: <abbr title="required">*</abbr></label>
+                        <pix-toggle asp-for="IsProRated" />
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="form-element">
+                        <label>Bill-to Email CC: #1</label>
+                        <pix-input asp-for="BillToEmailCC1" type="email"/>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col">
+                    <div class="form-element">
+                        <label>Default Shipping Method: <abbr title="required">*</abbr></label>
+                        <pix-select asp-for="DefaultShippingCarrier" asp-items="@shippingMethods.Select(x => new SelectListItem{Text = x.Text, Value = x.Value})">
+                            <option value="">Please select a shipping company</option>
+                        </pix-select>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="form-element">
+                        <label>Customer Type: <abbr title="required">*</abbr></label>
+                        <pix-select asp-for="CustomerType" asp-items="@Enum.GetValues<CustomerType>().Select(t => new SelectListItem { Text = t.ToString(), Value = t.ToInt().ToString() })">
+                            <option value="">Please select a customer type</option>
+                        </pix-select>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="form-element">
+                        <label>Require Approval: <abbr title="required">*</abbr></label>
+                        <pix-toggle asp-for="RequireReplacementApproval" />
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="form-element">
+                        <label>Use Auto Add-ons: <abbr title="required">*</abbr></label>
+                        <pix-toggle asp-for="UseAutoAddons" />
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="form-element">
+                        <label>Bill-to Email CC: #2</label>
+                        <pix-input asp-for="BillToEmailCC2" type="email" />
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col x2">
+                    <div class="flex">
+                        <div class="form-element" style="width:100px;">
+                            <label>Intranet Key:</label>
+                            <pix-input asp-for="IntranetKey" />
+                        </div>
+                        <div class="form-element" style="width:100px;">
+                            <label>Custom Code:</label>
+                            <pix-input asp-for="CustomCode" />
+                        </div>
+                        <div class="form-element" style="width:100px;">
+                            <label>Sales Rep: <abbr title="required">*</abbr></label>
+                            <pix-input asp-for="SalesRep" />
+                        </div>
+                        <div class="form-element" style="width:150px;">
+                            <label>Subscription End Date:</label>
+                            <pix-input asp-for="SubscriptionEndDate" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="form-element" style="width: 120px;">
+                        <label>Default Plan Year:</label>
+                        <pix-select tabindex="10" asp-for="DefaultPlanYear" asp-items="@planYears.Select(x => new SelectListItem{Text = x.Text, Value = x.Value})">
+                            <option value="">Please select a plan year</option>
+                        </pix-select>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="form-element">
+                        <label>Is Distributor: <abbr title="required">*</abbr></label>
+                        <pix-toggle asp-for="IsDistributor" />
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="form-element">
+                        <label>Bill-to Email CC: #3</label>
+                        <pix-input asp-for="BillToEmailCC3" type="email"/>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col x3">
+                    <div class="flex">
+                        <div class="form-element" style="width: 200px">
+                            <label>Invoice Frequency: <abbr title="required">*</abbr></label>
+                            <pix-select asp-for="InvoiceFrequency" asp-items="@invoiceFrequency.Select(x => new SelectListItem{Text = x.Text, Value = x.Value})">
+                                <option value="">Please select an invoice frequency</option>
+                            </pix-select>
+                        </div>
+                        <div class="form-element">
+                            <label>By Location: <abbr title="required">*</abbr></label>
+                            <pix-toggle asp-for="ConsolidatedByLocation" />
+                        </div>
+                        <div class="form-element">
+                            <label>By Address Group: <abbr title="required">*</abbr></label>
+                            <pix-toggle asp-for="ConsolidatedByAddressGroup" />
+                        </div>
+                        <div class="form-element">
+                            <label>By Purchase Order: <abbr title="required">*</abbr></label>
+                            <pix-toggle asp-for="ConsolidatedByPurchaseOrder" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="form-element">
+                        <label>Manual Upload: <abbr title="required">*</abbr></label>
+                        <pix-toggle asp-for="ManualUpload" />
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="form-element">
+                        <label>Bill-to Email CC: #4</label>
+                        <pix-input asp-for="BillToEmailCC4" type="email" />
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col x3">
+                    <div class="flex">
+                        <div class="form-element" style="width: 200px">
+                            <label>Billing Terms: <abbr title="required">*</abbr></label>
+                            <pix-select asp-for="BillingTermId" asp-items="@billingTerms.Select(x => new SelectListItem{Text = x.Text, Value = x.Value})">
+                                <option value="">Please select billing terms</option>
+                            </pix-select>
+                        </div>
+                        <div class="form-element" style="width: 200px">
+                            <label>Installment Frequency: <abbr title="required">*</abbr></label>
+                            <pix-select asp-for="InstallmentFrequency" asp-items="@installmentFrequencies.Select(x => new SelectListItem{Text = x.Text, Value = x.Value})">
+                                <option value="">Please select Installment Frequency</option>
+                            </pix-select>
+                        </div>
+                        <div class="form-element" style="width: 200px;">
+                            <label>Outsolve Id:</label>
+                            <pix-input asp-for="OutsolveId" />
+                        </div>
+                        <div class="form-element" style="width: 200px;">
+                            <label>Blanket PO:</label>
+                            <pix-input asp-for="BlanketPurchaseOrder" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="form-element" style="width:100px;">
+                        <label>System Origin: <abbr title="required">*</abbr></label>
+                        @if (create)
+                        {
+                            <pix-select asp-for="SystemOrigin" asp-items="@Enum.GetValues<SystemOrigin>().Select(t => new SelectListItem { Text = t.ToString(), Value = t.ToInt().ToString() })">
+                                <option value="">Please select a system origin</option>
+                            </pix-select>
+                        }
+                        else
+                        {
+                            <pix-select asp-for="SystemOrigin" asp-items="@Enum.GetValues<SystemOrigin>().Select(t => new SelectListItem { Text = t.ToString(), Value = t.ToInt().ToString() })" disabled>
+                                <option value="">Please select a system origin</option>
+                            </pix-select>
+                        }
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="form-element">
+                        <label>Bill-to Email CC: #5</label>
+                        <pix-input asp-for="BillToEmailCC5" type="email" />
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col x5">
+                    <div class="form-element">
+                        <label>Notes:</label>
+                        <pix-text-area asp-for="Notes" />
+                    </div>
+                </div>
+            </div>
+            <div class="row spacer"></div>
+            @if (create)
+            {
+                <div class="row" style="display: none;">
+                    <div class="col x4">
+                        <div class="section-title">Upload Initial Locations (and Pricing if included below):</div>
+                    </div>
+                </div>
+                <div class="row" style="display: none;">
+                    <div class="col x2">
+                        <div class="form-element">
+                            <label>CSV File: <abbr title="required">*</abbr></label>
+                            <input type="file" id="file" />
+                        </div>
+                    </div>
+                    <div class="col x2" style="flex-direction: row; align-content: center; align-items: center;">
+                        <button class="form-button" id="validate-button" disabled style="height: 30px; line-height: 10px; margin-top: 1px;">Validate File</button>
+                        <div id="validationMessage" style="font-size: 14px; width: 130px;"></div>
+                    </div>
+                </div>
+                <div class="row" style="display: none;">
+                    <div class="col x4">
+                        <div class="form-element">
+                            <label>Include Pricing:</label>
+                            <pix-toggle asp-for="UploadPricing" />
+                        </div>
+                    </div>
+                </div>
+                <div class="row spacer" style="display: none;"></div>
+                <div class="row">
+                    <div class="col x4">
+                        <div class="title">Setup Initial Admin User:</div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col">
+                        <div class="form-element">
+                            <label>Name:</label>
+                            <pix-input asp-for="InitialUserName" />
+                        </div>
+                    </div>
+                    <div class="col x3"></div>
+                </div>
+                <div class="row">
+                    <div class="col x2">
+                        <div class="form-element">
+                            <label>Email/Login:</label>
+                            <pix-input asp-for="InitialUserEmail" />
+                        </div>
+                    </div>
+                    <div class="col x2"></div>
+                </div>
+                <div class="row">
+                    <div class="col">
+                        <div class="form-element">
+                            <label>Password:</label>
+                            <pix-input asp-for="InitialUserPassword" />
+                        </div>
+                    </div>
+                    <div class="col x3"></div>
+                </div>
+            }
+        </form>
+    </div>
+</div>
+
+
+
+@section scripts {
+    <script src="~/js/features/customers.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new CustomerEdit(
+                    @Html.Raw(Json.Serialize(Model)),
+                    "multi"
+                );
+            });
+    </script>
+}

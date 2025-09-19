@@ -1,0 +1,60 @@
+﻿
+@section styles{
+    <style>
+
+    </style>
+}
+
+
+    <div class="page-title">All Active Locations</div>
+
+    <div class="page-messages">
+        <div class="message">
+            <div class="icon">
+                <svg>
+                    <use xlink:href="/images/icons.svg#info-circle"></use>
+                </svg>
+            </div>
+            <p>This page lists all of your active locations enrolled in the Compliance Protection Plan.  If you recently added a location to your account, the location's status will be 'New' until the order has been processed and shipped. To modify a location, click on the 'Edit' icon.  To inactivate a location, click on the 'Remove' icon.</p>
+        </div>
+    </div>
+
+    <div class="table-bar">
+        <div class="left" style="display: flex;">
+            <div class="form-element" style="width: auto;margin-right: 20px;">
+                <input type="text" id="quick-search-input" placeholder="Type to search any column..." style="padding: 3px 5px; width: 400px;" />
+            </div>
+            <div class="radio-toggle" style="margin-bottom: 0; margin-right: 20px;">
+                <input type="radio" name="statusToggle" id="activeActive" value="2" checked="checked" />
+                <label for="activeActive">Active</label>
+                <input type="radio" name="statusToggle" id="activeInactive" value="0" />
+                <label for="activeInactive">Inactive</label>
+            </div>
+            <select name="sortSelect" id="sortSelect" required>
+                <option value="">Sort By:</option>
+                <option value='SA'>State - Asc</option>
+                <option value='SD'>State - Desc</option>
+            </select>
+        </div>
+        <div class="right">
+            <div>
+                <button class="table-bar-button blue last" id="export-button">Export</button>
+            </div>
+        </div>
+    </div>
+    <div class="grid-placeholder">
+        <div class="grid ag-theme-balham"></div>
+    </div>
+
+
+@section scripts {
+    <script src="~/js/locations.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new ViewLocations(@Html.Raw(Json.Serialize(Model)));
+            });
+    </script>
+}
+

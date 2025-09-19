@@ -1,0 +1,524 @@
+﻿@using CPP.Data.Business.Customers
+@using CPP.Data.Business.MultiOrder
+
+@model Order
+
+@{
+    Layout = "_LayoutMultiOrder";
+
+    ViewData["Entity"] = "Manage Quote";
+    ViewData["Descriptor"] = "Edit locations and items";
+
+    var multiOrderItems = await Cache.LoadAsync(CacheKeys.MultiOrderItems);
+    var states = await Cache.LoadAsync(CacheKeys.StatesAndProvinces);
+    var billingTerms = await Cache.LoadAsync(CacheKeys.BillingTerms);
+    var shippingMethods = await Cache.LoadAsync(CacheKeys.ShippingMethods);
+    var installmentFrequencies = await Cache.LoadAsync(CacheKeys.InstallmentFrequencies);
+    var invoiceFrequency = await Cache.LoadAsync(CacheKeys.InvoiceFrequency);
+    var customers = await Cache.LoadAsync(CacheKeys.Customers);
+
+    var isQuote = Model.Status == 1;
+    var hasCustomer = Model.CustomerId.HasValue;
+}
+
+@if (isQuote) {
+    ViewData["ID"] = "Manage Quote";
+}
+else {
+    ViewData["ID"] = "Manage Order";
+}
+
+@section styles {
+    <style>
+        .fulfill-placeholder {
+        }
+
+            .fulfill-placeholder > .location-record {
+                margin-bottom: 40px;
+                border: 1px solid #666;
+                border-top: none;
+            }
+
+                .fulfill-placeholder > .location-record.invalid {
+                    border: 2px solid #df8080;
+                }
+
+                .fulfill-placeholder > .location-record > .master-row {
+                    background: #91a5aa;
+                    padding: 5px 0;
+                    border-top: 1px solid #666;
+                    border-bottom: 1px solid #666;
+                    display: flex;
+                    align-items: center
+                }
+
+                .fulfill-placeholder > .location-record > .detail-row {
+                    background: #f7f7f7;
+                    padding: 5px 20px;
+                    border-bottom: 1px solid #666;
+                    display: flex;
+                    align-items: center;
+                    min-height: 40px;
+                }
+
+                .fulfill-placeholder > .location-record > .footer-row {
+                    padding: 5px 20px;
+                    display: flex;
+                    background: #91a5aa;
+                    min-height: 15px;
+                    border-bottom: none;
+                }
+
+                .fulfill-placeholder > .location-record > .detail-row > .label {
+                    width: 170px;
+                    min-width: 170px;
+                }
+
+                .fulfill-placeholder > .location-record > .detail-row > .detail {
+                    width: 100%;
+                }
+
+        .fulfill-header {
+            background: #dbdbdb;
+            border: 1px solid #666;
+            margin-bottom: 10px;
+            display: flex;
+            padding: 5px 0;
+            color: #333;
+            font-weight: 500;
+        }
+
+            .fulfill-header .form-element {
+                margin-right: 5px;
+                margin-bottom: 0;
+                justify-content: center;
+                padding-left: 5px;
+            }
+
+        .fulfill-placeholder .form-element {
+            margin-right: 5px;
+            margin-bottom: 0;
+        }
+
+            .fulfill-placeholder .form-element.checkBox,
+            .fulfill-header .form-element.checkBox {
+                width: 30px;
+                margin-right: 0;
+            }
+
+            .fulfill-placeholder .form-element.name,
+            .fulfill-header .form-element.name {
+                width: 100%;
+                min-width: 100px;
+                margin-left: 5px;
+            }
+
+            .fulfill-placeholder .form-element.attention,
+            .fulfill-header .form-element.attention {
+                min-width: 200px;
+                width: 200px;
+            }
+
+            .fulfill-placeholder .form-element.address1,
+            .fulfill-header .form-element.address1 {
+                min-width: 200px;
+                width: 200px;
+            }
+
+            .fulfill-placeholder .form-element.address2,
+            .fulfill-header .form-element.address2 {
+                width: 100%;
+                max-width: 100px;
+                min-width: 40px;
+            }
+
+            .fulfill-placeholder .form-element.city,
+            .fulfill-header .form-element.city {
+                width: 120px;
+                min-width: 120px;
+            }
+
+            .fulfill-placeholder .form-element.state,
+            .fulfill-header .form-element.state {
+                width: 50px;
+                min-width: 50px;
+            }
+
+                .fulfill-placeholder .form-element.state > select {
+                    font-family: inherit;
+                    color: #333;
+                    height: 29px;
+                }
+
+                    .fulfill-placeholder .form-element.state > select:disabled {
+                        background: #e3e3e3;
+                        border: 1px solid #ccc;
+                    }
+
+            .fulfill-placeholder .form-element.zip,
+            .fulfill-header .form-element.zip {
+                width: 50px;
+                min-width: 50px;
+            }
+
+            .fulfill-placeholder .form-element.shippingCarrier,
+            .fulfill-header .form-element.shippingCarrier {
+                width: 200px;
+                min-width: 200px;
+            }
+
+
+            .fulfill-placeholder .form-element.shippingCost,
+            .fulfill-header .form-element.shippingCost {
+                width: 100px;
+                min-width: 100px;
+            }
+
+            .fulfill-placeholder .form-element.addressBillingGroup,
+            .fulfill-header .form-element.addressBillingGroup {
+                width: 150px;
+                min-width: 150px;
+            }
+
+            .fulfill-placeholder .form-element.delete,
+            .fulfill-header .form-element.delete {
+                width: 30px;
+                min-width: 30px;
+            }
+
+                .fulfill-placeholder .form-element.delete button {
+                    padding: 0;
+                    background: #eee;
+                    border: none;
+                    cursor: pointer;
+                }
+
+                    .fulfill-placeholder .form-element.delete button:active {
+                        background-color: #ccc;
+                    }
+
+                    .fulfill-placeholder .form-element.delete button svg {
+                        width: 14px;
+                        height: 26px;
+                        fill: #df8080;
+                    }
+
+
+        .fulfill-placeholder .items-grid-container {
+            width: 100%;
+        }
+
+
+        .customer {
+            margin-bottom: 10px;
+        }
+
+
+        .location-bar {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            background: #b1b1b1;
+            border: 1px solid #666;
+            border-bottom: none;
+            height: 32px;
+        }
+
+            .location-bar .text {
+                display: flex;
+                padding-left: 5px;
+                align-items: center;
+                font-weight: bold;
+                color: #fdfdfd;
+                font-size: 16px;
+            }
+
+        #add-location-button {
+            display: flex;
+            align-items: center;
+            font-size: 12px;
+            padding: 5px 8px;
+            width: auto;
+            margin-right: 5px;
+        }
+    </style>
+}
+
+
+<partial name="PageHeader" />
+
+
+<div style="display:flex">
+    <div class="search-placeholder" style="margin-right: 3em;"></div>
+</div>
+
+<div class="form-button-bar" style="justify-content: space-between;">
+    <div style="width: 33%; display: flex; justify-content: start;">
+        <button class="form-button green" id="export-orders-button">Export</button>
+    </div>
+    <div style="width: 33%; display: flex; justify-content: center;">
+        <button class="form-button" id="count-orders-button">Get Item Count</button>
+    </div>
+    <div style="width: 33%; display: flex; justify-content: flex-end;">
+        <button class="form-button purple" id="send-orders-button" style="margin-right: 0;">Send To Processor</button>
+    </div>
+</div>
+
+<div class="form-panel customer">
+    <div class="row">
+        @if (hasCustomer)
+        {
+            <div class="row">
+                <div class="col">
+                    <div class="form-element">
+                        <label>Customer: <abbr title="required">*</abbr></label>
+                        <pix-select asp-for="CustomerId" allow-search="true" asp-items="@customers.Select(x => new SelectListItem { Text = x.Text, Value = x.Value })" disabled>
+                            <option data-placeholder="true" value="">Please select a customer</option>
+                        </pix-select>
+                    </div>
+                </div>
+                <div class="col x3"></div>
+            </div>
+        }
+        <div class="col">
+            <div class="form-element">
+                <label>Customer Name: <abbr title="required">*</abbr></label>
+                <pix-input asp-for="Name"/>
+            </div>
+        </div>
+        <div class="col">
+            <div class="form-element">
+                <label>Quote #: <abbr title="required">*</abbr></label>
+                @if (isQuote)
+                {
+                    <pix-input asp-for="QuoteNumber"/>
+                }
+                else
+                {
+                    <pix-input asp-for="QuoteNumber" disabled/>
+                }
+            </div>
+        </div>
+        <div class="col">
+            <div class="form-element">
+                <label>NetSuite Customer Id: <abbr title="required">*</abbr></label>
+                @if (hasCustomer)
+                {
+                    <input id="netSuiteCustomerId" value="@Model.NetSuiteCustomerId" disabled />
+                }
+                else
+                {
+                    <pix-input asp-for="NetSuiteCustomerId" />
+                }
+            </div>
+        </div>
+        <div class="col x2">
+            <div class="form-element">
+                <label>Special Instructions:</label>
+                <pix-input asp-for="SpecialInstructions"/>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col">
+            <div class="form-element">
+                <label>Bill-to-Email: <abbr title="required">*</abbr></label>
+                <pix-input asp-for="Email" type="email" />
+            </div>
+        </div>
+        <div class="col">
+            <div class="form-element">
+                <label>Phone: <abbr title="required">*</abbr></label>
+                <pix-input asp-for="Phone" />
+            </div>
+        </div>
+        <div class="col">
+            <div class="flex">
+                <div class="form-element" style="width: 100px;">
+                    <label>Sales Rep: <abbr title="required">*</abbr></label>
+                    <pix-input asp-for="SalesRep" />
+                </div>
+                <div class="form-element" style="width: 100px;">
+                    <label>Custom Code:</label>
+                    <pix-input asp-for="CustomCode" />
+                </div>
+            </div>
+        </div>
+        <div class="col x2">
+            <div class="flex">
+                <div class="form-element">
+                    <label>By Location: <abbr title="required">*</abbr></label>
+                    <pix-toggle asp-for="ConsolidatedByLocation" />
+                </div>
+                <div class="form-element">
+                    <label>By Address Group: <abbr title="required">*</abbr></label>
+                    <pix-toggle asp-for="ConsolidatedByAddressGroup" />
+                </div>
+                <div class="form-element">
+                    <label>By Purchase Order: <abbr title="required">*</abbr></label>
+                    <pix-toggle asp-for="ConsolidatedByPurchaseOrder" />
+                </div>
+                <div class="form-element">
+                    <label>Manual Upload: <abbr title="required">*</abbr></label>
+                    <pix-toggle asp-for="ManualUpload" />
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        @if (!isQuote)
+        {
+            <div class="col">
+                <div class="form-element">
+                    <label>Invoice # <abbr title="required">*</abbr></label>
+                    <pix-input asp-for="InvoiceNumber" />
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="col"></div>
+        }
+        <div class="col">
+            <div class="form-element">
+                <label>Customer Type: <abbr title="required">*</abbr></label>
+                <pix-select asp-for="CustomerType" asp-items="@Enum.GetValues<CustomerType>().Select(t => new SelectListItem { Text = t.ToString(), Value = t.ToInt().ToString() })">
+                    <option value="">Please select a customer type</option>
+                </pix-select>
+            </div>
+        </div>
+        <div class="col">
+            <div class="form-element">
+                <label>Bill-to-Email CC #1:</label>
+                <pix-input asp-for="BillToEmailCC1" type="email" />
+            </div>
+        </div>
+        <div class="col">
+            <div class="form-element">
+                <label>Bill-to-Email CC #2:</label>
+                <pix-input asp-for="BillToEmailCC2" type="email" />
+            </div>
+        </div>
+        <div class="col">
+            <div class="form-element">
+                <label>Bill-to-Email CC #3:</label>
+                <pix-input asp-for="BillToEmailCC3" type="email" />
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col">
+            <div class="form-element">
+                <label>Future Ship Date:</label>
+                <pix-input asp-for="DateToShipLater"></pix-input>
+            </div>
+        </div>
+        <div class="col">
+            <div class="form-element">
+                <label>Invoice Frequency: <abbr title="required">*</abbr></label>
+                <pix-select asp-for="InvoiceFrequency" asp-items="@invoiceFrequency.Select(x => new SelectListItem{ Text = x.Text, Value = x.Value })">
+                    <option value="">Please select an invoice frequency</option>
+                </pix-select>
+            </div>
+        </div>
+        <div class="col">
+            <div class="form-element">
+                <label>Bill-to-Email CC #4:</label>
+                <pix-input asp-for="BillToEmailCC4" type="email" />
+            </div>
+        </div>
+        <div class="col">
+            <div class="form-element">
+                <label>Bill-to-Email CC #5:</label>
+                <pix-input asp-for="BillToEmailCC5" type="email" />
+            </div>
+        </div>
+        <div class="col">
+            <div class="form-element">
+                <label>Billing Terms: <abbr title="required">*</abbr></label>
+                <pix-select asp-for="BillingTermId" asp-items="@billingTerms.Select(x => new SelectListItem { Text = x.Text, Value = x.Value })">
+                    <option value="">Please select billing terms</option>
+                </pix-select>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col">
+            <div class="form-element">
+                <label>Purchase Order:</label>
+                <pix-input asp-for="PurchaseOrder" />
+            </div>
+        </div>
+        <div class="col">
+            <div class="form-element">
+                <label>Installment Frequency:</label>
+                <pix-select asp-for="InstallmentFrequency" asp-items="@installmentFrequencies.Select(x => new SelectListItem { Text = x.Text, Value = x.Value })">
+                    <option value="">Please select Installment Frequency</option>
+                </pix-select>
+            </div>
+        </div>
+        <div class="col x2">
+            <div class="form-element">
+                <label>Memo:</label>
+                <pix-input asp-for="Memo" />
+            </div>
+        </div>
+        <div class="col"></div>
+    </div>
+    @if (hasCustomer)
+    {
+        <div class="row">
+            <div class="col x4">
+                <div class="form-element">
+                    <label>Notes:</label>
+                    <textarea id="customerNotes" cols="1" rows="5" disabled>@Model.CustomerNotes</textarea>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<div class="location-bar">
+    <div class="text">Locations</div>
+    <div style="display: flex;align-items: center;">
+        <button class="form-button white" id="add-location-button">
+            <div style="padding-right: 7px;">
+                <span><svg class="table-icon green" style="height: 11px; width: 11px;"><use xlink:href="/images/icons.svg#plus"></use></svg></span>
+            </div>
+            <div>Add Location</div>
+        </button>
+    </div>
+</div>
+
+<div class="fulfill-header">
+    <div class="form-element name">Name</div>
+    <div class="form-element attention">Attention</div>
+    <div class="form-element address1">Address 1</div>
+    <div class="form-element address2">Address 2</div>
+    <div class="form-element city">City</div>
+    <div class="form-element state">State</div>
+    <div class="form-element zip">Zip</div>
+    <div class="form-element shippingCarrier">Shipping Method</div>
+    <div class="form-element shippingCost">Shipping Cost</div>
+    <div class="form-element addressBillingGroup">Address Billing Group</div>
+    <div class="form-element delete">&nbsp;</div>
+</div>
+
+<div class="fulfill-placeholder"></div>
+
+@section scripts {
+    <script src="~/js/features/multiOrderOrders.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new MultiOrderOrderEdit(
+                    @Html.Raw(Json.Serialize(Model)),
+                    "edit",
+                    @Html.Raw(Json.Serialize(multiOrderItems)),
+                    @Html.Raw(Json.Serialize(states)),
+                    @Html.Raw(Json.Serialize(shippingMethods))
+                );
+            });
+    </script>
+}

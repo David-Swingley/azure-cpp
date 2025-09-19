@@ -1,0 +1,56 @@
+<div id="company-header" class="company-header center-block open-sans company-header-my-account">
+
+</div>
+
+<div class="nav-bar open-sans">
+
+</div>
+
+<div class="list-locations-notes">
+
+    <div class="if-recently-added-note">
+        <span class="open-sans-bold">Note:</span> If you recently added an address to your
+        Compliance Protection Plan, the site status
+        will be new until the order has been processed
+        and shipped. Addresses added that can not be
+        shipped due to the indicated ship date specified
+        by you will remain as new until the order has been shipped.
+    </div>
+
+    <div class="marked-bad-address-note">
+        Shipments marked ‘Bad Address’ and shaded red
+        were sent to the address listed but were returned
+        to us as undeliverable. If a correct address
+        is not provided, we will not ship out future
+        replacement posters to those addresses.
+    </div>
+
+</div>
+
+<div class="grid-plus-options-container">
+    <div id="grid-headings" class="grid-headings"></div>
+
+    <div class="address-grid-container grid-container">
+        <div id="locations-list-grid" class="tables ag-theme-balham"></div>
+    </div>
+
+    <div class="copyright open-sans modified-copyright">
+        <div class="copyright-message">&copy; OutSolve Labor Law Center @DateTime.UtcNow.Year. All Rights Reserved.</div>
+        <div class="phone-assistance">For assistance, please call us at 1-800-745-9970</div>
+    </div>
+</div>
+
+@section scripts {
+
+    <script src="~/js/features/gridheadings.js" asp-append-version="true"></script>
+    <script src="~/js/features/table.js" asp-append-version="true"></script>
+    <script src="~/js/features/addresstable.js" asp-append-version="true"></script>
+    <script src="~/js/features/locationslist.js" asp-append-version="true"></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                const homepage = new LocationsList(@Html.Raw(Json.Serialize(Model)));
+            });
+    </script>
+}

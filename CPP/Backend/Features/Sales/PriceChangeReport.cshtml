@@ -1,0 +1,69 @@
+@model CPP.Data.Business.Sales.RenewalReportRequest
+
+@{
+ViewData["Entity"] = "Price Change Report";
+ViewData["Descriptor"] = "View price changes";
+
+var customers = await Cache.LoadAsync(CacheKeys.CustomersCpp);
+var salesReps = await Cache.LoadAsync(CacheKeys.SalesReps);
+}
+
+@section styles{
+<style>
+    .grid-placeholder {
+        height: calc(100% - 230px);
+    }
+</style>
+}
+
+<partial name="PageHeader" />
+
+<div class="form-panel" style="padding: 0; border: none;">
+
+    <div style="display:flex;">
+        <div class="form-element" style="width: 280px;margin-right: 3em;">
+            <label>Customer: <abbr title="required"></abbr></label>
+            <pix-select asp-for="CustomerId" allow-search="true" asp-items="@customers.Select(x => new SelectListItem{Text = x.Text, Value = x.Value})">
+                <option data-placeholder="true" value="">Please select a customer</option>
+            </pix-select>
+        </div>
+        <div class="form-element" style="width: 200px;margin-right: 3em;">
+            <label>Sales Rep:</label>
+            <pix-select asp-for="SalesRep" allow-search="true" asp-items="@salesReps.Select(x => new SelectListItem{Text = x.Text, Value = x.Value})">
+                <option data-placeholder="true" value="">Please select a sales rep</option>
+            </pix-select>
+        </div>
+        <div class="form-element">
+            <label>Start Date:</label>
+            <input type="text" id="startDate" style="width: 100px;" />
+        </div>
+        <div class="form-element">
+            <label>End Date:</label>
+            <input type="text" id="endDate" style="width: 100px;" />
+        </div>
+    </div>
+</div>
+
+<div class="form-button-bar" style="margin-top: 10px;">
+    <div class="col1"><button class="form-button green" id="export-button" disabled>Export</button></div>
+    <div class="col2">
+    </div>
+    <div class="col3">
+        <button class="form-button orange" id="run-report-button" style="margin-right: 0;">Run Report</button>
+    </div>
+</div>
+
+<div class="grid-placeholder" style="display: none;">
+    <div class="grid ag-theme-balham"></div>
+</div>
+
+@section scripts {
+<script src="~/js/features/sales.js" asp-append-version="true" async></script>
+
+<script>
+    app.queue.push(
+        function () {
+            new PriceChangeReport(@Html.Raw(Json.Serialize(Model)));
+        });
+</script>
+}

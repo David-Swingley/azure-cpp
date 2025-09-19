@@ -1,0 +1,333 @@
+﻿@model CPP.Frontend.Options.CompletePostersOptions
+
+@{
+    string key = Context.Request.Query["key"].ToString();
+
+    bool isRegions = string.Equals(key, "regions", StringComparison.OrdinalIgnoreCase);
+    bool isRaisingCanes = string.Equals(key, "raisingcanes", StringComparison.OrdinalIgnoreCase);
+
+    string AppendModifier(bool append, string customerKey) =>
+        append ? $"-{customerKey}".ToLower().Trim() : string.Empty;
+}
+
+@if (Model.States.Count > 0) {
+    <div class="quick-links">
+        <div class="title">Quick Jump:</div>
+        <select name="quickLinkSelect" id="quickLinkSelect" required>
+            <option value="">Please select a state:</option>
+            @foreach (var state in Model.States) {
+
+                <option value='@state.Abbr'>@state.Name</option>
+            }
+            <option value='FP'>Federal Poster</option>
+            <option value='FFCRA'>FFCRA Notice</option>
+            <option value='FC'>Federal Contractors</option>
+        </select>
+    </div>
+}
+
+@foreach (var state in Model.States)
+{
+    bool showCompletePosterEnglish = true;
+    bool showCompletePosterSpanish = true;
+    bool showStatePosterEnglish = true;
+    bool showStatePosterSpanish = true;
+
+    if (string.Equals(state.Abbr, "PR"))
+    {
+        showCompletePosterEnglish = false;
+        showStatePosterEnglish = false;
+    }
+
+    if (string.Equals(state.Abbr, "VI"))
+    {
+        showCompletePosterSpanish = false;
+        showStatePosterEnglish = false;
+        showStatePosterSpanish = false;
+    }
+
+    <div class="poster-container">
+
+        <div class="poster-info">
+            <div class="poster">
+                <div class="name @state.Abbr">@state.Name</div>
+                <div class="poster-image">
+                    <img src="/images/posters/@(state.Abbr)50@(AppendModifier(isRaisingCanes, key)).jpg" alt="@state.Name Poster"/>
+                </div>
+                <div class="download-poster">Download Poster</div>
+                <div class="download-types">
+                    @if (showCompletePosterEnglish)
+                    {
+                        <a class="complete" href="/pdfs/@(state.Abbr)50_NONNLRA@(AppendModifier(isRaisingCanes, key)).pdf" target="_blank">
+                            <div class="download-link @(showCompletePosterSpanish ? "" : "margin")">
+                                <img src="/images/download-icon.svg"/>
+                                Complete Labor Law Poster - English
+                            </div>
+                        </a>
+                    }
+                    
+                    @if (showCompletePosterSpanish)
+                    {
+                        <a class="complete" href="/pdfs/@(state.Abbr)50SP_NONNLRA@(AppendModifier(isRaisingCanes, key)).pdf" target="_blank">
+                            <div class="download-link margin">
+                                <img src="/images/download-icon.svg"/>
+                                Complete Labor Law Poster - Spanish
+                            </div>
+                        </a>
+                    }
+                    
+                    @if (showStatePosterEnglish)
+                    {
+                        <a href="/pdfs/@(state.Abbr)60_STATE@(AppendModifier(isRaisingCanes, key)).pdf" target="_blank">
+                            <div class="download-link">
+                                <img src="/images/download-icon.svg"/>
+                                State Labor Law Poster - English
+                            </div>
+                        </a>
+                    }
+
+                    @if (showStatePosterSpanish)
+                    {
+                        <a href="/pdfs/@(state.Abbr)60SP_STATE@(AppendModifier(isRaisingCanes, key)).pdf" target="_blank">
+                            <div class="download-link">
+                                <img src="/images/download-icon.svg"/>
+                                State Labor Law Poster - Spanish
+                            </div>
+                        </a>
+                    }
+                </div>
+            </div>
+            <div class="requirements">
+                <div class="heading">
+                    The Complete @state.Name Labor Law Poster includes the following:
+                </div>
+                <div class="state-heading">
+                    @state.Name (@state.Abbr) State Posting Requirements:
+                </div>
+                <ul class="state-requirements">
+                    @foreach (var req in state.StateRequirements)
+                    {
+                        <li>@req</li>
+                    }
+                </ul>
+                <div class="federal-heading">
+                    Federal Posting Requirements:
+                </div>
+                <ul class="federal-requirements">
+                    <li>Equal Employment Opportunity is the Law</li>
+                    <li>Federal Minimum Wage</li>
+                    <li>USERRA - Uniformed Services Employment and Reemployment Rights Act</li>
+                    <li>OSHA - Job Safety & Health Protection</li>
+                    <li>Employee Polygraph Protection Act</li>
+                    <li>Family and Medical Leave Act</li>
+                </ul>
+            </div>
+            <div class="revision">
+                <div class="title">Latest Revision Date</div>
+                <div class="date">@state.RevisionDate</div>
+                <div class="english-code">
+                    <div>English:</div>
+                    <img src="/images/poster-codes/@(state.Abbr)50.jpg">
+                </div>
+                @if (state.Abbr != "VI")
+                {
+                    <div class="spanish-code">
+                        <div>Spanish:</div>
+                        <img src="/images/poster-codes/@(state.Abbr)50SP.jpg">
+                    </div>
+                }
+                <div class="code-text">
+                    The revision code can be found on the bottom right corner of your poster
+                </div>
+            </div>
+        </div>
+        @if (state.ExtraDownloads.Count > 0)
+        {
+            <div class="extra-downloads">
+                <div class="title">
+                    @state.Name Specific Posters
+                </div>
+                <div class="extra-link-container">
+                    @foreach (var link in state.ExtraDownloads)
+                    {
+                        <div class="extra-link">
+                            <a href="/pdfs/FED@(link.PosterNum)@(AppendModifier(isRaisingCanes, key)).pdf" target="_blank">
+                                @link.Name
+                            </a>
+                            <div>(@link.Restriction)</div>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+        <a class="return-to-top" href="#top">Back To Top</a>
+
+    </div>
+}
+
+
+<div class="poster-container">
+    <div class="poster-info">
+        <div class="poster">
+            <div class="name FP">Federal Poster</div>
+            <div class="poster-image">
+                <img src="/images/posters/federal-poster.jpg" alt="Federal Poster" />
+            </div>
+            <div class="download-poster">Download Poster</div>
+            <div class="download-types">
+                <a href="/pdfs/federal.pdf" target="_blank">
+                    <div class="download-link">
+                        <img src="/images/download-icon.svg" />
+                        Federal Labor Law Poster - English
+                    </div>
+                </a>
+                <a href="/pdfs/federalsp.pdf" target="_blank">
+                    <div class="download-link">
+                        <img src="/images/download-icon.svg" />
+                        Federal Labor Law Poster - Spanish
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="requirements">
+            <div class="heading">
+                The Federal Labor Law Poster includes the following:
+            </div>
+            <div class="federal-heading">
+                Federal Posting Requirements:
+            </div>
+            <ul class="federal-requirements">
+                <li>Equal Employment Opportunity is the Law</li>
+                <li>Federal Minimum Wage</li>
+                <li>USERRA - Uniformed Services Employment and Reemployment Rights Act</li>
+                <li>OSHA - Job Safety & Health Protection</li>
+                <li>Employee Polygraph Protection Act</li>
+                <li>Family and Medical Leave Act</li>
+                <li>Anti-Discrimination Notice Poster</li>
+                <li>IRS Withholding Notice Poster</li>
+                <li>Payday Notice</li>
+            </ul>
+        </div>
+        <div class="revision">
+            <div class="title">Latest Revision Date</div>
+            <div class="date">@(Model.Federal?.RevisionDate ?? "07/2023")</div>
+            <div class="english-code">
+                <div>English:</div>
+                <img src="/images/poster-codes/F02.jpg">
+            </div>
+            <div class="spanish-code">
+                <div>Spanish:</div>
+                <img src="/images/poster-codes/F02SP.jpg">
+            </div>
+            <div class="code-text">
+                The revision code can be found on the bottom right corner of your poster
+            </div>
+        </div>
+    </div>
+    <a class="return-to-top" href="#top">Back To Top</a>
+</div>
+
+@*<div class="poster-container">
+    <div class="poster-info">
+        <div class="poster">
+            <div class="name FFCRA">FFCRA Notice</div>
+            <div class="poster-image">
+                <img src="/images/posters/ffcra-notice.jpg" alt="FFCRA Notice" />
+            </div>
+            <div class="download-poster">Download Poster</div>
+            <div class="download-types">
+                <a href="/pdfs/ffcra.pdf" target="_blank">
+                    <div class="download-link">
+                        <img src="/images/download-icon.svg" />
+                        FFCRA Notice - Bilingual
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="requirements">
+            <div class="heading">
+                The Families First Coronavirus Response Act(FFCRA) Notice includes the following:
+            </div>
+            <div class="federal-heading">
+                This is a mandatory notice that all employers with less than 500 employees must post. Just Released 03/18/2020
+            </div>
+            <p>In response to the outbreak of the Coronavirus (COVID-19), the federal government enacted legislation requiring certain employers to provide their employees with paid sick leave and expanded family and medical leave for reasons related to COVID-19</p>
+            <ul class="federal-requirements">
+                <li>The Department of Labor requires all employers with less than 500 employees to post the FFCRA Poster conspicuously in an area frequented by employees</li>
+                <li>The FFCRA Poster outlines paid leave entitlements, eligibility criteria, and qualifying reasons for leave related to COVID-19</li>
+                <li>Ensure employees are aware of their entitlements under the new law and be in compliance with federal posting regulations by displaying the FFCRA Poster</li>
+            </ul>
+        </div>
+        <div class="revision">
+            <div class="title">Latest Revision Date</div>
+            <div class="date">04/2020</div>
+        </div>
+    </div>
+    <a class="return-to-top" href="#top">Back To Top</a>
+</div>*@
+
+
+<div class="poster-container">
+    <div class="poster-info">
+        <div class="poster">
+            <div class="name FC">Federal Contractors</div>
+            <div class="poster-image">
+                <img src="/images/posters/federal-contractors@(AppendModifier(isRegions, key)).jpg" alt="Federal Contractors" />
+            </div>
+            <div class="download-poster">Download Poster</div>
+            <div class="download-types">
+                <a href="/pdfs/federalcontractor@(AppendModifier(isRegions, key)).pdf" target="_blank">
+                    <div class="download-link">
+                        <img src="/images/download-icon.svg" />
+                        Federal Contractors Poster - English
+                    </div>
+                </a>
+                <a href="/pdfs/federalcontractorsp@(AppendModifier(isRegions, key)).pdf" target="_blank">
+                    <div class="download-link">
+                        <img src="/images/download-icon.svg" />
+                        Federal Contractors Poster - Spanish
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="requirements">
+            <div class="heading">
+                The Federal Contractors Poster includes the following:
+            </div>
+            <div class="federal-heading">
+                Federal Posting Requirements:
+            </div>
+            <ul class="federal-requirements">
+                <li>Federal Contractor Minimum Wage</li>
+                <li>Pay Transparency Nondiscrimination Provision</li>
+                <li>Paid Sick Leave for Federal Contractors</li>
+                <li>Employee Rights Under The National Labor Relations Act</li>
+                <li>The Equal Employment Opportunity is the Law Notice – Includes GINA Notice</li>
+                <li>OSHA’s Employee Whistle-Blower Rights Notice</li>
+                @{
+                  if (!isRegions) {
+                    <li>Walsh-Healey Public Contracts Act</li>
+                  }
+                }
+                <li>E-verify Notice – English and Spanish</li>
+                <li>You Have The Right To Work – English and Spanish</li>
+            </ul>
+        </div>
+        <div class="revision">
+            <div class="title">Latest Revision Date</div>
+            <div class="date">@(Model.FederalContractors?.RevisionDate ?? "01/2024")</div>
+            <div class="english-code">
+                <div>English:</div>
+                <img src="/images/poster-codes/FC12.jpg">
+            </div>
+            <div class="spanish-code">
+                <div>Spanish:</div>
+                <img src="/images/poster-codes/FC12SP.jpg">
+            </div>
+            <div class="code-text">
+                The revision code can be found on the bottom right corner of your poster
+            </div>
+        </div>
+    </div>
+    <a class="return-to-top" href="#top">Back To Top</a>
+</div>

@@ -1,0 +1,56 @@
+.static-page-container {
+    align-items: center;
+    color: #535353;
+    display: flex;
+    flex-direction: column;
+    margin: 0 auto;
+    margin-top: 50px;
+}
+
+.poster-container {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+}
+
+.static-page-container .static-page-header {
+    color: #F48220;
+    font-size: 21px;
+    margin: 31px auto;
+    text-align: center;
+}
+
+.static-page-container .state-name {
+    color: #06AFDA;
+    font-size: 19px;
+    font-weight: 500;
+    margin-top: 0;
+}
+
+@media only screen and (min-width: 810px) {
+
+    .poster-container {
+        width: 30%;
+    }
+
+    .static-page-container .static-page-header {
+        font-size: 22px;
+    }
+
+    .static-page-container .state-name {
+        font-size: 22px;
+        text-align: center;
+    }
+
+}
+
+@media only screen and (min-width: 1350px) {
+
+    .static-page-container .state-name {
+        font-size: 24px;
+    }
+
+    .static-page-container .static-page-header {
+        font-size: 22px;
+    }
+}

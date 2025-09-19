@@ -1,0 +1,75 @@
+﻿@{
+    Layout = "_LayoutMultiOrder";
+
+    ViewData["Entity"] = "Shipped Orders";
+    ViewData["Descriptor"] = "View and manage shipped orders";
+
+    var states = await Cache.LoadAsync(CacheKeys.StatesAndProvinces);
+    var shippingMethods = await Cache.LoadAsync(CacheKeys.ShippingMethods);
+}
+
+@section styles{
+    <style>
+        .grid-placeholder {
+            height: calc(100% - 215px);
+            min-height: 500px;
+        }
+    </style>
+}
+
+
+<partial name="PageHeader" />
+
+<div style="display:flex">
+    <div class="search-placeholder" style="margin-right: 3em; padding-top: 18px;"></div>
+
+    <div class="radio-toggle" style="padding-top: 18px;padding-bottom: 5px;margin-right: 3em;">
+        <input type="radio" name="dateToggle" id="UploadDate" value="0" checked="checked" />
+        <label for="UploadDate">Upload Date</label>
+        <input type="radio" name="dateToggle" id="ShipDate" value="1" />
+        <label for="ShipDate">Ship Date</label>
+    </div>
+
+    <div class="form-element">
+        <label>Start Date:</label>
+        <input type="text" id="startDate" style="width: 100px;" />
+    </div>
+    <div class="form-element">
+        <label>End Date:</label>
+        <input type="text" id="endDate" style="width: 100px;" />
+    </div>
+</div>
+
+<div class="form-button-bar" style="justify-content: space-between;">
+    <div style="width: 33%; display: flex; justify-content: start;">
+        <button class="form-button green" id="export-orders-button" disabled style="width: 200px;">Export Shipped Orders</button>
+    </div>
+    <div style="width: 33%; display: flex; justify-content: center;">
+        <button class="form-button orange" id="create-reshipment-button" disabled>Reship Order</button>
+    </div>
+    <div style="width: 33%; display: flex; justify-content: flex-end;">
+    </div>
+</div>
+
+<div class="grid-placeholder">
+    <div class="grid ag-theme-balham"></div>
+</div>
+
+<form method="post" target="_blank" name="exportform" style="display: none;">
+    <input type="hidden" name="locationIds" id="locationIds" />
+</form>
+
+@section scripts {
+    <script src="~/js/features/multiOrderOrders.js" asp-append-version="true" async></script>
+
+    <script>
+    app.queue.push(
+        function () {
+            new MultiOrderShippedSearch(
+                @Html.Raw(Json.Serialize(Model)),
+                @Html.Raw(Json.Serialize(states)),
+                @Html.Raw(Json.Serialize(shippingMethods)),
+            );
+        });
+    </script>
+}

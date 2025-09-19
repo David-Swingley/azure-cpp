@@ -1,0 +1,34 @@
+﻿@{
+    ViewData["Entity"] = "Logins";
+    ViewData["Descriptor"] = "Create, view and manage customer logins";
+}
+
+@section styles{
+    <style>
+        .grid-placeholder {
+            height: calc(100% - 130px);
+        }
+    </style>
+}
+
+
+<partial name="PageHeader" />
+
+<div style="display:flex">
+    <div class="search-placeholder" style="margin-right: 3em;"></div>
+</div>
+<div class="grid-placeholder">
+    <div class="grid ag-theme-balham"></div>
+</div>
+
+
+@section scripts {
+    <script src="~/js/features/logins.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new LoginSearch(@Html.Raw(Model));
+            });
+    </script>
+}

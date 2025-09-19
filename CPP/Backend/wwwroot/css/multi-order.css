@@ -1,0 +1,138 @@
+﻿
+header {
+    background-color: #91A5AA;
+}
+
+.pix-dropdown.header-button.show {
+    background: #7b949b;
+}
+
+.user-pic {
+    background-color: #B7C1C4;
+}
+
+.sidebar .title span {
+    color: #D7EDF2;
+}
+
+.page-header > h3 {
+    color: #3C7A8A;
+}
+
+.dashboard-quick-button-container > .buttons a:first-of-type > svg {
+    fill: #91A5AA;
+}
+
+.dashboard-quick-button-container > .title {
+    background: #A1A1A1;
+}
+
+.dashboard-quick-button-container > .buttons a > i.alt {
+    background: #A1A1A1;
+}
+
+.main-menu h3 {
+    background: #91A5AA;
+}
+
+.main-menu > ul > li.active > h3 > a > svg {
+    fill: #91A5AA;
+}
+
+.main-menu ul ul li a.selected {
+    background: #BD75B8;
+}
+
+
+
+.sidebar .dashboard-button a:hover {
+    background: #e1e1e1;
+}
+
+.main-menu ul ul li a.selected:hover {
+    background: #BD75B8;
+}
+
+.main-menu ul ul li a:hover {
+    background: #e1e1e1;
+}
+
+.pix-clock {
+    border-left: 3px solid #999;
+}
+
+.page-header > h3 > .entity-id {
+    color: #6f6f6f;
+}
+
+.search-input-control > button, .file-input-control > button {
+    background-color: #BD75B8;
+}
+
+    .search-input-control > button:hover, .file-input-control > button:hover {
+        background-color: #C4A4C1;
+    }
+
+.search-input-control > .icon > svg, .file-input-control > .icon > svg {
+    fill: #BD75B8;
+}
+
+
+.ag-header-cell[col-id="edit"] .ag-header-cell-label,
+.ag-header-cell[col-id="revert"] .ag-header-cell-label,
+.ag-header-cell[col-id="remove"] .ag-header-cell-label {
+    justify-content: center;
+}
+
+.table-icon {
+    fill: #6497b6;
+    height: 27px;
+    width: 20px;
+}
+
+    .table-icon.red {
+        fill: #df8080;
+    }
+
+    .table-icon.purple {
+        fill: #BD75B8;
+    }
+
+.table-button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    margin-top: 1px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+    .table-button .table-icon {
+        height: 22px;
+    }
+
+    .table-button > div {
+        display: flex;
+        align-items: center;
+    }
+
+        .table-button > div > .text {
+            padding: 0 4px;
+        }
+
+
+.form-button.purple {
+    background-color: #BD75B8;
+}
+
+.form-button.white {
+    background-color: #eee;
+    color: #666;
+}
+
+    .form-button.white:hover {
+        background-color: #fff;
+    }

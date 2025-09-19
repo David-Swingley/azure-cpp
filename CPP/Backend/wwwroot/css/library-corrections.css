@@ -1,0 +1,108 @@
+﻿/*  COMPONENT CORRECTIONS */
+
+.ss-main .ss-single-selected {
+    height: 31px;
+    border: 1px solid #ccc;
+    border-radius: 0;
+}
+
+.ss-main {
+    color: #333;
+}
+
+    .ss-main .ss-single-selected .placeholder .ss-disabled {
+        cursor: default;
+        color: #999;
+    }
+
+    .ss-main .ss-single-selected .ss-deselect {
+        margin: 0 2px 0 4px;
+    }
+
+
+    .ss-main .ss-content .ss-search {
+        padding: 0;
+    }
+
+        .ss-main .ss-content .ss-search input {
+            border: 1px solid #f7f7f7;
+            border-radius: 0;
+            background-color: #ffffff;
+        }
+
+            .ss-main .ss-content .ss-search input:focus {
+                box-shadow: none;
+                background-color: #eaf6f9;
+                border-color: #ccc;
+            }
+
+            .ss-main .ss-content .ss-search input::placeholder {
+                color: #666;
+            }
+
+.ss-single-selected .red {
+    color: #cb9e9e;
+}
+
+
+.ss-main .ss-single-selected .placeholder {
+    line-height: 2em;
+}
+
+
+.ag-theme-balham .ag-header {
+    background-color: #f6f6f6;
+}
+
+.ag-theme-balham .ag-tab-header {
+    background: #f6f6f6;
+}
+
+.ag-theme-balham .ag-side-bar {
+    background-color: #f6f6f6;
+}
+
+.ag-theme-balham .ag-icon-checkbox-checked {
+    color: #888;
+}
+
+.ag-theme-balham .ag-row-odd {
+    background-color: #fcfcfc;
+}
+    .ag-theme-balham .ag-row-odd.ag-row-hover {
+        background-color: #ECF0F1;
+    }
+
+.ag-theme-balham .ag-row-selected,
+.ag-theme-balham .ag-row-selected.ag-row-hover {
+    background-color: #e7f6ff;
+}
+
+
+
+
+.ag-header-cell.center .ag-header-cell-label {
+    margin-left: 14px;
+    justify-content: center;
+}
+
+.ag-theme-balham {
+    color: #333;
+    font-family: Poppins,'Helvetica Neue',Arial,Helvetica,sans-serif;
+}
+
+.ag-theme-balham .ag-header {
+    font-family: Poppins,'Helvetica Neue',Arial,Helvetica,sans-serif;
+}
+
+    .ag-theme-balham .ag-cell {
+        line-height: 29px;
+    }
+
+        .ag-theme-balham .ag-cell a {
+            color: #06afda;
+        }
+
+            .ag-theme-balham .ag-cell a:hover {
+                color: #666;
+            }

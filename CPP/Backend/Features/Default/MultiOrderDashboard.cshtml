@@ -1,0 +1,129 @@
+﻿@{
+    Layout = "_LayoutMultiOrder";
+}
+
+
+
+@{
+    ViewData["Heading"] = "Home";
+    ViewData["Entity"] = "Multi-Order Dashboard";
+}
+
+<partial name="PageHeader" />
+
+<div class="dashboard-quick-buttons">
+
+    <div class="dashboard-quick-button-container" style="width: 300px;">
+        <div class="title">
+            Pre-Sales Quotes
+        </div>
+        <div class="buttons">
+            <a href="/multi-order/quotes/upload">
+                <svg class="icon">
+                    <use xlink:href="/images/icons.svg#clipboard-list"></use>
+                </svg>
+                <i>
+                    <svg>
+                        <use xlink:href="/images/icons.svg#arrow-circle-up"></use>
+                    </svg>
+                </i>
+                <div class="title">
+                    Upload
+                </div>
+            </a>
+            <a href="/multi-order/quotes/">
+                <svg class="icon">
+                    <use xlink:href="/images/icons.svg#file-invoice-dollar"></use>
+                </svg>
+                <i class="alt">
+                    <svg>
+                        <use xlink:href="/images/icons.svg#search"></use>
+                    </svg>
+                </i>
+                <div class="title">
+                    Search
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <div class="dashboard-quick-button-container">
+        <div class="title">
+            Orders to Process
+        </div>
+        <div class="buttons">
+            <a href="/multi-order/orders/">
+                <svg class="icon">
+                    <use xlink:href="/images/icons.svg#dolly"></use>
+                </svg>
+                <i>
+                    <svg>
+                        <use xlink:href="/images/icons.svg#search"></use>
+                    </svg>
+                </i>
+                <div class="title">
+                    Search
+                </div>
+            </a>
+            <a href="/multi-order/shipped/">
+                <svg class="icon">
+                    <use xlink:href="/images/icons.svg#shipping-fast"></use>
+                </svg>
+                <i class="alt">
+                    <svg>
+                        <use xlink:href="/images/icons.svg#search"></use>
+                    </svg>
+                </i>
+                <div class="title">
+                    Shipped Orders
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <div class="dashboard-quick-button-container">
+        <div class="title">
+            Items
+        </div>
+        <div class="buttons">
+            <a href="/multi-order/items">
+                <svg class="icon">
+                    <use xlink:href="/images/icons.svg#store"></use>
+                </svg>
+                <i>
+                    <svg>
+                        <use xlink:href="/images/icons.svg#plus"></use>
+                    </svg>
+                </i>
+                <div class="title">
+                    Items
+                </div>
+            </a>
+            <a href="/multi-order/auto-items">
+                <svg class="icon">
+                    <use xlink:href="/images/icons.svg#sitemap"></use>
+                </svg>
+                <i class="alt">
+                    <svg>
+                        <use xlink:href="/images/icons.svg#plus"></use>
+                    </svg>
+                </i>
+                <div class="title">
+                    Auto Items
+                </div>
+            </a>
+        </div>
+    </div>
+
+
+</div>
+@section scripts {
+    <script src="~/js/features/dashboard.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new Dashboard(@Html.Raw(Json.Serialize(Model)));
+            });
+    </script>
+}

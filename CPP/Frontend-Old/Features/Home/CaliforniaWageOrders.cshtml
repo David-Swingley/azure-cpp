@@ -1,0 +1,108 @@
+<div id="company-header" class="company-header center-block open-sans company-header-my-account">
+    
+</div>
+
+<div id="nav-bar-view-list" class="nav-bar open-sans">
+
+</div>
+
+<div id="california-wage-orders-container" class="static-page-container california-wage-orders-container open-sans">
+
+    <div class="static-page-container open-sans ">
+
+        <div id="california-wage-orders" class="california-wage-orders-container">
+            <div class="state-name ca-wage-orders-header">California Wage Orders</div>
+            <div class="iwc-message">
+                The Industrial Welfare Commission (IWC) Wage 
+                Orders have been recently updated by the 
+                Department of Industrial Relations to reflect 
+                the 1/1/2019 minimum wage increase in 
+                California. All 17 IWC wage orders from 
+                OutSolve LaborLawCenter™ are updated.
+            </div>
+
+            <div class="iwc-order-container">
+                <div class="want-to-display-iwc">
+                    <div class="want-to-display-iwc-header">
+                        Do You Want to Display the 
+                        IWC Wage Order Poster?
+                    </div>
+                    <div>Order now for $17.99 each.</div>
+                    <a href="https://www.laborlawcenter.com/iwc-poster/">
+                        <img src="~/images/cawageorders/Order_Now_Btn.png">
+                    </a>
+                </div>
+
+                <div class="download-iwc-instructs">
+                    <div class="download-iwc-header">
+                        How to Download and Display the IWC Wage Order
+                    </div>
+
+                    <ol>
+                        <li>
+                            Select the wage order that matches 
+                            your industry from the chart below.
+                        </li>
+                        <li>
+                            Click the download link next to the 
+                            wage order to download it. The wage 
+                            orders are formatted to print on 
+                            8.5" x 11" paper.
+                        </li>
+                        <li>
+                            To be in compliance, display the 
+                            California Wage Order in a 
+                            conspicuous place for all employees 
+                            to read – preferably next to 
+                            your labor law poster.
+                        </li>
+                    </ol>
+
+                    
+                </div>
+
+            </div>
+
+            <div class="determine-wage-order">
+                If you do not know which wage order 
+                applies to your business, 
+                <a href="https://www.complianceprotectionplan.com/pdfs/IWC_Order_Classification.pdf">
+                click here 
+                </a>
+                to determine the correct wage order 
+                to download.
+            </div>
+
+        </div>
+
+        <div class="wage-order-container">
+            <div class="wage-order-headers">
+                <div class="wage-order-header">IWC Wage Order</div>
+                <div class="wage-order-pdf-header">PDF Version</div>
+            </div>
+
+            <div id="iwc-wage-orders" class="Asaaa">
+            
+            </div>
+        </div>
+
+    </div>
+
+    <div class="copyright open-sans">
+        <div class="copyright-message">&copy; OutSolve Labor Law Center @DateTime.UtcNow.Year. All Rights Reserved.</div>
+        <div class="phone-assistance">For assistance, please call us at 1-800-745-9970</div>
+    </div>
+
+</div>
+			    
+@section scripts {
+
+    <script src="~/js/features/californiawageorders.js" asp-append-version="true"></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                const californiaWageOrders = new CaliforniaWageOrders(@Html.Raw(Json.Serialize(Model)));
+            });
+    </script>
+}

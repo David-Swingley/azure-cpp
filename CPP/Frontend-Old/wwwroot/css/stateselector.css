@@ -1,0 +1,28 @@
+.state-selector-header {
+    color: #535353;
+    font-size: 19px;
+    text-align: center;
+}
+
+.state-selector {
+    margin: 31px 0;
+    width: 90%;
+}
+
+@media only screen and (min-width: 450px) {
+    .state-selector {
+        width: 384.75px;
+    }
+}
+
+@media only screen and (min-width: 810px) {
+    .state-selector-header {
+        font-size: 22px;
+    }
+}
+
+@media only screen and (min-width: 1350px) {
+    .state-selector-header {
+        font-size: 24px;
+    }
+}

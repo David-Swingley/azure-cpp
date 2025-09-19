@@ -1,0 +1,48 @@
+<div id="company-header" class="company-header center-block open-sans company-header-my-account">
+
+</div>
+
+<div id="nav-bar-view-list" class="nav-bar open-sans" style="display: none;"></div>
+
+<div class='increase-quantity-information'>
+    Choose how much you would like to increase the quantity of 
+    <span id='company-name'></span>'s posters
+</div>
+<div class="increase-product-container">
+    <div>
+        <label for="english-product">Select English Product</label>
+        <select id="english-product" name="english-product">
+            <option value="-">&mdash;</option>
+        </select>
+    </div>
+    <div>
+        <label for="english-quantity">English Quantity</label>
+        <select id="english-quantity" name="english-quantity">
+        </select>
+    </div>
+</div>
+
+<div class="increase-product-container">
+    <div>
+        <label for="spanish-product">Select Spanish Product</label>
+        <select id="spanish-product" name="spanish-product">
+            <option value="-">&mdash;</option>
+        </select>
+    </div>
+    <div>
+        <label for="spanish-quantity">Spanish Quantity</label>
+        <select id="spanish-quantity" name="spanish-quantity">
+        </select>
+    </div>
+</div>
+
+@section scripts {
+
+    <script src="~/js/features/increasequantity.js" asp-append-version="true"></script>
+    <script>
+        app.queue.push(
+            function () {
+                new IncreaseQuantity(@Html.Raw(Json.Serialize(Model)));
+            });
+    </script>
+}

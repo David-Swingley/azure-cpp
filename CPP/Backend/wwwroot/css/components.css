@@ -1,0 +1,579 @@
+﻿
+/*  Modal container    */
+/**************************************************************************************************/
+
+.modal-container {
+    width: 100%;
+    position: fixed;
+    z-index: 10000;
+    left: 0;
+    top: 0;
+    background-color: rgb(255,255,255);
+    background-color: rgba(255,255,255, 0.97);
+    overflow-x: hidden;
+    transition: 0.5s;
+    height: 0;
+    display: flex;
+}
+
+    .modal-container.visible {
+        height: 100%;
+    }
+
+.modal-content {
+    position: relative;
+    width: 100%;
+    text-align: center;
+    margin: auto;
+}
+
+
+.modal-container .close-button {
+    position: absolute;
+    top: 15px;
+    right: 30px;
+    font-size: 60px;
+    color: #3392A7;
+    line-height: 50px;
+    transition: color .3s ease-in;
+}
+
+    .modal-container .close-button:hover {
+        color: #333;
+    }
+
+
+
+
+/*  Search input Control    */
+/**************************************************************************************************/
+
+.search-input-control,
+.file-input-control {
+    border: 1px solid #ccc;
+    background: #fff;
+    display: flex;
+    width: 500px;
+    margin-bottom: 10px;
+}
+
+    .search-input-control:focus-within,
+    .file-input-control:focus-within {
+        transition: box-shadow .2s !important;
+        border-color: #999;
+        box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.03), 0 2px 3px 0 rgba(0, 0, 0, 0.04);
+    }
+
+    .search-input-control > .icon > svg,
+    .file-input-control > .icon > svg {
+        width: 2.2em;
+        height: 1.2em;
+        fill: #999;
+        margin-top: 6px;
+    }
+
+    .search-input-control > input,
+    .file-input-control > input {
+        flex: 1 1 auto;
+        border: none;
+        padding: 3px 0 2px 0;
+        padding-left: 1px;
+        font-family: inherit;
+        font-size: inherit;
+        margin: 2px 0;
+    }
+        .search-input-control > input::placeholder,
+        .file-input-control > input::placeholder {
+            color: #666;
+            opacity: 0.8;
+        }
+
+    .search-input-control > button,
+    .file-input-control > button {
+        width: 80px;
+        padding: 2px 20px;
+        font-weight: 400;
+        font-size: 12px;
+        text-align: center;
+        cursor: pointer;
+        border: none;
+        color: #fff;
+        background-color: #999;
+        position: relative;
+        font-family: inherit;
+        font-size: inherit;
+        width: 90px;
+    }
+
+        .search-input-control > button.spin,
+        .file-input-control > button.spin {
+            padding-left: 22px;
+        }
+
+        .search-input-control > button:disabled,
+        .file-input-control > button:disabled {
+            border-color: #ccc !important;
+            color: #999 !important;
+            background-color: #ddd !important;
+            cursor: default !important;
+        }
+
+        .search-input-control > button > .spin-icon,
+        .file-input-control > button > .spin-icon {
+            position: absolute;
+            position: absolute;
+            left: 5px;
+            top: 8px;
+            line-height: 0;
+            animation: rotator 1.4s linear infinite;
+        }
+
+            .search-input-control > button > .spin-icon svg,
+            .file-input-control > button > .spin-icon svg {
+                width: 1em;
+                height: 1em;
+                fill: #fff;
+            }
+
+@keyframes rotator {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+
+
+
+/*  AutoComplete Control    */
+/**************************************************************************************************/
+
+
+.autocomplete {
+    background: white;
+    z-index: 1000;
+    font: inherit;
+    overflow: auto;
+    border: 1px solid #ccc;
+    color: #666;
+}
+
+    .autocomplete * {
+        font: inherit;
+    }
+
+    .autocomplete > div {
+        padding: 3px 5px;
+    }
+
+    .autocomplete .group {
+        background: #eee;
+    }
+
+    .autocomplete > div:hover:not(.group),
+    .autocomplete > div.selected {
+        background: #F3F3F3;
+        color: #000;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+
+
+
+/*  Timeout Modal   */
+/**************************************************************************************************/
+.timeout-modal > h2 {
+    font-size: 3em;
+    color: #666;
+    margin-top: 0;
+}
+
+.timeout-modal > p {
+    font-size: 2em;
+    color: #666;
+}
+
+.timeout-modal > .timer {
+    font-size: 2em;
+    color: #666;
+}
+
+    .timeout-modal > .timer > #timer-secs {
+        font-size: 4em;
+        line-height: 1em;
+    }
+
+    .timeout-modal > .timer > .label{
+        line-height: 1em;
+        margin-bottom: 1em;
+    }
+
+.timeout-modal > button {
+    width: 260px;
+    padding: 0.5em 0;
+    font-weight: 600;
+    font-size: 2em;
+    text-align: center;
+    cursor: pointer;
+    border: 1px solid #666;
+    color: #fff;
+    background-color: #666;
+    margin: 1em;
+}
+
+    .timeout-modal > button.logoff {
+        color: #666;
+        background-color: #fff;
+        font-weight: 400;
+    }
+
+
+
+/*  Confirm Modal   */
+/**************************************************************************************************/
+.confirm-modal > h2 {
+    font-size: 3em;
+    color: #666;
+    margin-top: 0;
+}
+
+.confirm-modal > p {
+    font-size: 2em;
+    color: #666;
+}
+
+
+.confirm-modal > button {
+    width: 260px;
+    padding: 0.5em 0;
+    font-weight: 600;
+    font-size: 1.7em;
+    text-align: center;
+    cursor: pointer;
+    border: 1px solid #666;
+    color: #fff;
+    background-color: #666;
+    margin: 1em;
+}
+
+
+    .confirm-modal > button:disabled,
+    .confirm-modal > button.no:disabled {
+        cursor: default;
+        border: 1px solid #666;
+        color: #999;
+        background-color: #ddd;
+    }
+
+    .confirm-modal > button.no {
+        color: #666;
+        background-color: #fff;
+        font-weight: 400;
+    }
+
+
+
+
+.processing-global {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 999;
+    background: rgba(255, 255, 255, .7);
+}
+
+.processing-global .loader {
+    width: 100px;
+    margin: 400px auto 0;
+}
+
+
+.processing .status-message > p,
+.processing-global .status-message > p {
+    text-align: center;
+    font-size: 2em;
+    color: #0c7398;
+}
+
+
+.processing .loader,
+.processing-global .loader {
+    text-align: center;
+    margin-top: 2em;
+}
+
+    .processing .loader .spinner,
+    .processing-global .loader .spinner {
+        width: 50px;
+        height: 50px;
+        animation: spinner-rotator 1.4s linear infinite;
+    }
+
+
+    .processing .loader .path,
+    .processing-global .loader .path {
+        stroke-dasharray: 187;
+        stroke-dashoffset: 0;
+        -webkit-transform-origin: center;
+        transform-origin: center;
+        -webkit-animation: dash 1.4s ease-in-out infinite, colors 5.6s ease-in-out infinite;
+        animation: dash 1.4s ease-in-out infinite, colors 5.6s ease-in-out infinite;
+    }
+
+
+
+@keyframes spinner-rotator {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(270deg);
+    }
+}
+
+@keyframes colors {
+    0% {
+        stroke: #223E7D;
+    }
+
+    25% {
+        stroke: #d7d7d7;
+    }
+
+    50% {
+        stroke: #11B8E6;
+    }
+
+    75% {
+        stroke: #061128;
+    }
+
+    100% {
+        stroke: #06AFDA;
+    }
+}
+
+@keyframes dash {
+    0% {
+        stroke-dashoffset: 187;
+    }
+
+    50% {
+        stroke-dashoffset: 46.75;
+        -webkit-transform: rotate(135deg);
+        transform: rotate(135deg);
+    }
+
+    100% {
+        stroke-dashoffset: 187;
+        -webkit-transform: rotate(450deg);
+        transform: rotate(450deg);
+    }
+}
+
+
+
+
+
+
+.pix-clock {
+    width: 120px;
+    background: #fff;
+    text-align: center;
+    border-left: 1px solid #ccc;
+}
+
+    .pix-clock > .date {
+        font-size: 1em;
+        color: #666;
+        padding-top: 3px;
+        line-height: 10px;
+    }
+
+    .pix-clock > .time{
+        font-size: 2em;
+        color: #333;
+        padding-top: 3px;
+        line-height: 20px;
+    }
+
+.pix-dropdown {
+    position: relative;
+}
+
+.pix-dropdown.show > .dropdown-content {
+    visibility: visible;
+}
+
+    .pix-dropdown > .dropdown-content {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        background: #fff;
+        border: 1px solid #ccc;
+        white-space: nowrap;
+        box-shadow: 0 .25rem .5rem rgba(0,0,0,.1);
+        visibility: hidden;
+    }
+
+    .pix-dropdown.header-button.show  {
+        background: #fff;
+    }
+
+    .pix-dropdown.header-button {
+        width: 40px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+    }
+
+        .pix-dropdown.header-button > .icon {
+            fill: #f2f2f2;
+            width: 27px;
+            height: 27px;
+        }
+
+
+.user-pic {
+    display: flex;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #999;
+    justify-content: center;
+    align-items: center;
+}
+
+    .user-pic > .icon {
+        width: 15px;
+        height: 15px;
+        fill: #fff;
+    }
+
+
+.user-dropdown-menu li{
+    padding: 5px 10px;
+}
+
+    .user-dropdown-menu li.spacer {
+        padding: 2px 0 0 2px;
+        border-bottom: 1px solid #eee;
+        margin: 0 5px;
+    }
+
+
+
+.nav-tabs {
+    display: flex;
+    list-style-type: none;
+    margin-bottom: 3px;
+    margin-top: 10px;
+    padding-left: 10px;
+}
+
+    .nav-tabs > li > a {
+        margin-right: 1em;
+        padding: 0em 1em;
+        border-bottom: 5px solid transparent;
+        color: #999;
+        display: block;
+        font-weight: 600;
+    }
+
+
+    .nav-tabs > li.active > a,
+    .nav-tabs > li.active > a:hover,
+    .nav-tabs > li.active > a:focus {
+        color: #333;
+        cursor: default;
+        border-bottom: 5px solid #6497B6;
+    }
+
+.tab-content {
+    border-top: 1px solid #999;
+}
+
+    .tab-content > .tab-pane {
+        display: none;
+    }
+
+        .tab-content > .tab-pane.active {
+            background-color: #fff;
+        }
+
+    .tab-content > .active {
+        display: flex;
+        flex-direction: column;
+    }
+
+
+
+
+
+/* TOGGLE STYLING */
+.radio-toggle {
+    margin: 0 0 10px;
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: flex-start;
+    align-items: stretch;
+}
+
+    .radio-toggle input {
+        width: 0;
+        height: 0;
+        position: absolute;
+        left: -9999px;
+    }
+
+        .radio-toggle input + label {
+            margin: 0;
+            padding: 3px 10px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            border: solid 1px #DDD;
+            background-color: #FFF;
+            font-size: 12px;
+            text-align: center;
+            box-shadow: 0 0 0 rgba(255, 255, 255, 0);
+            transition: border-color .15s ease-out, color .25s ease-out, background-color .15s ease-out, box-shadow .15s ease-out;
+            /* ADD THESE PROPERTIES TO SWITCH FROM AUTO WIDTH TO FULL WIDTH */
+            /*flex: 0 0 50%; display: flex; justify-content: center; */
+            /* ----- */
+        }
+
+            .radio-toggle input + label:first-of-type {
+                /*border-radius: 6px 0 0 6px;*/
+                border-right: none;
+            }
+
+            .radio-toggle input + label:last-of-type {
+                /*border-radius: 0 6px 6px 0;*/
+                border-left: none;
+            }
+
+        .radio-toggle input:hover + label {
+            border-color: #213140;
+        }
+
+        .radio-toggle input:checked + label {
+            background-color: #A6BBC1;
+            color: #FFF;
+            border-color: #06AFDA;
+            z-index: 1;
+        }
+
+        .radio-toggle input:focus + label {
+            outline: dotted 1px #CCC;
+            outline-offset: .2rem;
+        }

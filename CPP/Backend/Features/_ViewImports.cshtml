@@ -1,0 +1,11 @@
+﻿@using CPP.Backend
+@using CPP.Backend.Models
+@using CPP.Backend.Services.Cache
+@using CPP.Backend.Utilities.HTML
+@using Microsoft.AspNetCore.Hosting
+
+@inject ICacheService Cache
+@inject IWebHostEnvironment Env
+
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@addTagHelper CPP.Backend.Utilities.TagHelpers.*, CPP.Backend

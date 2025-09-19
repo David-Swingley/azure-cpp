@@ -1,0 +1,387 @@
+/*
+    /** Defines section
+    /* Describes single style
+
+    #707070 for text
+*/
+
+/** General Styles to Apply **/
+
+/* centers display: block elements */
+.center-block {
+    margin: 0 auto;
+}
+
+/* Makes the width 10% */
+.width-15 {
+    width: 5%;
+}
+
+.open-sans {
+    font-family: 'Open Sans', sans-serif;
+}
+
+.open-sans-bold {
+    font-family: 'Open Sans bold', sans-serif;
+    font-weight: 900;
+}
+
+/* 
+    Gives elements display flex and
+    centers horizontally and vertically
+*/
+.flex-center-v-h {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+}
+
+.gray-text {
+    color: #707070;
+}
+
+.login-page-container {
+    margin: 0 auto;
+}
+
+/** Banner **/
+
+.login-banner {
+    background-image: url("../images/homebannerimgS.png");
+}
+
+.business-message {
+    color: #686868;
+    font-size: 13px;
+    line-height: 1.6;
+    padding: 10px;
+    text-align: center;
+}
+
+/** Member Login **/
+
+.member-login {
+    text-align: center;
+}
+
+.member-login h1 {
+    color: #535353;
+    font-size: 20px;
+    letter-spacing: .5px;
+}
+
+.member-login .login-box {
+    align-items: center;
+    background-color: #F7F7F7;
+    display: flex;
+    flex-direction: column;
+    height: 330px;
+    justify-content: center;
+    text-align: left;
+    margin: 0 auto;
+    width: 352.5px;
+}
+
+.member-login form {
+    color: #535353;
+    display: block;
+    width: 85%;
+}
+
+.member-login form div {
+    width: 100%;
+}
+
+.member-login form div a {
+    color: #06AFDA;
+    float: right;
+    font-size: 13px;
+    font-style: italic;
+}
+
+.login-error-msg {
+    color: red;
+    display: none;
+    font-size: 14px;
+    margin-bottom: 14px;
+}
+
+.member-login form input {
+    border: 1.4px solid #C3C3C3;
+    border-radius: 4px;
+    box-sizing: border-box;
+    color: #202124;
+    font-size: 18px;
+    height: 45px;
+    margin-bottom: 18px;
+    padding: 0 12px;
+    width: 100%;
+}
+
+.member-login form label {
+    color: #202124;
+    display: inline-block;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.member-login form input[type*="submit"] {
+    background-color: #06AFDA;
+    border: none;
+    color: white;
+    cursor: pointer;
+    float: left;
+    font-size: 16px;
+    height: 42px;
+    width: 140px;
+}
+
+.member-login .login-box span {
+    color: #535353;
+    display: block;
+    font-size: 12px;
+    text-align: left;
+    width: 85%;
+}
+
+/** Section describing what the plan includes **/
+
+.plan-includes-header {
+    color: #535353;
+    font-size: 18px;
+    margin-top: 80px;
+    text-align: center;
+}
+
+.plan-includes {
+    margin-top: 20px;
+    width: 90%;
+}
+
+.plan-includes div{
+    align-items: center;
+    justify-content: center;
+    color: #535353;
+    display: flex;
+    font-size: 13px;
+    margin: 15px 0;
+}
+
+.plan-includes div .checkmark{
+    color: #11C0E2;
+    font-size: 20px;
+}
+
+/** Learn About CPP **/
+
+.learn-cpp {
+    position: relative;
+    height: 150px;
+    width: 100%;
+}
+
+.learn-cpp img{
+    height: 55%;
+    margin-left: 3%;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: auto;
+}
+
+.learn-cpp a button{
+    background-color: #F48220;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 14px;
+    font-weight: 900;
+    height: 45px;
+    left: 50%;
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 140px;
+}
+
+/** List of advantages **/
+
+.advantages{
+    color: #535353;
+    line-height: 2.2;
+    margin-bottom: 50px;
+    text-align: center;
+}
+
+.advantages .rhetorical-question{
+    font-size: 20px;
+}
+
+.advantages .advantages-points{
+    color: #535353;
+    font-size: 15px;
+    text-align: center;
+}
+
+.copyright {
+    color: #707070;
+    font-size: 12.5px;
+    line-height: 2.0;
+    margin: 50px 0;
+    text-align: center;
+}
+
+@media only screen and (min-width: 500px) {
+
+    /** Header **/
+
+    img[alt*="LLC Logo"] {
+        width : 50%;
+    }
+
+    /** Learn About CPP **/
+
+    .learn-cpp img{
+        margin-left: 15%;
+    }
+    
+}
+
+@media only screen and (min-width: 650px) {
+
+    /** Header **/
+
+    img[alt*="LLC Logo"] {
+        width : 50%;
+    }
+
+}
+
+@media only screen and (min-width: 746px) {
+
+    /** Header **/
+
+    img[alt*="LLC Logo"] {
+        width: 42%;
+    }
+
+    /** Learn About CPP **/
+
+    .learn-cpp img{
+        margin-left: 25%;
+    }
+
+    .business-message {
+       margin: 13px auto;
+       width: 75%;
+    }
+    
+
+}
+
+@media only screen and (min-width: 810px) {
+
+    /** Banner **/
+
+    .login-banner {
+        background-image: url("../images/homebannerimgL.png");
+    }
+
+    /** copyright **/
+
+    .copyright {
+        bottom: -40px;
+        margin: 0;
+        position: absolute;
+        width: 100%;
+    }
+
+    .copyright-message{
+        float: left;
+    }
+
+    .phone-assistance{
+        float: right;
+    }
+
+}
+
+@media only screen and (min-width: 1024px) {
+
+    /** Member Login **/
+
+    .member-login {
+        align-items: center;
+        display: inline-flex;
+        flex-direction: column;
+        order: 0;
+        width: 33.3%;
+    }
+
+    .member-login h1 {
+        margin-top: 0;
+    }
+
+    .member-login .login-box {
+        margin: 0;
+    }
+
+    /** Learn About CPP **/
+    
+    .learn-cpp {
+        display: inline-block;
+        height: 80px;
+    }
+
+    .learn-cpp img{
+        height: 100%;
+        margin-left: 0;
+    }
+
+    /** Section describing what the plan includes **/
+
+    .plan-includes div{
+        justify-content: initial;
+    }
+
+    .plan-includes-container{
+        display: inline-block;
+        order: -1;
+        top: 0;
+        width: 33.3%;
+    }
+
+    .plan-includes-header {
+        margin-top: 0;
+    }
+
+    /** advantages **/
+
+    .advantages{
+        display: inline-block;
+        width: 33.3%;
+    }
+
+    /** Desktop lower half **/
+    .desktop-lower-half-homepage{
+        display: flex;
+        justify-content: center;
+        margin: 0 auto;
+        padding-bottom: 50px;
+        position: relative;
+        width: 95%;
+    }
+
+}
+
+@media only screen and (min-width: 1200px) {
+
+    .member-login .login-box {
+        width: 100%;
+    }
+
+    .learn-cpp img{
+        margin-left: 5%;
+    }
+
+}

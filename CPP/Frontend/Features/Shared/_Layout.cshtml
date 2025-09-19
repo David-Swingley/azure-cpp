@@ -1,0 +1,149 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="SHORTCUT ICON" href="images/favicon.ico">
+    <title>Compliance Protection Plan</title>
+
+    <link href="~/lib/noty/noty.css" rel="stylesheet" />
+    <link href="~/lib/flatpickr/flatpickr.css" rel="stylesheet" />
+    <link href="~/lib/sweetalert2/minimal.css" rel="stylesheet" />
+
+    <link href="~/lib/ag-grid/themes/ag-grid.css" rel="stylesheet" />
+    <link href="~/lib/ag-grid/themes/ag-theme-balham.css" rel="stylesheet" />
+
+    <link href="~/css/site.css" rel="stylesheet" asp-append-version="true" />
+    <link href="~/css/menu.css" rel="stylesheet" asp-append-version="true" />
+    <link href="~/css/library-corrections.css" rel="stylesheet" asp-append-version="true" />
+    <link href="~/css/resources.css" rel="stylesheet" asp-append-version="true" />
+
+    <style>
+        #preloader {
+            display: block;
+            position: fixed;
+            z-index: 99999;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            min-width: 100%;
+            background: #06AFDA url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTciIGhlaWdodD0iNTciIHZpZXdCb3g9IjAgMCA1NyA1NyIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBzdHJva2U9IiNmZmYiPg0KICAgIDxnIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCI+DQogICAgICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEgMSkiIHN0cm9rZS13aWR0aD0iMiI+DQogICAgICAgICAgICA8Y2lyY2xlIGN4PSI1IiBjeT0iNTAiIHI9IjUiPg0KICAgICAgICAgICAgICAgIDxhbmltYXRlIGF0dHJpYnV0ZU5hbWU9ImN5IiBiZWdpbj0iMHMiIGR1cj0iMi4ycyIgdmFsdWVzPSI1MDs1OzUwOzUwIiBjYWxjTW9kZT0ibGluZWFyIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPg0KICAgICAgICAgICAgICAgIDxhbmltYXRlIGF0dHJpYnV0ZU5hbWU9ImN4IiBiZWdpbj0iMHMiIGR1cj0iMi4ycyIgdmFsdWVzPSI1OzI3OzQ5OzUiIGNhbGNNb2RlPSJsaW5lYXIiIHJlcGVhdENvdW50PSJpbmRlZmluaXRlIi8+DQogICAgICAgICAgICA8L2NpcmNsZT4NCiAgICAgICAgICAgIDxjaXJjbGUgY3g9IjI3IiBjeT0iNSIgcj0iNSI+DQogICAgICAgICAgICAgICAgPGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iY3kiIGJlZ2luPSIwcyIgZHVyPSIyLjJzIiBmcm9tPSI1IiB0bz0iNSIgdmFsdWVzPSI1OzUwOzUwOzUiIGNhbGNNb2RlPSJsaW5lYXIiIHJlcGVhdENvdW50PSJpbmRlZmluaXRlIi8+DQogICAgICAgICAgICAgICAgPGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iY3giIGJlZ2luPSIwcyIgZHVyPSIyLjJzIiBmcm9tPSIyNyIgdG89IjI3IiB2YWx1ZXM9IjI3OzQ5OzU7MjciIGNhbGNNb2RlPSJsaW5lYXIiIHJlcGVhdENvdW50PSJpbmRlZmluaXRlIi8+DQogICAgICAgICAgICA8L2NpcmNsZT4NCiAgICAgICAgICAgIDxjaXJjbGUgY3g9IjQ5IiBjeT0iNTAiIHI9IjUiPg0KICAgICAgICAgICAgICAgIDxhbmltYXRlIGF0dHJpYnV0ZU5hbWU9ImN5IiBiZWdpbj0iMHMiIGR1cj0iMi4ycyIgdmFsdWVzPSI1MDs1MDs1OzUwIiBjYWxjTW9kZT0ibGluZWFyIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPg0KICAgICAgICAgICAgICAgIDxhbmltYXRlIGF0dHJpYnV0ZU5hbWU9ImN4IiBmcm9tPSI0OSIgdG89IjQ5IiBiZWdpbj0iMHMiIGR1cj0iMi4ycyIgdmFsdWVzPSI0OTs1OzI3OzQ5IiBjYWxjTW9kZT0ibGluZWFyIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPg0KICAgICAgICAgICAgPC9jaXJjbGU+DQogICAgICAgIDwvZz4NCiAgICA8L2c+DQo8L3N2Zz4=') center no-repeat;
+            background-size: 2.5em;
+            opacity: 1;
+        }
+    </style>
+
+    @RenderSection("styles", required: false)
+</head>
+<body>
+    <div id="preloader"></div>
+    <header class="hide-transitions">
+        <a href="/">
+            <div class="logo">
+                <img src="/images/llc-logo.png" alt="LLC Logo">
+            </div>
+        </a>
+        <div class="flex-row">
+            <div class="links">
+                <a href="/my-account">My Account</a> |
+                <a href="/privacy-policy">Privacy Policy</a> |
+                <a href="/contact-us">Contact Us</a>
+            </div>
+            <div>
+                <a href="/logout"><button class="cpp-button logout">Logout</button></a>
+            </div>
+        </div>
+    </header>
+    <nav>
+        <div class="main-menu">
+            <div class="main-menu-item" data-idx="0"><a href="/">Home</a></div>
+            <div class="main-menu-item" data-idx="1"><a href="/locations">Location Management</a></div>
+            <div class="main-menu-item" data-idx="2"><a href="/resources/federal-contractors">Compliance Resources</a></div>
+            <div class="main-menu-item telecommute" data-idx="6"><a href="/telecommute">Telecommute Resources</a></div>
+            <div class="main-menu-item" data-idx="3"><a href="/help">Help Center</a></div>
+            <div class="main-menu-item intranet1" data-idx="4"><a href="/locations/intranet" target="_blank">Intranet Replacements</a></div>
+            <div class="main-menu-item intranet2" data-idx="5"><a href="/resources/intranet" target="_blank">Intranet Posters</a></div>
+        </div>
+        <div class="sub-menu-container">
+            <div class="sub-menu" data-idx="0">
+                <div class="sub-menu-item @Html.IsSelected(controllers: "Default", actions: "Index")"><a href="/">Dashboard</a></div>
+                <div class="sub-menu-item @Html.IsSelected(controllers: "Default", actions: "MyAccount")"><a href="/my-account">My Account</a></div>
+                <div class="sub-menu-item admin-only @Html.IsSelected(controllers: "Default", actions: "Users")"><a href="/users">Users</a></div>
+                <div class="sub-menu-item admin-only employee-emails @Html.IsSelected(controllers: "Default", actions: "EmployeeEmails")"><a href="/employee-emails">Employee Emails</a></div>
+            </div>
+            <div class="sub-menu" data-idx="1">
+                <div class="sub-menu-item @Html.IsSelected(controllers: "Locations", actions: "ViewLocations")"><a href="/locations">View Locations</a></div>
+                <div class="sub-menu-item admin-only @Html.IsSelected(controllers: "Locations", actions: "Create")"><a href="/locations/create">Add New Location</a></div>
+                <div class="sub-menu-item hidden @Html.IsSelected(controllers: "Locations", actions: "Edit")"><a href="/locations/edit">Edit Location</a></div>
+                <div class="sub-menu-item hidden @Html.IsSelected(controllers: "Locations", actions: "Replace")"><a href="/locations/replace">Replace Location</a></div>
+                <div class="sub-menu-item @Html.IsSelected(controllers: "Locations", actions: "ShipmentHistory")"><a href="/locations/shipment-history">View Shipment History</a></div>
+                <div class="sub-menu-item admin-only @Html.IsSelected(controllers: "Locations", actions: "Renewals")"><a href="/locations/renewals">Upcoming Renewals</a></div>
+                <div class="sub-menu-item admin-only @Html.IsSelected(controllers: "Locations", actions: "Verify")"><a href="/locations/verify">Verify Addresses</a></div>
+                <div class="sub-menu-item @Html.IsSelected(controllers: "Locations", actions: "Replacements")"><a href="/locations/replacements">Order Replacement Posters</a></div>
+                <div class="sub-menu-item posters @Html.IsSelected(controllers: "Locations", actions: "AllPosters")"><a href="/locations/is-my-poster-current">Is My Poster Current?</a></div>
+            </div>
+            <div class="sub-menu" data-idx="2">
+                <div class="sub-menu-item @Html.IsSelected(controllers: "Resources", actions: "Federal")"><a href="/resources/federal-contractors">Federal Contractors</a></div>
+                <div class="sub-menu-item @Html.IsSelected(controllers: "Resources", actions: "FillIns")"><a href="/resources/fill-in-posters">Fill In Posters</a></div>
+                <div class="sub-menu-item @Html.IsSelected(controllers: "Resources", actions: "ComplianceNotices")"><a href="/resources/compliance-notices">Compliance Notices</a></div>
+                <div class="sub-menu-item @Html.IsSelected(controllers: "Resources", actions: "California")"><a href="/resources/california-wage-orders">California Wage Orders</a></div>
+                <div class="sub-menu-item @Html.IsSelected(controllers: "Resources", actions: "CompliancePostings")"><a href="/resources/compliance-postings">Recommended Compliance Postings</a></div>
+            </div>
+            <div class="sub-menu" data-idx="6">
+                <div class="sub-menu-item telecommute-states @Html.IsSelected(controllers: "Telecommute", actions: "Index" )"><a href="/telecommute">U.S. Telecommute Resources</a></div>
+                <div class="sub-menu-item telecommute-provinces @Html.IsSelected(controllers: "Telecommute", actions: "Canada" )"><a href="/telecommute/canada">Canada Telecommute Resources</a></div>
+            </div>
+            <div class="sub-menu" data-idx="3">
+                <div class="sub-menu-item @Html.IsSelected(controllers: "Help", actions: "Index")"><a href="/help">Help Center</a></div>
+            </div>
+        </div>
+    </nav>
+    <main class="hide-transitions">
+        <div class="content-panel">
+            <div class="content">
+                @RenderBody()
+            </div>
+            <footer>
+                <div class="copyright"> &copy; OutSolve Labor Law Center @DateTime.UtcNow.Year. All Rights Reserved.</div>
+                <div class="assistance">For assistance, please call us at <a href="tel&#58;1%2D80%30-&#55;45%2D9%39&#55;&#48;">1-80&#48;-&#55;45-&#57;&#57;7&#48;</a></div>
+            </footer>
+        </div>
+
+    </main>
+
+    @*<environment include="Development">
+    *@
+    <script src="~/lib/axios/axios.min.js" asp-append-version="true" async></script>
+    <script src="~/lib/noty/noty.js" asp-append-version="true" async></script>
+    <script src="~/lib/flatpickr/flatpickr.js" asp-append-version="true" async></script>
+    <script src="~/lib/sweetalert2/sweetalert2.min.js" asp-append-version="true" async></script>
+    <script src="~/lib/ag-grid/ag-grid-enterprise.noStyle.23.1.js" asp-append-version="true" async></script>
+    <script src="~/lib/tracking-number-validation/index.js" asp-append-version="true" async></script>
+
+    <script src="~/js/app.js" asp-append-version="true" async></script>
+    <script src="~/js/common.js" asp-append-version="true" async></script>
+    <script src="~/js/notifications.js" asp-append-version="true" async></script>
+    <script src="~/js/utilities.js" asp-append-version="true" async></script>
+
+    <script>
+        app = {};
+        app.queue = [];
+        app.data = @Html.Raw(Json.Serialize(this.ViewContext.RouteData.Values["data"]));
+        window.addEventListener("load", function (e) { window.removeEventListener("load", arguments.callee, !1); new App(); });
+    </script>
+
+    @*</environment>
+        <environment exclude="Development">
+            <script src="~/js/app.min.js" type="module" asp-append-version="true"></script>
+        *@
+
+    @RenderSection("scripts", required: false)
+
+    <environment exclude="Development">
+        <!-- Start of HubSpot Embed Code -->
+        <script type="text/javascript" id="hs-script-loader" async defer src="//js.hs-scripts.com/6564898.js?businessUnitId=2407108"></script>
+        <!-- End of HubSpot Embed Code -->
+    </environment>
+</body>
+</html>

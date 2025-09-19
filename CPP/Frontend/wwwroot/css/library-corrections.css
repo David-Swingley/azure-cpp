@@ -1,0 +1,122 @@
+﻿#noty_layout__topRight {
+    top: 30px;
+    right: 30px;
+    width: auto;
+}
+
+
+.noty_theme__pixel.noty_bar {
+    margin: 4px 0;
+    overflow: hidden;
+    border-radius: 2px;
+    position: relative;
+}
+
+    .noty_theme__pixel.noty_bar .noty_body {
+        padding: 30px;
+        font-size: 16px;
+        font-weight: bold;
+    }
+
+    .noty_theme__pixel.noty_bar .noty_buttons {
+        padding: 10px;
+    }
+
+.noty_theme__pixel.noty_type__alert,
+.noty_theme__pixel.noty_type__notification {
+    background-color: #fff;
+    border: 1px solid #eee;
+    border-bottom: 1px solid #fff;
+    color: #666;
+}
+
+.noty_theme__pixel.noty_type__warning {
+    background-color: #ffd800;
+    border: 1px solid #eee;
+    border-bottom: 1px solid #ffd800;
+    color: #fff;
+}
+
+.noty_theme__pixel.noty_type__error {
+    background-color: #df8080;
+    border: 1px solid #eee;
+    border-bottom: 1px solid #df8080;
+    color: #fff;
+}
+
+.noty_theme__pixel.noty_type__info,
+.noty_theme__pixel.noty_type__information {
+    background-color: #6497B6;
+    border: 1px solid #eee;
+    border-bottom: 1px solid #6497B6;
+    color: #fff;
+}
+
+.noty_theme__pixel.noty_type__success {
+    background-color: #7ac189;
+    border: 1px solid #eee;
+    border-bottom: 1px solid #111d13;
+    color: #fff;
+}
+
+
+
+
+.ag-theme-balham .ag-header {
+    background-color: #f6f6f6;
+}
+
+.ag-theme-balham .ag-tab-header {
+    background: #f6f6f6;
+}
+
+.ag-theme-balham .ag-side-bar {
+    background-color: #f6f6f6;
+}
+
+.ag-theme-balham .ag-icon-checkbox-checked {
+    color: #96AB81;
+}
+
+
+
+.ag-theme-balham .ag-row-odd {
+    background-color: #fcfcfc;
+}
+    .ag-theme-balham .ag-row-odd.ag-row-hover {
+        background-color: #ECF0F1;
+    }
+
+.ag-theme-balham .ag-row-selected,
+.ag-theme-balham .ag-row-selected.ag-row-hover {
+    background-color: #e7f6ff;
+}
+
+
+
+
+.ag-header-cell.center .ag-header-cell-label {
+    margin-left: 14px;
+    justify-content: center;
+}
+
+.ag-theme-balham {
+    color: #333;
+    font-family: Poppins,'Helvetica Neue',Arial,Helvetica,sans-serif;
+}
+
+.ag-theme-balham .ag-header {
+    font-family: Poppins,'Helvetica Neue',Arial,Helvetica,sans-serif;
+}
+
+    .ag-theme-balham .ag-cell {
+        line-height: 29px;
+    }
+
+        .ag-theme-balham .ag-cell a {
+            color: #06afda;
+        }
+
+            .ag-theme-balham .ag-cell a:hover {
+                color: #666;
+            }

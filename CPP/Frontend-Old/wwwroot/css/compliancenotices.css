@@ -1,0 +1,72 @@
+.compliance-notices-container {
+    width: 95%;
+}
+
+.compliance-notice-state {
+    margin-bottom: 15px;
+}
+
+.compliance-notices-container .notice-instance {
+    text-align: center;
+}
+
+.compliance-notices-container .notice-instance > div > span {
+    display: block;
+    font-size: 17px;
+    margin: 10px 0;
+}
+
+@media only screen and (min-width: 810px) {
+
+    .compliance-notices-container .compliance-notice-state {
+        margin: 0 auto;
+    }
+
+    .compliance-notices-container .notice-instance {
+        display: flex;
+        margin-bottom: 25px;
+    }
+
+    .notice-instance .notice-container {
+        width: 20%;
+    }
+
+    .notice-instance .description-container {
+        margin: 0 auto;
+        width: 45%;
+    }
+
+    .notice-instance .product-download-container {
+        width: 20%;
+    }
+
+    .compliance-notice-instance {
+        margin-bottom: 40px;
+    }
+
+    .compliance-notice-instance .return-to-top-link { 
+        margin-top: 15px;
+        position: initial;
+    }
+
+    .compliance-notices-container .notice-instance .compliance-notice-hide {
+        display: none;
+    }
+
+}
+
+@media only screen and (min-width: 1350px) {
+
+    .compliance-notice-container .notice-instance > div > span {
+        font-size: 19px;
+    }
+
+    .compliance-notice-container .notice-instance > div > div {
+        font-size: 14.5px;
+    }
+
+    .compliance-notices-container {
+        width: 1282.5px;
+    }
+    
+}

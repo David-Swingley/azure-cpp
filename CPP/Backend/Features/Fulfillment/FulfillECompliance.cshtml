@@ -1,0 +1,302 @@
+﻿@using CPP.Data.Business.FulfillmentOrders
+
+@model List<FulfillmentOrder>
+
+@{
+    ViewData["Entity"] = "Fulfill eCompliance";
+    ViewData["Descriptor"] = "View and manage eCompliance orders";
+
+    var items = await Cache.LoadAsync(CacheKeys.Items);
+    var states = await Cache.LoadAsync(CacheKeys.StatesAndProvinces);
+    var shippingMethods = await Cache.LoadAsync(CacheKeys.ShippingMethods);
+}
+
+@section styles
+{
+    <style>
+        .content {
+            height: calc( 100% - 20px);
+        }
+
+        #fixedHeader {
+            position: absolute;
+            width: calc(100% - 218px);
+            background: #f7f7f7;
+            z-index: 999;
+        }
+
+        .fulfill-placeholder {
+            padding-top: 235px;
+        }
+
+            .fulfill-placeholder > .location-record {
+                margin-bottom: 40px;
+                border: 1px solid #666;
+                border-top: none;
+            }
+
+                .fulfill-placeholder > .location-record.invalid {
+                    border: 2px solid #df8080;
+                }
+
+                .fulfill-placeholder > .location-record > .master-row {
+                    background: #06afda;
+                    padding: 5px 0;
+                    border-top: 1px solid #666;
+                    border-bottom: 1px solid #666;
+                    display: flex;
+                    align-items: center
+                }
+
+                .fulfill-placeholder > .location-record > .detail-row {
+                    background: #f7f7f7;
+                    padding: 5px 20px;
+                    border-bottom: 1px solid #666;
+                    display: flex;
+                    align-items: center;
+                    min-height: 40px;
+                }
+
+                .fulfill-placeholder > .location-record > .footer-row {
+                    padding: 5px 20px;
+                    display: flex;
+                    background: #06afda;
+                    min-height: 15px;
+                    border-bottom: none;
+                }
+
+                .fulfill-placeholder > .location-record > .detail-row > .label {
+                    width: 170px;
+                    min-width: 170px;
+                }
+
+                .fulfill-placeholder > .location-record > .detail-row > .detail {
+                    width: 100%;
+                }
+
+                    .fulfill-placeholder > .location-record > .detail-row > .detail.special-instructions {
+                        flex-direction: row;
+                    }
+
+                        .fulfill-placeholder > .location-record > .detail-row > .detail.special-instructions > button {
+                            padding: 5px 10px;
+                            font-size: 12px;
+                            text-align: center;
+                            cursor: pointer;
+                            border: 1px solid #ccc;
+                            color: #fff;
+                            background-color: #0645DA;
+                            transition: 0.2s background-color ease-in;
+                            margin-left: 5px;
+                            width: 76px;
+                        }
+
+                            .fulfill-placeholder > .location-record > .detail-row > .detail.special-instructions > button:hover {
+                                background-color: #4673de;
+                            }
+
+                .fulfill-placeholder > .location-record > .detail-row.doNotBill {
+                    background-color: #ffe7e7;
+                    border: 3px solid #ff0000;
+                }
+
+        .fulfill-header {
+            background: #dbdbdb;
+            border: 1px solid #666;
+            margin-bottom: 10px;
+            display: flex;
+            padding: 5px 0;
+            color: #333;
+            font-weight: 500;
+        }
+
+            .fulfill-header .form-element {
+                margin-right: 5px;
+                margin-bottom: 0;
+                justify-content: center;
+                padding-left: 5px;
+            }
+
+        .fulfill-placeholder .form-element {
+            margin-right: 5px;
+            margin-bottom: 0;
+        }
+
+            .fulfill-placeholder .form-element.checkBox,
+            .fulfill-header .form-element.checkBox {
+                width: 30px;
+                margin-right: 0;
+            }
+
+            .fulfill-placeholder .form-element.startDate,
+            .fulfill-header .form-element.startDate {
+                min-width: 80px;
+                width: 80px;
+                display: none;
+            }
+
+            .fulfill-placeholder .form-element.endDate,
+            .fulfill-header .form-element.endDate {
+                min-width: 80px;
+                width: 80px;
+                display: none;
+            }
+
+            .fulfill-placeholder .form-element.dateToShip,
+            .fulfill-header .form-element.dateToShip {
+                min-width: 80px;
+                width: 80px;
+                display: none;
+            }
+
+            .fulfill-placeholder .form-element.invoice,
+            .fulfill-header .form-element.invoice {
+                min-width: 60px;
+                width: 60px;
+            }
+
+            .fulfill-placeholder .form-element.name,
+            .fulfill-header .form-element.name {
+                width: 100%;
+                min-width: 100px;
+            }
+
+            .fulfill-placeholder .form-element.attention,
+            .fulfill-header .form-element.attention {
+                min-width: 120px;
+                width: 120px;
+            }
+
+            .fulfill-placeholder .form-element.address1,
+            .fulfill-header .form-element.address1 {
+                min-width: 150px;
+                width: 150px;
+            }
+
+            .fulfill-placeholder .form-element.address2,
+            .fulfill-header .form-element.address2 {
+                width: 100%;
+                max-width: 100px;
+                min-width: 40px;
+            }
+
+            .fulfill-placeholder .form-element.city,
+            .fulfill-header .form-element.city {
+                width: 120px;
+                min-width: 120px;
+            }
+
+            .fulfill-placeholder .form-element.state,
+            .fulfill-header .form-element.state {
+                width: 50px;
+                min-width: 50px;
+            }
+
+                .fulfill-placeholder .form-element.state > select {
+                    font-family: inherit;
+                    color: #333;
+                    height: 29px;
+                }
+
+                    .fulfill-placeholder .form-element.state > select:disabled {
+                        background: #e3e3e3;
+                        border: 1px solid #ccc;
+                    }
+
+            .fulfill-placeholder .form-element.zip,
+            .fulfill-header .form-element.zip {
+                width: 50px;
+                min-width: 50px;
+            }
+
+            .fulfill-placeholder .form-element.shippingCarrier,
+            .fulfill-header .form-element.shippingCarrier {
+                width: 200px;
+                min-width: 200px;
+                display: none;
+            }
+
+
+        .fulfill-placeholder .items-grid-container {
+            width: 100%;
+        }
+
+        .moreThanOne {
+            color: #f57474;
+            font-weight: bold;
+            font-size: 18px;
+        }
+    </style>
+}
+
+<div id="fixedHeader">
+    <partial name="PageHeader" />
+
+    <div style="display:flex">
+        <div class="search-placeholder" style="margin-right: 3em;"></div>
+    </div>
+
+    <div style="display:flex;align-items:center;">
+        <div class="fulfill-pagesize" style="display: none;">
+            <label>Page Size:</label>
+            <select name="pagesize" id="pagesize">
+                <option value="100">100</option>
+                <option value="500" selected>500</option>
+                <option value="1000">1000</option>
+            </select>
+        </div>
+        <div class="fulfill-pagination" style="display: none;"></div>
+    </div>
+
+    <div class="form-button-bar" style="justify-content: space-between;">
+        <div style="width: 33%; display: flex; justify-content: start;">
+            <button class="form-button green" id="export-orders-button" disabled>Export</button>
+        </div>
+        <div style="width: 33%; display: flex; justify-content: center;">
+            <button class="form-button orange" id="create-orders-button" disabled>Fulfill eCompliance</button>
+        </div>
+        <div style="width: 33%; display: flex; justify-content: flex-end;">
+            <button class="form-button" id="delete-orders-button" disabled>Delete Orders</button>
+        </div>
+    </div>
+
+    <div class="fulfill-header">
+        <div class="form-element checkBox" style="padding-left: 0;">
+            <div class="pix-checkbox">
+                <input type="checkbox" id="checkbox-header">
+                <label for="checkbox-header"></label>
+            </div>
+        </div>
+        <div class="form-element startDate">Start Date</div>
+        <div class="form-element endDate">End Date</div>
+        <div class="form-element invoice">Invoice</div>
+        <div class="form-element name">Location</div>
+        <div class="form-element attention">Attention</div>
+        <div class="form-element address1">Address 1</div>
+        <div class="form-element address2">Address 2</div>
+        <div class="form-element city">City</div>
+        <div class="form-element state">State</div>
+        <div class="form-element zip">Zip</div>
+        <div class="form-element shippingCarrier">Shipping Method</div>
+    </div>
+</div>
+
+<div class="fulfill-placeholder"></div>
+
+@section scripts
+{
+    <script src="~/js/features/fulfillment.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new FulfillOrders(
+                    @Html.Raw(Json.Serialize(Model)),
+                    "eCompliance-orders",
+                    @Html.Raw(Json.Serialize(items)),
+                    @Html.Raw(Json.Serialize(states)),
+                    @Html.Raw(Json.Serialize(shippingMethods))
+                );
+            });
+    </script>
+}

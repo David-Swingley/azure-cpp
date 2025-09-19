@@ -1,0 +1,109 @@
+.privacy-policy-container {
+    position: relative;
+    width: 95%;
+}
+
+.privacy-policy-container .privacy-policy-notes {
+    text-align: center;
+}
+
+.privacy-policy-information {
+    margin-top: 15px;
+}
+
+.privacy-policy-information > div {
+    margin-top: 15px;
+}
+
+
+.privacy-policy-information .section-header {
+    color: #06AFDA;
+    font-size: 19px;
+    font-weight: 500;
+    margin-top: 0;
+}
+
+.privacy-policy-container .privacy-info {
+    font-size: 13.5px;
+}
+
+.privacy-policy-information .section-content {
+    font-size: 13.5px;
+}
+
+.privacy-policy-information .section-content > div {
+    margin-bottom: 5px;
+}
+
+@media only screen and (min-width: 450px) {
+
+    .privacy-policy-container {
+        width: 85%;
+    }
+    
+    #privacy-policy-copyright {
+        bottom: 20px;
+    }
+
+}
+
+@media only screen and (min-width: 700px) {
+
+    .privacy-policy-container {
+        width: 75%;
+    }
+
+}
+
+@media only screen and (min-width: 810px) {
+
+    .privacy-policy-information .section-header {
+        font-size: 20px;
+    }
+
+    .privacy-policy-container .privacy-info {
+        font-size: 14px;
+    }
+
+    .last-section {
+        margin-bottom: 110px;
+    }
+
+}
+
+@media only screen and (min-width: 1150px) {
+
+    .privacy-policy-information .section-header {
+        font-size: 22px;
+    }
+
+    .privacy-policy-container {
+        width: 65%;
+    }
+
+    .privacy-policy-container .privacy-info {
+        font-size: 15px;
+    }
+
+    .privacy-policy-information .section-content > div {
+        margin-bottom: 8px;
+    }
+
+}
+
+@media only screen and (min-width: 1400px) {
+
+    .privacy-policy-container {
+        width: 58%;
+    }
+
+}
+
+@media only screen and (min-width: 1550px) {
+
+    .privacy-policy-container {
+        width: 50%;
+    }
+
+}
+

@@ -1,0 +1,241 @@
+﻿@{
+    Layout = "_Intranet";
+}
+
+@model CPP.Frontend.Models.IntranetReplacementRequest
+
+
+@section styles{
+    <style>
+
+    </style>
+
+}
+
+<div class="page-title">Order Replacements for Location @Model.LocationId</div>
+
+<div class="page-messages">
+    <div class="message">
+        <div class="icon">
+            <svg>
+                <use xlink:href="/images/icons.svg#info-circle"></use>
+            </svg>
+        </div>
+        <p>Please use the form below to request replacement posters for your location.  Replacements are processed as quickly as possible and you will receive a tracking update when your replacement has shipped.</p>
+    </div>
+    <div class="message error validation-message" style="display: none;">
+        <div class="icon">
+            <svg>
+                <use xlink:href="/images/icons.svg#exclamation-triangle"></use>
+            </svg>
+        </div>
+        <p></p>
+    </div>
+</div>
+
+<div class="panel">
+    <div class="form-panel" style="flex-basis: 60%; border-right: 2px solid #ccc;">
+        <div class="row">
+            <div class="col">
+                <div class="form-element">
+                    <label>Location Name: <abbr title="required">*</abbr></label>
+                    <input class="pix-input" type="text" id="name" name="name" value="" data-display-name="Name" required placeholder="The name for this location" maxlength="150" minlength="1" disabled>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col x2">
+                <div class="form-element">
+                    <label>Attention: </label>
+                    <input class="pix-input" type="text" id="attention" name="attention" value="" data-display-name="Attention" placeholder="The contact person for this location" maxlength="100" minlength="0" disabled>
+                </div>
+            </div>
+            <div class="col x2">
+                <div class="form-element" style="width:170px;">
+                    <label>Phone: </label>
+                    <input class="pix-input" type="text" id="phone" name="phone" value="" data-display-name="Phone" placeholder="Best contact number" maxlength="30" minlength="0" disabled>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col x2">
+                <div class="form-element">
+                    <label>Address 1: <abbr title="required">*</abbr></label>
+                    <input class="pix-input" type="text" id="address1" name="address1" value="" data-display-name="Address Line 1" required placeholder="Address Line 1" maxlength="100" minlength="1" disabled>
+                </div>
+            </div>
+            <div class="col x2">
+                <div class="form-element">
+                    <label>Address 2:</label>
+                    <input class="pix-input" type="text" id="address2" name="address3" value="" data-display-name="Address Line 2" placeholder="Address Line 2" maxlength="100" minlength="0" disabled>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col x2">
+                <div class="form-element">
+                    <label>City: <abbr title="required">*</abbr></label>
+                    <input class="pix-input" type="text" id="city" name="city" value="" data-display-name="City" required placeholder="City" maxlength="50" minlength="1" disabled>
+                </div>
+            </div>
+            <div class="col x2">
+                <div class="form-element" style="width:50px;">
+                    <label>State: <abbr title="required"> *</abbr></label>
+                    <select class="pix-select" id="state" name="state" data-display-name="State" required disabled>
+                        <option value="">--</option>
+                        <option value="AL">AL</option>
+                        <option value="AK">AK</option>
+                        <option value="AR">AR</option>
+                        <option value="AZ">AZ</option>
+                        <option value="CA">CA</option>
+                        <option value="CO">CO</option>
+                        <option value="CT">CT</option>
+                        <option value="DC">DC</option>
+                        <option value="DE">DE</option>
+                        <option value="FL">FL</option>
+                        <option value="GA">GA</option>
+                        <option value="HI">HI</option>
+                        <option value="IA">IA</option>
+                        <option value="ID">ID</option>
+                        <option value="IL">IL</option>
+                        <option value="IN">IN</option>
+                        <option value="KS">KS</option>
+                        <option value="KY">KY</option>
+                        <option value="LA">LA</option>
+                        <option value="MA">MA</option>
+                        <option value="MD">MD</option>
+                        <option value="ME">ME</option>
+                        <option value="MI">MI</option>
+                        <option value="MN">MN</option>
+                        <option value="MO">MO</option>
+                        <option value="MS">MS</option>
+                        <option value="MT">MT</option>
+                        <option value="NC">NC</option>
+                        <option value="NE">NE</option>
+                        <option value="NH">NH</option>
+                        <option value="NJ">NJ</option>
+                        <option value="NM">NM</option>
+                        <option value="NV">NV</option>
+                        <option value="NY">NY</option>
+                        <option value="ND">ND</option>
+                        <option value="OH">OH</option>
+                        <option value="OK">OK</option>
+                        <option value="OR">OR</option>
+                        <option value="PA">PA</option>
+                        <option value="PR">PR</option>
+                        <option value="RI">RI</option>
+                        <option value="SC">SC</option>
+                        <option value="SD">SD</option>
+                        <option value="TN">TN</option>
+                        <option value="TX">TX</option>
+                        <option value="UT">UT</option>
+                        <option value="VT">VT</option>
+                        <option value="VA">VA</option>
+                        <option value="WA">WA</option>
+                        <option value="WI">WI</option>
+                        <option value="WV">WV</option>
+                        <option value="WY">WY</option>
+                    </select>
+                </div>
+                <div class="form-element" style="width:100px;">
+                    <label>Zip: <abbr title="required">*</abbr></label>
+                    <input class="pix-input" type="text" id="zip" name="zip" value="" data-display-name="Zip Code" placeholder="Zip Code" maxlength="5" minlength="5" required disabled>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-panel" style="flex-basis: 40%;">
+        <div class="row">
+            <div class="col">
+                <div class="form-element" style="width:100px;">
+                    <label>Invoice Number:</label>
+                    <input class="pix-input" type="text" id="invoiceNumber" name="invoiceNumber" value="" data-display-name="Invoice Number" placeholder="" maxlength="20" minlength="0" disabled>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <div class="form-element">
+                    <label>Any special order instructions? </label>
+                    <input class="pix-input" type="text" id="specialInstructions" name="specialInstructions" value="" data-display-name="Name" placeholder="Special order instructions for this location" maxlength="255" minlength="0" >
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div style="margin-top: 20px;">
+    <div class="item-table items">
+        <div class="header">
+            <div class="title">Order Replacement Posters</div>
+            <div class="notice">
+                <div class="icon">
+                    <svg>
+                        <use xlink:href="/images/icons.svg#info-circle"></use>
+                    </svg>
+                </div>
+                <p>Select the checkbox next to the item(s) you need to replace and then enter the number of items you need in the 'Qty to Replace' field</p>
+            </div>
+        </div>
+        <div class="table">
+            <div class="heading">
+                <div class="column ckbox">
+                    <div class="form-element checkBox">
+                        <div class="pix-checkbox">
+                            <input type="checkbox" id="checkbox-header">
+                            <label for="checkbox-header"></label>
+                        </div>
+                    </div>
+                </div>
+                <div class="column item">Item</div>
+                <div class="column desc">Description</div>
+                <div class="column qty">Quantity</div>
+                <div class="column qtyReplace">Qty To Replace</div>
+            </div>
+            <div class="rows">
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="page-bar">
+    <div class="left"></div>
+    <div class="center">
+        <button class="cpp-button gray" id="save-button">Order Replacement</button>
+    </div>
+    <div class="right">
+        <span class='loading-message'><span class='loadingAnimation'></span>Creating Replacement Order..</span>
+    </div>
+</div>
+
+
+<div style="margin-top: 100px;">
+    <div class="item-table shipments" style="background: #aaa;" >
+        <div class="header">
+            <div class="title" style="color: #fff;">Shipment History</div>
+        </div>
+        <div class="table">
+            <div class="heading">
+                <div class="column item2">Tracking Number</div>
+                <div class="column item">Date Shipped</div>
+                <div class="column desc">Shipment Description</div>
+                <div class="column desc">Shipment Items</div>
+            </div>
+            <div class="rows" style="display: none;">
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section scripts {
+    <script src="~/js/intranet.js" asp-append-version="true" async></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                new IntranetReplace(@Html.Raw(Json.Serialize(Model)));
+            });
+    </script>
+}
+

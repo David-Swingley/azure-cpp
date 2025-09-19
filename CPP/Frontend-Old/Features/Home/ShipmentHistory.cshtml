@@ -1,0 +1,62 @@
+@section styles{
+    <style>
+
+        .grid-plus-options-container {
+    height: calc(100% - 400px);
+}
+
+.grid-container {
+    height: 100%;
+    min-height: 500px;
+}
+
+.grid-container > div {
+    height: 100%;
+}
+
+.modified-copyright {
+    margin-bottom: 0;
+    margin-top: 10px;
+}
+    </style>
+}
+
+<div id="company-header" class="company-header center-block open-sans company-header-my-account">
+
+</div>
+
+<div class="nav-bar open-sans">
+
+</div>
+
+<div class="grid-plus-options-container shipments-grid-plus-options">
+    <div id="grid-headings" class="grid-headings">
+
+    </div>
+
+    <div class="address-grid-container grid-container">
+        <div id="shipment-history-grid-by-address" class="tables ag-theme-balham"></div>
+        <div id="shipment-history-grid-by-type" class="tables ag-theme-balham" style='display: none;'></div>
+    </div>
+
+    <div class="copyright open-sans modified-copyright">
+        <div class="copyright-message">&copy; OutSolve Labor Law Center @DateTime.UtcNow.Year. All Rights Reserved.</div>
+        <div class="phone-assistance">For assistance, please call us at 1-800-745-9970</div>
+    </div>
+</div>
+
+@section scripts {
+
+    <script src="~/js/features/gridheadings.js" asp-append-version="true"></script>
+    <script src="~/js/features/table.js" asp-append-version="true"></script>
+    <script src="~/js/features/masterdetailtable.js" asp-append-version="true"></script>
+    <script src="~/js/features/addresstable.js" asp-append-version="true"></script>
+    <script src="~/js/features/shipmenthistory.js" asp-append-version="true"></script>
+
+    <script>
+        app.queue.push(
+            function () {
+                const shipmentHistory = new ShipmentHistory(@Html.Raw(Json.Serialize(Model)));
+            });
+    </script>
+}

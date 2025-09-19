@@ -1,0 +1,186 @@
+﻿@{
+    Layout = "_External";
+}
+
+
+@section styles{
+    <style>
+
+        .banner {
+            background-image: url("/images/login-banner.png");
+            height: 181px;
+            background-repeat: no-repeat;
+            background-size: cover;
+            margin: 0 -40px;
+        }
+
+        p.message {
+            padding: 0 200px;
+            text-align: center;
+            color: #666;
+            margin: 30px 0;
+        }
+
+        .three-columns {
+            display: flex;
+            flex-grow: 1;
+            justify-content: space-between;
+        }
+
+            .three-columns .col {
+                width: 32%;
+                text-align: center;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+                .three-columns .col > .heading {
+                    font-size: 18px;
+                    color: #333;
+                    font-weight: bold;
+                }
+
+        .plan-includes {
+            display: flex;
+            flex-direction: column;
+            width: 375px;
+            margin-top: 2em;
+        }
+
+            .plan-includes div {
+                align-items: center;
+                color: #535353;
+                display: flex;
+            }
+
+                .plan-includes div .checkmark {
+                    color: #11C0E2;
+                    font-size: 20px;
+                }
+
+        .protection {
+            height: 80px;
+            width: 80px;
+            display: flex;
+            margin-top: 10px;
+        }
+
+        .login-box {
+            margin-top: 19px;
+        }
+
+            .login-box label {
+                color: #202124;
+                display: flex;
+                margin-bottom: 5px;
+            }
+
+
+        .password-link {
+            margin-top: 30px;
+        }
+
+            .password-link a {
+                color: #666;
+                font-size: 14px;
+                margin: 0 5px;
+                border-bottom: 1px solid transparent;
+                transition: all .3s ease-in;
+            }
+
+                .password-link a:hover {
+                    color: #06afda;
+                    border-color: #06afda;
+                }
+
+        .status-message {
+            height: 36px;
+        }
+
+            .status-message p {
+                margin-bottom: 0;
+            }
+
+                .status-message p.error {
+                    color: #ca5656;
+                }
+
+    </style>
+}
+
+
+<div class="banner">
+    <span class="banner-text-large">The Compliance Protection Plan™ Membership Site</span>
+    <span class="banner-text-small">A website exclusively for OutSolve Labor Law Center&#39;s elite members</span>
+</div>
+<p class="message">
+    Join the thousands of businesses nationwide that have already taken advantage of our Compliance Protection Plan™ - your ticket to hassle free compliance, where you will never miss a mandatory compliance update... Guaranteed!
+</p>
+
+<div class="three-columns">
+    <div class="col">
+        <div class="heading">What the plan includes:</div>
+        <div class="plan-includes">
+            <div><span class="checkmark">✓</span>&nbsp;&nbsp;&nbsp;One Complete (State + Federal) Poster shipped</div>
+            <div><span class="checkmark">✓</span>&nbsp;&nbsp;&nbsp;Ongoing monitoring of labor laws by our experts</div>
+            <div><span class="checkmark">✓</span>&nbsp;&nbsp;&nbsp;NEW poster shipped whenever changes occur</div>
+            <div><span class="checkmark">✓</span>&nbsp;&nbsp;&nbsp;No restriction on the number of posters shipped</div>
+            <div><span class="checkmark">✓</span>&nbsp;&nbsp;&nbsp;Backed by Our Unlimited Compliance Guarantee!</div>
+        </div>
+        <div style="margin-top: 30px;">
+            <a href="https://www.laborlawcenter.com/compliance-protection-plan/" target="_blank"><button class="cpp-button orange">Learn More About CPP</button></a>
+        </div>
+    </div>
+    <div class="col">
+        <div class="heading">Member Login</div>
+        <div class="login-box">
+            <div class="form-element">
+                <label for="email-input">Email Address</label>
+                <input id="email-input" type="email" name="email-input">
+            </div>
+            <div class="form-element">
+                <label for="password-input">Password</label>
+                <input id="password-input" type="password" name="password-input">
+            </div>
+            <div class="status-message">
+            </div>
+            <div style="margin-top: 16px;">
+                <button class="cpp-button blue" id="login-button">Log In</button>
+            </div>
+            <div class="password-link">
+                <a href="/password-reset">Forgot Your Password?</a>
+            </div>
+            <div>
+                <span style="color: #333;">New User? Contact us at 80&#48;-&#55;45-&#57;&#57;7&#48; to get setup.</span>
+            </div>
+            <div><p>OutSolve&#39;s Labor Law Center offers not only labor law poster compliance but a full suite of HR compliance solutions by OutSolve. <a href="https://www.outsolve.com/solutions" title="Click here to find out more">Find out more today</a>
+.</p></div>
+            <input type="hidden" name="url" value="@Model" />
+        </div>
+    </div>
+    <div class="col">
+        <div class="heading">What's the online advantage?</div>
+        <div class="plan-includes">
+            <div><span class="checkmark">✓</span>&nbsp;&nbsp;&nbsp;View all active locations in one place</div>
+            <div><span class="checkmark">✓</span>&nbsp;&nbsp;&nbsp;Make address corrections instantly</div>
+            <div><span class="checkmark">✓</span>&nbsp;&nbsp;&nbsp;Add new locations and receive shipments</div>
+            <div><span class="checkmark">✓</span>&nbsp;&nbsp;&nbsp;Monitor location shipping history and activity</div>
+            <div><span class="checkmark">✓</span>&nbsp;&nbsp;&nbsp;Ensure your posters are the latest version</div>
+        </div>
+        <div class="protection">
+            <img src="../images/protection.png" style="width: 100%;">
+        </div>
+    </div>
+</div>
+
+
+@section scripts {
+    <script src="~/js/external.js" asp-append-version="true"></script>
+
+    <script>
+        const l = new Login();
+    </script>
+}
+
+
